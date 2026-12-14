@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSA Visual — Trực Quan Hóa Cấu Trúc Dữ Liệu &amp; Giải Thuật</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="shared/common.css">
+  <style>
+    .workbench-grid-bg {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .chapter-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      overflow: hidden;
+    }
+
+    .chapter-card .card-arrow {
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .chapter-card:hover .card-arrow {
+      transform: translateX(3px);
+      color: var(--accent);
+    }
+
+    .diagram-stage {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body data-page="home" class="min-h-screen flex flex-col">
+  <div id="dsa-nav"></div>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Compact Hero -->
+    <section class="mb-6 sm:mb-8">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-100 font-mono-code text-xs font-semibold mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            <span>DSA WORKBENCH · CHƯƠNG I–VII</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight">
+            Trực quan hóa Cấu trúc Dữ liệu &amp; Giải thuật
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+            Chọn một chương để tương tác trực tiếp, chạy từng bước và quan sát trạng thái bộ nhớ theo thời gian thực.
+          </p>
+        </div>
+
+        <!-- Compact Semantic State Legend -->
+        <div class="flex flex-wrap items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 shadow-xs" aria-label="Quy ước màu trạng thái">
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--state-idle);"></span>Chờ
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--state-compare);"></span>So sánh
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--state-swap);"></span>Đổi / Xóa
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--state-done);"></span>Xong
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--state-pivot);"></span>Chốt / Gốc
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Bento Grid (7 Chapters) -->
+    <section aria-label="Danh sách 7 chương học">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5">
+
+        <!-- Chapter I: Big-O -->
+        <a href="big-o.html" class="dsa-card dsa-card-interactive chapter-card p-4 sm:p-5 lg:col-span-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono-code text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700">
+              Chương I
+            </span>
+            <span class="card-arrow inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
+              Mở mô phỏng
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="diagram-stage workbench-grid-bg p-3 mb-4">
+            <svg viewBox="0 0 360 120" class="w-full h-28" role="img" aria-label="Biểu đồ tốc độ tăng trưởng độ phức tạp Big-O">
+              <!-- Axes -->
+              <line x1="32" y1="100" x2="340" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="32" y1="12" x2="32" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+              <!-- O(n^2) -->
+              <path d="M 32 98 Q 105 92, 165 16" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- O(n log n) -->
+              <path d="M 32 98 Q 140 82, 240 20" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- O(n) -->
+              <path d="M 32 98 L 315 36" fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- O(log n) -->
+              <path d="M 32 98 Q 115 72, 320 66" fill="none" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- O(1) -->
+              <path d="M 32 90 L 320 90" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Labels -->
+              <text x="172" y="20" fill="#e11d48" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">O(n²)</text>
+              <text x="246" y="24" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">O(n log n)</text>
+              <text x="319" y="39" fill="#4f46e5" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">O(n)</text>
+              <text x="268" y="60" fill="#0284c7" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">O(log n)</text>
+              <text x="284" y="85" fill="#059669" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">O(1)</text>
+              <text x="330" y="114" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10">n</text>
+            </svg>
+          </div>
+
+          <h2 class="text-lg font-bold text-slate-900">Độ phức tạp thuật toán (Big-O)</h2>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Đường cong tăng trưởng</span>
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Đếm phép toán</span>
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Best / Worst Case</span>
+          </div>
+        </a>
+
+        <!-- Chapter II: Array -->
+        <a href="array.html" class="dsa-card dsa-card-interactive chapter-card p-4 sm:p-5 lg:col-span-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono-code text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-sky-50 text-sky-700">
+              Chương II
+            </span>
+            <span class="card-arrow inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
+              Mở mô phỏng
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="diagram-stage workbench-grid-bg p-3 mb-4">
+            <svg viewBox="0 0 360 120" class="w-full h-28" role="img" aria-label="Ánh xạ mảng 2 chiều sang vùng nhớ 1 chiều liên tiếp">
+              <!-- 2D Grid (2x3) -->
+              <text x="20" y="20" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">2D [2×3]</text>
+              <rect x="20" y="28" width="30" height="28" rx="5" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="1.5"/>
+              <text x="35" y="46" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text>
+              <rect x="54" y="28" width="30" height="28" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+              <text x="69" y="46" text-anchor="middle" fill="#b45309" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">9</text>
+              <rect x="88" y="28" width="30" height="28" rx="5" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="1.5"/>
+              <text x="103" y="46" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text>
+
+              <rect x="20" y="60" width="30" height="28" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+              <text x="35" y="78" text-anchor="middle" fill="#6d28d9" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">7</text>
+              <rect x="54" y="60" width="30" height="28" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+              <text x="69" y="78" text-anchor="middle" fill="#6d28d9" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text>
+              <rect x="88" y="60" width="30" height="28" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+              <text x="103" y="78" text-anchor="middle" fill="#6d28d9" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">5</text>
+
+              <!-- Mapping arrow -->
+              <path d="M 126 58 L 154 58" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 149 53 L 156 58 L 149 63" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- 1D Contiguous Memory -->
+              <text x="166" y="34" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">RAM 1D (Row-Major)</text>
+              <g transform="translate(166, 44)">
+                <rect x="0" y="0" width="28" height="30" rx="5" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="1.5"/>
+                <text x="14" y="19" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text>
+                <text x="14" y="44" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9">0</text>
+
+                <rect x="30" y="0" width="28" height="30" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+                <text x="44" y="19" text-anchor="middle" fill="#b45309" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">9</text>
+                <text x="44" y="44" text-anchor="middle" fill="#b45309" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">1</text>
+
+                <rect x="60" y="0" width="28" height="30" rx="5" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="1.5"/>
+                <text x="74" y="19" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">2</text>
+                <text x="74" y="44" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9">2</text>
+
+                <rect x="90" y="0" width="28" height="30" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="104" y="19" text-anchor="middle" fill="#6d28d9" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">7</text>
+                <text x="104" y="44" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9">3</text>
+
+                <rect x="120" y="0" width="28" height="30" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="134" y="19" text-anchor="middle" fill="#6d28d9" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">1</text>
+                <text x="134" y="44" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9">4</text>
+
+                <rect x="150" y="0" width="28" height="30" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="164" y="19" text-anchor="middle" fill="#6d28d9" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">5</text>
+                <text x="164" y="44" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9">5</text>
+              </g>
+            </svg>
+          </div>
+
+          <h2 class="text-lg font-bold text-slate-900">Mảng &amp; Địa chỉ Bộ nhớ</h2>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Chèn / Xóa O(n)</span>
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Ánh xạ 2D → 1D</span>
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Tính địa chỉ RAM</span>
+          </div>
+        </a>
+
+        <!-- Chapter III: Linear DS -->
+        <a href="linear-ds.html" class="dsa-card dsa-card-interactive chapter-card p-4 sm:p-5 lg:col-span-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono-code text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-violet-50 text-violet-700">
+              Chương III
+            </span>
+            <span class="card-arrow inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
+              Mở
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="diagram-stage workbench-grid-bg p-3 mb-4">
+            <svg viewBox="0 0 280 112" class="w-full h-24" role="img" aria-label="Sơ đồ Ngăn xếp Stack và Danh sách liên kết">
+              <!-- Stack container -->
+              <path d="M 18 22 L 18 92 L 74 92 L 74 22" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+              <rect x="24" y="68" width="44" height="18" rx="4" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="1.5"/>
+              <text x="46" y="81" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">10</text>
+              <rect x="24" y="46" width="44" height="18" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+              <text x="46" y="59" text-anchor="middle" fill="#6d28d9" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">25</text>
+              <path d="M 46 14 L 46 36" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 41 31 L 46 37 L 51 31" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Linked List Nodes -->
+              <g transform="translate(96, 42)">
+                <rect x="0" y="0" width="42" height="28" rx="6" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+                <line x1="28" y1="0" x2="28" y2="28" stroke="#cbd5e1" stroke-width="1.2"/>
+                <text x="14" y="18" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">12</text>
+                <circle cx="35" cy="14" r="2.5" fill="#4f46e5"/>
+                <path d="M 42 14 L 62 14" stroke="#4f46e5" stroke-width="1.8"/>
+                <path d="M 58 10 L 63 14 L 58 18" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <rect x="64" y="0" width="42" height="28" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+                <line x1="92" y1="0" x2="92" y2="28" stroke="#a7f3d0" stroke-width="1.2"/>
+                <text x="78" y="18" text-anchor="middle" fill="#047857" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">47</text>
+                <circle cx="99" cy="14" r="2.5" fill="#10b981"/>
+                <path d="M 106 14 L 126 14" stroke="#10b981" stroke-width="1.8"/>
+                <path d="M 122 10 L 127 14 L 122 18" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <rect x="130" y="4" width="38" height="20" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="149" y="18" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">NULL</text>
+              </g>
+            </svg>
+          </div>
+
+          <h2 class="text-lg font-bold text-slate-900">Stack, Queue &amp; Linked List</h2>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">LIFO / FIFO</span>
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Circular Queue</span>
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Con trỏ Node</span>
+          </div>
+        </a>
+
+        <!-- Chapter IV: Tree -->
+        <a href="tree.html" class="dsa-card dsa-card-interactive chapter-card p-4 sm:p-5 lg:col-span-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono-code text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700">
+              Chương IV
+            </span>
+            <span class="card-arrow inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
+              Mở
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="diagram-stage workbench-grid-bg p-3 mb-4">
+            <svg viewBox="0 0 280 112" class="w-full h-24" role="img" aria-label="Sơ đồ Cây tìm kiếm nhị phân BST">
+              <!-- Edges -->
+              <line x1="140" y1="24" x2="86" y2="56" stroke="#10b981" stroke-width="2.2"/>
+              <line x1="140" y1="24" x2="194" y2="56" stroke="#cbd5e1" stroke-width="2"/>
+              <line x1="86" y1="56" x2="54" y2="90" stroke="#cbd5e1" stroke-width="2"/>
+              <line x1="86" y1="56" x2="118" y2="90" stroke="#10b981" stroke-width="2.2"/>
+              <line x1="194" y1="56" x2="168" y2="90" stroke="#cbd5e1" stroke-width="2"/>
+              <line x1="194" y1="56" x2="224" y2="90" stroke="#cbd5e1" stroke-width="2"/>
+              <!-- Nodes -->
+              <circle cx="140" cy="24" r="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+              <text x="140" y="28" text-anchor="middle" fill="#6d28d9" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">50</text>
+
+              <circle cx="86" cy="56" r="13" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+              <text x="86" y="60" text-anchor="middle" fill="#047857" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">30</text>
+
+              <circle cx="194" cy="56" r="13" fill="#ffffff" stroke="#0ea5e9" stroke-width="1.8"/>
+              <text x="194" y="60" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">70</text>
+
+              <circle cx="54" cy="90" r="12" fill="#ffffff" stroke="#0ea5e9" stroke-width="1.8"/>
+              <text x="54" y="94" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">20</text>
+
+              <circle cx="118" cy="90" r="12" fill="#10b981" stroke="#059669" stroke-width="2"/>
+              <text x="118" y="94" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">40</text>
+
+              <circle cx="168" cy="90" r="12" fill="#ffffff" stroke="#0ea5e9" stroke-width="1.8"/>
+              <text x="168" y="94" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">60</text>
+
+              <circle cx="224" cy="90" r="12" fill="#ffffff" stroke="#0ea5e9" stroke-width="1.8"/>
+              <text x="224" y="94" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">85</text>
+            </svg>
+          </div>
+
+          <h2 class="text-lg font-bold text-slate-900">Cây Nhị phân &amp; BST</h2>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">BST / AVL</span>
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">NLR · LNR · LRN</span>
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Xoay cân bằng</span>
+          </div>
+        </a>
+
+        <!-- Chapter V: Graph -->
+        <a href="graph.html" class="dsa-card dsa-card-interactive chapter-card p-4 sm:p-5 lg:col-span-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono-code text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-50 text-amber-700">
+              Chương V
+            </span>
+            <span class="card-arrow inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
+              Mở
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="diagram-stage workbench-grid-bg p-3 mb-4">
+            <svg viewBox="0 0 280 112" class="w-full h-24" role="img" aria-label="Sơ đồ Đồ thị có trọng số và đường đi ngắn nhất">
+              <!-- Inactive Edges -->
+              <line x1="48" y1="62" x2="116" y2="88" stroke="#cbd5e1" stroke-width="2"/>
+              <line x1="116" y1="28" x2="116" y2="88" stroke="#cbd5e1" stroke-width="2"/>
+              <line x1="116" y1="88" x2="196" y2="82" stroke="#cbd5e1" stroke-width="2"/>
+              <!-- Shortest Path Edges -->
+              <line x1="48" y1="62" x2="116" y2="28" stroke="#4f46e5" stroke-width="2.5"/>
+              <line x1="116" y1="28" x2="202" y2="34" stroke="#4f46e5" stroke-width="2.5"/>
+              <line x1="202" y1="34" x2="242" y2="62" stroke="#10b981" stroke-width="2.5"/>
+              <line x1="196" y1="82" x2="242" y2="62" stroke="#cbd5e1" stroke-width="2"/>
+              <!-- Edge Weights -->
+              <text x="78" y="38" fill="#4f46e5" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">2</text>
+              <text x="158" y="24" fill="#4f46e5" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">3</text>
+              <text x="228" y="42" fill="#059669" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">1</text>
+              <text x="156" y="96" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9">7</text>
+              <!-- Nodes -->
+              <circle cx="48" cy="62" r="13" fill="#4f46e5"/>
+              <text x="48" y="66" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">A</text>
+
+              <circle cx="116" cy="28" r="13" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+              <text x="116" y="32" text-anchor="middle" fill="#4338ca" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">B</text>
+
+              <circle cx="116" cy="88" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+              <text x="116" y="92" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">C</text>
+
+              <circle cx="202" cy="34" r="13" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+              <text x="202" y="38" text-anchor="middle" fill="#4338ca" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">D</text>
+
+              <circle cx="196" cy="82" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+              <text x="196" y="86" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">E</text>
+
+              <circle cx="242" cy="62" r="13" fill="#10b981"/>
+              <text x="242" y="66" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">F</text>
+            </svg>
+          </div>
+
+          <h2 class="text-lg font-bold text-slate-900">Đồ thị (Graph)</h2>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">BFS / DFS</span>
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Dijkstra</span>
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Prim / Kruskal</span>
+          </div>
+        </a>
+
+        <!-- Chapter VI: Sorting -->
+        <a href="sorting.html" class="dsa-card dsa-card-interactive chapter-card p-4 sm:p-5 lg:col-span-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="font-mono-code text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-rose-50 text-rose-700">
+                Chương VI
+              </span>
+              <span class="font-mono-code text-xs font-semibold text-slate-500">10 thuật toán</span>
+            </div>
+            <span class="card-arrow inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
+              Mở mô phỏng
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="diagram-stage workbench-grid-bg p-3 mb-4">
+            <svg viewBox="0 0 360 120" class="w-full h-28" role="img" aria-label="Biểu đồ cột trực quan hóa các trạng thái sắp xếp">
+              <!-- Sorted bars -->
+              <rect x="26" y="76" width="26" height="32" rx="5" fill="#10b981"/>
+              <rect x="62" y="64" width="26" height="44" rx="5" fill="#10b981"/>
+              <rect x="98" y="54" width="26" height="54" rx="5" fill="#10b981"/>
+              <!-- Comparing & Swapping -->
+              <rect x="134" y="24" width="26" height="84" rx="5" fill="#f59e0b"/>
+              <rect x="170" y="42" width="26" height="66" rx="5" fill="#f43f5e"/>
+              <!-- Swap arc -->
+              <path d="M 147 18 Q 165 4, 183 34" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="3 2"/>
+              <!-- Pivot -->
+              <rect x="206" y="34" width="26" height="74" rx="5" fill="#7c3aed"/>
+              <!-- Idle -->
+              <rect x="242" y="48" width="26" height="60" rx="5" fill="#0ea5e9"/>
+              <rect x="278" y="28" width="26" height="80" rx="5" fill="#0ea5e9"/>
+              <rect x="314" y="60" width="26" height="48" rx="5" fill="#0ea5e9"/>
+            </svg>
+          </div>
+
+          <h2 class="text-lg font-bold text-slate-900">Các thuật toán Sắp xếp (Sorting)</h2>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Quick / Merge / Heap</span>
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Shell &amp; Binary Insertion</span>
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Đua tốc độ</span>
+          </div>
+        </a>
+
+        <!-- Chapter VII: Searching -->
+        <a href="searching.html" class="dsa-card dsa-card-interactive chapter-card p-4 sm:p-5 lg:col-span-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono-code text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-teal-50 text-teal-700">
+              Chương VII
+            </span>
+            <span class="card-arrow inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
+              Mở mô phỏng
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="diagram-stage workbench-grid-bg p-3 mb-4">
+            <svg viewBox="0 0 360 120" class="w-full h-28" role="img" aria-label="Tìm kiếm nhị phân với con trỏ L, Mid, H">
+              <!-- Discarded Left Half -->
+              <g opacity="0.38">
+                <rect x="20" y="42" width="40" height="36" rx="7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="40" y="64" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4</text>
+                <rect x="66" y="42" width="40" height="36" rx="7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="86" y="64" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">11</text>
+                <rect x="112" y="42" width="40" height="36" rx="7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="132" y="64" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">18</text>
+              </g>
+              <!-- Active Right Half -->
+              <rect x="158" y="42" width="40" height="36" rx="7" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="1.8"/>
+              <text x="178" y="64" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">25</text>
+
+              <!-- Mid / Found -->
+              <rect x="204" y="42" width="40" height="36" rx="7" fill="#10b981" stroke="#059669" stroke-width="2"/>
+              <text x="224" y="64" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">34</text>
+
+              <rect x="250" y="42" width="40" height="36" rx="7" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="1.8"/>
+              <text x="270" y="64" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">49</text>
+
+              <rect x="296" y="42" width="40" height="36" rx="7" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="1.8"/>
+              <text x="316" y="64" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">62</text>
+
+              <!-- Pointer Badges -->
+              <rect x="166" y="14" width="24" height="18" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.2"/>
+              <text x="178" y="27" text-anchor="middle" fill="#4338ca" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">L</text>
+
+              <rect x="208" y="14" width="32" height="18" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+              <text x="224" y="27" text-anchor="middle" fill="#6d28d9" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">Mid</text>
+
+              <rect x="304" y="14" width="24" height="18" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.2"/>
+              <text x="316" y="27" text-anchor="middle" fill="#4338ca" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">H</text>
+
+              <!-- Target Found Pill -->
+              <text x="224" y="100" text-anchor="middle" fill="#059669" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">a[Mid] == 34</text>
+            </svg>
+          </div>
+
+          <h2 class="text-lg font-bold text-slate-900">Các thuật toán Tìm kiếm (Searching)</h2>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Linear Search</span>
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Binary Search</span>
+            <span class="font-mono-code text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Hash Table</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>DSA Visual Workbench · 7 chương trực quan hóa Cấu trúc Dữ liệu &amp; Giải thuật</span>
+      <span class="font-mono-code">Plus Jakarta Sans · JetBrains Mono</span>
+    </div>
+  </footer>
+
+  <script src="shared/nav.js"></script>
+</body>
+</html>

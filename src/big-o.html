@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương I: Độ phức tạp Big-O & Kỹ thuật giải thuật — DSA Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="shared/common.css">
+  <style>
+    :root {
+      --c-o1: #10b981;
+      --c-olog: #0ea5e9;
+      --c-on: #4f46e5;
+      --c-onlog: #7c3aed;
+      --c-on2: #f59e0b;
+      --c-o2n: #f43f5e;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: clip;
+    }
+    .mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .tab-btn {
+      transition: all 0.16s ease;
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: #ffffff;
+      color: #4f46e5;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .curve-pill {
+      transition: all 0.15s ease;
+    }
+    .curve-pill[data-active="false"] {
+      opacity: 0.42;
+      background-color: #f8fafc;
+    }
+    .exec-cell {
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .exec-cell.is-active {
+      transform: scale(1.12);
+    }
+    .bar-fill {
+      transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    input[type="range"].dsa-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+    input[type="range"].dsa-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #4f46e5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(79, 70, 229, 0.45);
+      cursor: pointer;
+    }
+    input[type="range"].dsa-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #4f46e5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(79, 70, 229, 0.45);
+      cursor: pointer;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bar-fill, .exec-cell, .tab-btn, .curve-pill {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-page="big-o" class="min-h-screen flex flex-col bg-[#f8fafc] text-[#0f172a]">
+  <div id="dsa-nav"></div>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+    <!-- Chapter Header & Tab Switcher -->
+    <section class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1">
+        <div class="inline-flex items-center gap-2">
+          <span class="mono-num text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80">Chương I</span>
+          <span class="text-xs font-medium text-slate-500">Phân tích thuật toán</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">Độ phức tạp Big-O & Kỹ thuật giải thuật</h1>
+      </div>
+
+      <div role="tablist" aria-label="Chế độ học Chương I" class="inline-flex flex-wrap sm:flex-nowrap bg-slate-100 p-1 rounded-xl border border-slate-200/90 gap-1 self-start lg:self-auto">
+        <button id="tab-chart" role="tab" aria-selected="true" aria-controls="panel-chart" onclick="switchTab('chart')" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 min-h-[40px]">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>Biểu đồ Big-O</span>
+        </button>
+        <button id="tab-rules" role="tab" aria-selected="false" aria-controls="panel-rules" onclick="switchTab('rules')" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 min-h-[40px]">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Quy tắc Cộng & Nhân</span>
+        </button>
+        <button id="tab-techniques" role="tab" aria-selected="false" aria-controls="panel-techniques" onclick="switchTab('techniques')" class="tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 min-h-[40px]">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 11 15"/><path d="M15.5 7.5 13 15"/></svg>
+          <span>4 Kỹ thuật giải thuật</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: BIỂU ĐỒ BIG-O TƯƠNG TÁC                            -->
+    <!-- ========================================================= -->
+    <section id="panel-chart" role="tabpanel" aria-labelledby="tab-chart" class="space-y-4">
+      <!-- Control Strip -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <!-- Slider n -->
+          <div class="flex-1 flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Kích thước đầu vào</span>
+              <span id="nDisplayBadge" class="mono-num text-sm font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 min-w-[68px] text-center">n = 12</span>
+            </div>
+            <div class="flex items-center gap-2 flex-1 max-w-md">
+              <button onclick="stepN(-1)" aria-label="Giảm n" class="w-9 h-9 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 font-bold">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+              </button>
+              <input id="nSlider" type="range" min="1" max="32" value="12" class="dsa-slider flex-1" aria-label="Giá trị n từ 1 đến 32">
+              <button onclick="stepN(1)" aria-label="Tăng n" class="w-9 h-9 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 font-bold">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Scale Toggle -->
+          <div class="flex items-center gap-2 self-start md:self-auto">
+            <span class="text-xs font-semibold text-slate-500">Trục tung:</span>
+            <div class="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+              <button id="scaleLinearBtn" onclick="setScale('linear')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-white text-indigo-600 shadow-sm min-h-[34px]">Tuyến tính</button>
+              <button id="scaleLogBtn" onclick="setScale('log')" class="px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 min-h-[34px]">Log₁₀</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toggleable Curve Pills -->
+        <div id="curveToggles" class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Main 2-column Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- SVG Interactive Chart -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-bold text-slate-900">Tốc độ tăng trưởng f(n)</h2>
+              <span id="chartScaleHint" class="mono-num text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">Y max: 1,024</span>
+            </div>
+            <span class="text-[11px] text-slate-400 hidden sm:inline">Di chuột hoặc chạm vào đồ thị để quét n</span>
+          </div>
+
+          <div id="chartContainer" class="relative w-full flex-1 min-h-[300px] sm:min-h-[360px] select-none">
+            <svg id="bigoSvg" viewBox="0 0 640 380" class="w-full h-full overflow-visible" role="img" aria-label="Biểu đồ tốc độ tăng trưởng Big-O">
+              <!-- Rendered dynamically -->
+            </svg>
+            <!-- Floating Hover Tooltip -->
+            <div id="chartTooltip" class="pointer-events-none hidden absolute z-20 bg-slate-900/95 text-white rounded-xl px-3 py-2.5 shadow-lg border border-slate-700/80 text-xs min-w-[168px]">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Bar Race / Operation Count Table -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-bold text-slate-900">Số phép toán tại <span id="raceNLabel" class="mono-num text-indigo-600">n = 12</span></h2>
+            <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Xếp hạng nhanh → chậm</span>
+          </div>
+
+          <div id="barRaceList" class="space-y-2.5 flex-1">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span class="mono-num">O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: QUY TẮC CỘNG & NHÂN (T(n) -> BIG-O)                -->
+    <!-- ========================================================= -->
+    <section id="panel-rules" role="tabpanel" aria-labelledby="tab-rules" class="hidden space-y-4">
+      <!-- Selectors Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <!-- O(A) selector -->
+          <div class="md:col-span-4 space-y-1.5">
+            <label class="text-xs font-bold uppercase tracking-wider text-indigo-600 block">Khối lệnh A — O(A)</label>
+            <div id="pickerA" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- O(B) selector -->
+          <div class="md:col-span-4 space-y-1.5">
+            <label class="text-xs font-bold uppercase tracking-wider text-amber-600 block">Khối lệnh B — O(B)</label>
+            <div id="pickerB" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Mini n + Play -->
+          <div class="md:col-span-4 flex flex-wrap items-center justify-between md:justify-end gap-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-slate-500">Mẫu n:</span>
+              <div class="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+                <button onclick="setRuleN(4)" data-rn="4" class="rn-btn mono-num px-2.5 py-1 rounded-md text-xs font-bold text-slate-600">4</button>
+                <button onclick="setRuleN(6)" data-rn="6" class="rn-btn mono-num px-2.5 py-1 rounded-md text-xs font-bold bg-white text-indigo-600 shadow-sm">6</button>
+                <button onclick="setRuleN(8)" data-rn="8" class="rn-btn mono-num px-2.5 py-1 rounded-md text-xs font-bold text-slate-600">8</button>
+              </div>
+            </div>
+
+            <button id="playRulesBtn" onclick="playRulesAnimation()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition min-h-[40px]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <span>Mô phỏng</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mr-1">Ví dụ nhanh:</span>
+          <button onclick="applyRulePreset('n', 'n')" class="mono-num text-xs px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 text-slate-700 transition">O(n) &amp; O(n)</button>
+          <button onclick="applyRulePreset('n', 'logn')" class="mono-num text-xs px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 text-slate-700 transition">O(n) &amp; O(log n)</button>
+          <button onclick="applyRulePreset('n', 'n2')" class="mono-num text-xs px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 text-slate-700 transition">O(n) &amp; O(n²)</button>
+          <button onclick="applyRulePreset('1', 'n')" class="mono-num text-xs px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 text-slate-700 transition">O(1) &amp; O(n)</button>
+        </div>
+      </div>
+
+      <!-- Comparison Cards: Sequential vs Nested -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Rule 1: Addition (Sequential) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col gap-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600 bg-sky-50 border border-sky-200/70 px-2 py-0.5 rounded-md">Quy tắc Cộng</span>
+              <h2 class="text-base font-bold text-slate-900 mt-1">Nối tiếp: A xong rồi đến B</h2>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-400 font-semibold">Kết quả Big-O</div>
+              <div id="addResultBigO" class="mono-num text-lg font-extrabold text-indigo-600">O(n)</div>
+            </div>
+          </div>
+
+          <!-- Formula Bar -->
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span id="addFormulaText" class="mono-num text-xs sm:text-sm font-semibold text-slate-800">max(O(n), O(n)) = O(n)</span>
+            <span id="addStepCount" class="mono-num text-xs font-bold px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">12 bước</span>
+          </div>
+
+          <!-- Compact Pseudocode -->
+          <div class="mono-num text-xs bg-slate-900 text-slate-100 rounded-xl p-3 space-y-1">
+            <div id="codeAddA" class="px-2 py-0.5 rounded transition"><span class="text-indigo-400 font-bold">Khối A</span> <span class="text-slate-400">// chạy</span> <span id="codeAddACount" class="text-indigo-300">6 bước</span></div>
+            <div id="codeAddB" class="px-2 py-0.5 rounded transition"><span class="text-amber-400 font-bold">Khối B</span> <span class="text-slate-400">// chạy tiếp</span> <span id="codeAddBCount" class="text-amber-300">6 bước</span></div>
+          </div>
+
+          <!-- Sequential Execution Blocks -->
+          <div class="flex-1 flex flex-col justify-center space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500">
+              <span>Dòng thời gian thực thi (cộng dồn)</span>
+              <span id="addDominantLabel" class="text-indigo-600">Bậc tương đương</span>
+            </div>
+            <div id="addBlocksStage" class="min-h-[120px] rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex flex-wrap content-start gap-1.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Rule 2: Multiplication (Nested) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col gap-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-violet-600 bg-violet-50 border border-violet-200/70 px-2 py-0.5 rounded-md">Quy tắc Nhân</span>
+              <h2 class="text-base font-bold text-slate-900 mt-1">Lồng nhau: Mỗi bước A chạy toàn bộ B</h2>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-400 font-semibold">Kết quả Big-O</div>
+              <div id="mulResultBigO" class="mono-num text-lg font-extrabold text-violet-600">O(n²)</div>
+            </div>
+          </div>
+
+          <!-- Formula Bar -->
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span id="mulFormulaText" class="mono-num text-xs sm:text-sm font-semibold text-slate-800">O(n) × O(n) = O(n²)</span>
+            <span id="mulStepCount" class="mono-num text-xs font-bold px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">36 bước</span>
+          </div>
+
+          <!-- Compact Pseudocode -->
+          <div class="mono-num text-xs bg-slate-900 text-slate-100 rounded-xl p-3 space-y-1">
+            <div id="codeMulA" class="px-2 py-0.5 rounded transition"><span class="text-indigo-400 font-bold">for</span> <span class="text-slate-300">i in A</span> <span class="text-slate-400">// lặp</span> <span id="codeMulACount" class="text-indigo-300">6 lần</span></div>
+            <div id="codeMulB" class="pl-6 pr-2 py-0.5 rounded transition"><span class="text-amber-400 font-bold">for</span> <span class="text-slate-300">j in B</span> <span class="text-slate-400">// mỗi lần chạy</span> <span id="codeMulBCount" class="text-amber-300">6 bước</span></div>
+          </div>
+
+          <!-- Nested Execution Grid -->
+          <div class="flex-1 flex flex-col justify-center space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500">
+              <span>Ma trận thực thi (hàng A × cột B)</span>
+              <span id="mulGridNote" class="mono-num text-violet-600">6 × 6</span>
+            </div>
+            <div id="mulGridStage" class="min-h-[120px] rounded-xl border border-slate-200 bg-slate-50/70 p-3 overflow-x-auto flex items-center justify-center">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: 4 KỸ THUẬT THIẾT KẾ GIẢI THUẬT                     -->
+    <!-- ========================================================= -->
+    <section id="panel-techniques" role="tabpanel" aria-labelledby="tab-techniques" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 px-4 py-3 shadow-sm">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700">
+          <svg class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>Nhấn <strong>Chạy</strong> hoặc <strong>Bước</strong> trên từng thẻ để xem cơ chế hoạt động</span>
+        </div>
+        <button onclick="playAllTechniques()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition min-h-[38px]">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          <span>Chạy cả 4 minh họa</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- 1. Divide & Conquer -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-sm sm:text-base font-bold text-slate-900">1. Chia để trị</h2>
+                <span class="mono-num text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">Divide &amp; Conquer</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Chia nhỏ bài toán độc lập, giải rồi gộp kết quả</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="stepTech('dc')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 min-h-[34px]">Bước</button>
+              <button onclick="playTech('dc')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold min-h-[34px]">Chạy</button>
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-2">
+            <svg id="svg-dc" viewBox="0 0 420 196" class="w-full h-auto block"></svg>
+          </div>
+          <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-2">
+            <span id="caption-dc" class="text-xs font-medium text-slate-700">Mảng ban đầu [8, 3, 5, 2]</span>
+            <span id="step-dc" class="mono-num text-[11px] font-bold text-indigo-600 shrink-0">1/4</span>
+          </div>
+        </article>
+
+        <!-- 2. Dynamic Programming -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-sm sm:text-base font-bold text-slate-900">2. Quy hoạch động</h2>
+                <span class="mono-num text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">DP / Memo</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Lưu kết quả bài toán con trùng lặp vào bảng để tái sử dụng</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="stepTech('dp')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 min-h-[34px]">Bước</button>
+              <button onclick="playTech('dp')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold min-h-[34px]">Chạy</button>
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-2">
+            <svg id="svg-dp" viewBox="0 0 420 196" class="w-full h-auto block"></svg>
+          </div>
+          <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-2">
+            <span id="caption-dp" class="text-xs font-medium text-slate-700">Khởi tạo bảng nhớ dp[0]=0, dp[1]=1</span>
+            <span id="step-dp" class="mono-num text-[11px] font-bold text-indigo-600 shrink-0">1/5</span>
+          </div>
+        </article>
+
+        <!-- 3. Greedy -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-sm sm:text-base font-bold text-slate-900">3. Tham lam</h2>
+                <span class="mono-num text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700">Greedy</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Luôn chọn phương án tối ưu cục bộ tốt nhất tại mỗi bước</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="stepTech('greedy')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 min-h-[34px]">Bước</button>
+              <button onclick="playTech('greedy')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold min-h-[34px]">Chạy</button>
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-2">
+            <svg id="svg-greedy" viewBox="0 0 420 196" class="w-full h-auto block"></svg>
+          </div>
+          <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-2">
+            <span id="caption-greedy" class="text-xs font-medium text-slate-700">Đổi 18 đơn vị bằng mệnh giá {10, 5, 2, 1}</span>
+            <span id="step-greedy" class="mono-num text-[11px] font-bold text-indigo-600 shrink-0">1/5</span>
+          </div>
+        </article>
+
+        <!-- 4. Backtracking -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-sm sm:text-base font-bold text-slate-900">4. Quay lui</h2>
+                <span class="mono-num text-[11px] font-semibold px-2 py-0.5 rounded bg-rose-50 text-rose-700">Backtracking</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Thử chọn nhánh, gặp ngõ cụt thì lùi lại thử nhánh khác</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="stepTech('bt')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 min-h-[34px]">Bước</button>
+              <button onclick="playTech('bt')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold min-h-[34px]">Chạy</button>
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-2">
+            <svg id="svg-bt" viewBox="0 0 420 196" class="w-full h-auto block"></svg>
+          </div>
+          <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-2">
+            <span id="caption-bt" class="text-xs font-medium text-slate-700">Bắt đầu từ gốc tìm nhánh hợp lệ</span>
+            <span id="step-bt" class="mono-num text-[11px] font-bold text-indigo-600 shrink-0">1/5</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="shared/nav.js"></script>
+  <script>
+    // =========================================================================
+    // TAB NAVIGATION
+    // =========================================================================
+    const TABS = ['chart', 'rules', 'techniques'];
+    function switchTab(name) {
+      TABS.forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        const active = t === name;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        panel.classList.toggle('hidden', !active);
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: INTERACTIVE BIG-O CHART & BAR RACE
+    // =========================================================================
+    const CURVES = [
+      { id: 'o1',    label: 'O(1)',       tag: 'Hằng số',       color: '#10b981', fn: () => 1,                        enabled: true },
+      { id: 'olog',  label: 'O(log n)',   tag: 'Logarit',       color: '#0ea5e9', fn: n => Math.log2(n),              enabled: true },
+      { id: 'on',    label: 'O(n)',       tag: 'Tuyến tính',    color: '#4f46e5', fn: n => n,                         enabled: true },
+      { id: 'onlog', label: 'O(n log n)', tag: 'Tuyến tính log',color: '#7c3aed', fn: n => n * Math.log2(n),          enabled: true },
+      { id: 'on2',   label: 'O(n²)',      tag: 'Bậc hai',       color: '#f59e0b', fn: n => n * n,                     enabled: true },
+      { id: 'o2n',   label: 'O(2ⁿ)',      tag: 'Hàm mũ',        color: '#f43f5e', fn: n => Math.pow(2, n),            enabled: true }
+    ];
+
+    let currentN = 12;
+    let chartScale = 'linear'; // 'linear' | 'log'
+    let hoveredCurveId = null;
+
+    const SVG_W = 640;
+    const SVG_H = 380;
+    const PAD = { top: 22, right: 24, bottom: 38, left: 54 };
+    const PLOT_W = SVG_W - PAD.left - PAD.right;
+    const PLOT_H = SVG_H - PAD.top - PAD.bottom;
+    const MAX_N = 32;
+
+    function formatOps(val) {
+      if (val >= 1e9) return (val / 1e9).toFixed(2) + ' × 10⁹';
+      if (val >= 1e6) return (val / 1e6).toFixed(2) + ' × 10⁶';
+      if (val >= 1e4) return Math.round(val).toLocaleString('en-US');
+      if (Number.isInteger(val)) return val.toLocaleString('en-US');
+      return val < 10 ? val.toFixed(2) : Math.round(val).toLocaleString('en-US');
+    }
+
+    function getLinearYMax() {
+      // Dynamic cap so O(n^2) at n=32 (1024) fits nicely while O(2^n) shoots off the top
+      return 1024;
+    }
+
+    function xToSvg(n) {
+      return PAD.left + ((n - 1) / (MAX_N - 1)) * PLOT_W;
+    }
+
+    function yToSvg(val) {
+      if (chartScale === 'log') {
+        const maxLog = Math.log10(Math.pow(2, MAX_N)); // ~9.63
+        const safe = Math.max(1, val);
+        const ratio = Math.log10(safe) / maxLog;
+        return PAD.top + PLOT_H - Math.min(1, ratio) * PLOT_H;
+      } else {
+        const yMax = getLinearYMax();
+        const ratio = Math.min(1.04, val / yMax);
+        return PAD.top + PLOT_H - ratio * PLOT_H;
+      }
+    }
+
+    function renderCurveToggles() {
+      const wrap = document.getElementById('curveToggles');
+      wrap.innerHTML = CURVES.map(c => `
+        <button onclick="toggleCurve('${c.id}')" data-active="${c.enabled}"
+          class="curve-pill inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:border-slate-300 text-xs font-semibold text-slate-800 min-h-[34px]">
+          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${c.color}"></span>
+          <span class="mono-num">${c.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function toggleCurve(id) {
+      const c = CURVES.find(x => x.id === id);
+      if (!c) return;
+      const enabledCount = CURVES.filter(x => x.enabled).length;
+      if (c.enabled && enabledCount === 1) {
+        if (window.showToast) window.showToast('Cần hiển thị ít nhất 1 đường cong Big-O');
+        return;
+      }
+      c.enabled = !c.enabled;
+      renderCurveToggles();
+      renderBigOChart();
+      renderBarRace();
+    }
+
+    function setScale(mode) {
+      chartScale = mode;
+      const linBtn = document.getElementById('scaleLinearBtn');
+      const logBtn = document.getElementById('scaleLogBtn');
+      if (mode === 'linear') {
+        linBtn.className = 'px-2.5 py-1.5 rounded-md text-xs font-semibold bg-white text-indigo-600 shadow-sm min-h-[34px]';
+        logBtn.className = 'px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 min-h-[34px]';
+        document.getElementById('chartScaleHint').textContent = 'Y max: 1,024';
+      } else {
+        logBtn.className = 'px-2.5 py-1.5 rounded-md text-xs font-semibold bg-white text-indigo-600 shadow-sm min-h-[34px]';
+        linBtn.className = 'px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 min-h-[34px]';
+        document.getElementById('chartScaleHint').textContent = 'Y: Log₁₀(1 → 2³²)';
+      }
+      renderBigOChart();
+    }
+
+    function stepN(delta) {
+      const next = Math.max(1, Math.min(MAX_N, currentN + delta));
+      updateN(next);
+    }
+
+    function updateN(val) {
+      currentN = Math.max(1, Math.min(MAX_N, Number(val)));
+      document.getElementById('nSlider').value = currentN;
+      document.getElementById('nDisplayBadge').textContent = `n = ${currentN}`;
+      document.getElementById('raceNLabel').textContent = `n = ${currentN}`;
+      renderBigOChart();
+      renderBarRace();
+    }
+
+    function renderBigOChart() {
+      const svg = document.getElementById('bigoSvg');
+      let html = '';
+
+      // Clip path for plot area
+      html += `<defs><clipPath id="plotClip"><rect x="${PAD.left}" y="${PAD.top - 4}" width="${PLOT_W + 4}" height="${PLOT_H + 8}"/></clipPath></defs>`;
+
+      // Background subtle plot grid
+      const yTicks = chartScale === 'log'
+        ? [1, 10, 100, 1e4, 1e6, 1e9]
+        : [0, 256, 512, 768, 1024];
+
+      yTicks.forEach(tick => {
+        const y = chartScale === 'log' ? yToSvg(tick) : (PAD.top + PLOT_H - (tick / 1024) * PLOT_H);
+        const label = tick >= 1e9 ? '10⁹' : tick >= 1e6 ? '10⁶' : tick >= 1e4 ? '10⁴' : tick;
+        html += `<line x1="${PAD.left}" y1="${y}" x2="${PAD.left + PLOT_W}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3 3" stroke-width="1"/>`;
+        html += `<text x="${PAD.left - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" class="mono-num">${label}</text>`;
+      });
+
+      const xTicks = [1, 4, 8, 12, 16, 20, 24, 28, 32];
+      xTicks.forEach(tick => {
+        const x = xToSvg(tick);
+        html += `<line x1="${x}" y1="${PAD.top}" x2="${x}" y2="${PAD.top + PLOT_H}" stroke="#f1f5f9" stroke-width="1"/>`;
+        html += `<text x="${x}" y="${PAD.top + PLOT_H + 18}" text-anchor="middle" font-size="11" fill="#64748b" class="mono-num">${tick}</text>`;
+      });
+
+      // Axes
+      html += `<line x1="${PAD.left}" y1="${PAD.top}" x2="${PAD.left}" y2="${PAD.top + PLOT_H}" stroke="#cbd5e1" stroke-width="1.5"/>`;
+      html += `<line x1="${PAD.left}" y1="${PAD.top + PLOT_H}" x2="${PAD.left + PLOT_W}" y2="${PAD.top + PLOT_H}" stroke="#cbd5e1" stroke-width="1.5"/>`;
+      html += `<text x="${PAD.left + PLOT_W / 2}" y="${SVG_H - 4}" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">Kích thước đầu vào (n)</text>`;
+
+      // Curves
+      html += `<g clip-path="url(#plotClip)">`;
+      CURVES.forEach(c => {
+        if (!c.enabled) return;
+        const pts = [];
+        for (let x = 1; x <= MAX_N; x += 0.5) {
+          const val = c.fn(x);
+          const sx = xToSvg(x);
+          const sy = yToSvg(val);
+          pts.push(`${x === 1 ? 'M' : 'L'}${sx.toFixed(1)},${sy.toFixed(1)}`);
+        }
+        const isDim = hoveredCurveId && hoveredCurveId !== c.id;
+        const sw = hoveredCurveId === c.id ? 3.5 : 2.4;
+        const op = isDim ? 0.25 : 1;
+        html += `<path d="${pts.join(' ')}" fill="none" stroke="${c.color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`;
+      });
+      html += `</g>`;
+
+      // Crosshair at currentN
+      const cx = xToSvg(currentN);
+      html += `<line x1="${cx}" y1="${PAD.top}" x2="${cx}" y2="${PAD.top + PLOT_H}" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+      html += `<rect x="${cx - 18}" y="${PAD.top - 18}" width="36" height="16" rx="4" fill="#4f46e5"/>`;
+      html += `<text x="${cx}" y="${PAD.top - 7}" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" class="mono-num">n=${currentN}</text>`;
+
+      // Data points on crosshair
+      CURVES.forEach(c => {
+        if (!c.enabled) return;
+        const val = c.fn(currentN);
+        const cy = yToSvg(val);
+        if (cy < PAD.top - 2) return; // off top in linear mode
+        const isHi = hoveredCurveId === c.id;
+        html += `<circle cx="${cx}" cy="${cy}" r="${isHi ? 6 : 4.5}" fill="#ffffff" stroke="${c.color}" stroke-width="2.5"/>`;
+      });
+
+      // Invisible hit overlay for pointer scrubbing
+      html += `<rect id="chartHitArea" x="${PAD.left}" y="${PAD.top}" width="${PLOT_W}" height="${PLOT_H}" fill="transparent" style="cursor:crosshair"/>`;
+
+      svg.innerHTML = html;
+      attachChartInteractions();
+    }
+
+    function attachChartInteractions() {
+      const hit = document.getElementById('chartHitArea');
+      const svg = document.getElementById('bigoSvg');
+      const tooltip = document.getElementById('chartTooltip');
+      const container = document.getElementById('chartContainer');
+      if (!hit) return;
+
+      const calcNFromEvent = (e) => {
+        const rect = svg.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const relX = ((clientX - rect.left) / rect.width) * SVG_W;
+        const norm = Math.max(0, Math.min(1, (relX - PAD.left) / PLOT_W));
+        return Math.round(1 + norm * (MAX_N - 1));
+      };
+
+      const showTip = (e, nVal) => {
+        const rect = container.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const rows = CURVES.filter(c => c.enabled).map(c => `
+          <div class="flex items-center justify-between gap-3">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full" style="background:${c.color}"></span>
+              <span class="mono-num text-slate-200">${c.label}</span>
+            </span>
+            <span class="mono-num font-bold text-white">${formatOps(c.fn(nVal))}</span>
+          </div>
+        `).join('');
+        tooltip.innerHTML = `<div class="mono-num text-[11px] font-bold text-indigo-300 mb-1.5 pb-1 border-b border-slate-700">Tại n = ${nVal}</div><div class="space-y-1">${rows}</div>`;
+        tooltip.classList.remove('hidden');
+        let left = clientX - rect.left + 14;
+        if (left + 185 > rect.width) left = clientX - rect.left - 190;
+        let top = Math.max(8, Math.min(rect.height - 150, clientY - rect.top - 24));
+        tooltip.style.left = Math.max(8, left) + 'px';
+        tooltip.style.top = top + 'px';
+      };
+
+      hit.addEventListener('mousemove', (e) => {
+        const nVal = calcNFromEvent(e);
+        if (nVal !== currentN) updateN(nVal);
+        showTip(e, nVal);
+      });
+      hit.addEventListener('click', (e) => {
+        const nVal = calcNFromEvent(e);
+        updateN(nVal);
+      });
+      hit.addEventListener('mouseleave', () => {
+        tooltip.classList.add('hidden');
+      });
+    }
+
+    function renderBarRace() {
+      const list = document.getElementById('barRaceList');
+      const items = CURVES.map(c => ({ ...c, val: c.fn(currentN) }))
+        .sort((a, b) => a.val - b.val);
+
+      // Use log-scaled bar width so all 6 bars remain visually legible even when 2^32 is huge
+      const maxLog = Math.log10(Math.max(10, items[items.length - 1].val + 1));
+
+      list.innerHTML = items.map((item, idx) => {
+        const pct = item.val <= 1 ? 6 : Math.max(8, (Math.log10(item.val + 1) / maxLog) * 100);
+        const dim = !item.enabled ? 'opacity-40' : '';
+        return `
+          <div onmouseenter="highlightCurve('${item.id}')" onmouseleave="highlightCurve(null)"
+            class="group p-2.5 rounded-xl border border-slate-100 hover:border-slate-300 bg-slate-50/60 hover:bg-white transition cursor-pointer ${dim}">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="mono-num text-[11px] font-bold text-slate-400 w-4">#${idx + 1}</span>
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color}"></span>
+                <span class="mono-num text-xs font-bold text-slate-900">${item.label}</span>
+                <span class="text-[11px] text-slate-500 truncate hidden sm:inline">${item.tag}</span>
+              </div>
+              <span class="mono-num text-xs font-bold text-slate-900 shrink-0">${formatOps(item.val)}</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200/70 rounded-full overflow-hidden">
+              <div class="bar-fill h-full rounded-full" style="width:${pct.toFixed(1)}%; background:${item.color}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function highlightCurve(id) {
+      hoveredCurveId = id;
+      renderBigOChart();
+    }
+
+    document.getElementById('nSlider').addEventListener('input', (e) => updateN(e.target.value));
+
+    // =========================================================================
+    // TAB 2: ADDITION & MULTIPLICATION RULES PLAYGROUND
+    // =========================================================================
+    const RULE_OPTIONS = [
+      { id: '1',     label: 'O(1)',       rank: 0, calc: () => 1 },
+      { id: 'logn',  label: 'O(log n)',   rank: 1, calc: n => Math.max(1, Math.round(Math.log2(n))) },
+      { id: 'n',     label: 'O(n)',       rank: 2, calc: n => n },
+      { id: 'nlogn', label: 'O(n log n)', rank: 3, calc: n => Math.round(n * Math.log2(n)) },
+      { id: 'n2',    label: 'O(n²)',      rank: 4, calc: n => n * n }
+    ];
+
+    const MUL_TABLE = {
+      '1|1': 'O(1)', '1|logn': 'O(log n)', '1|n': 'O(n)', '1|nlogn': 'O(n log n)', '1|n2': 'O(n²)',
+      'logn|logn': 'O(log² n)', 'logn|n': 'O(n log n)', 'logn|nlogn': 'O(n log² n)', 'logn|n2': 'O(n² log n)',
+      'n|n': 'O(n²)', 'n|nlogn': 'O(n² log n)', 'n|n2': 'O(n³)',
+      'nlogn|nlogn': 'O(n² log² n)', 'nlogn|n2': 'O(n³ log n)',
+      'n2|n2': 'O(n⁴)'
+    };
+
+    let ruleA = 'n';
+    let ruleB = 'n';
+    let ruleN = 6;
+    let ruleAnimTimer = null;
+
+    function getMulBigO(a, b) {
+      const optA = RULE_OPTIONS.find(o => o.id === a);
+      const optB = RULE_OPTIONS.find(o => o.id === b);
+      const pair = optA.rank <= optB.rank ? `${a}|${b}` : `${b}|${a}`;
+      return MUL_TABLE[pair] || 'O(A × B)';
+    }
+
+    function renderRulePickers() {
+      ['A', 'B'].forEach(side => {
+        const cur = side === 'A' ? ruleA : ruleB;
+        const activeClass = side === 'A'
+          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+          : 'bg-amber-500 text-white border-amber-500 shadow-sm';
+        const wrap = document.getElementById('picker' + side);
+        wrap.innerHTML = RULE_OPTIONS.map(o => `
+          <button onclick="selectRule('${side}', '${o.id}')"
+            class="mono-num px-2.5 py-1.5 rounded-lg text-xs font-bold border transition min-h-[34px] ${cur === o.id ? activeClass : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
+            ${o.label}
+          </button>
+        `).join('');
+      });
+    }
+
+    function selectRule(side, id) {
+      stopRuleAnim();
+      if (side === 'A') ruleA = id; else ruleB = id;
+      renderRulePickers();
+      renderRulesStage();
+    }
+
+    function setRuleN(n) {
+      stopRuleAnim();
+      ruleN = n;
+      document.querySelectorAll('.rn-btn').forEach(b => {
+        const active = Number(b.dataset.rn) === n;
+        b.className = active
+          ? 'rn-btn mono-num px-2.5 py-1 rounded-md text-xs font-bold bg-white text-indigo-600 shadow-sm'
+          : 'rn-btn mono-num px-2.5 py-1 rounded-md text-xs font-bold text-slate-600';
+      });
+      renderRulesStage();
+    }
+
+    function applyRulePreset(a, b) {
+      stopRuleAnim();
+      ruleA = a;
+      ruleB = b;
+      renderRulePickers();
+      renderRulesStage();
+      playRulesAnimation();
+    }
+
+    function stopRuleAnim() {
+      if (ruleAnimTimer) {
+        clearInterval(ruleAnimTimer);
+        ruleAnimTimer = null;
+      }
+      document.getElementById('codeAddA').classList.remove('bg-indigo-500/30');
+      document.getElementById('codeAddB').classList.remove('bg-amber-500/30');
+      document.getElementById('codeMulA').classList.remove('bg-indigo-500/30');
+      document.getElementById('codeMulB').classList.remove('bg-amber-500/30');
+    }
+
+    function renderRulesStage() {
+      const optA = RULE_OPTIONS.find(o => o.id === ruleA);
+      const optB = RULE_OPTIONS.find(o => o.id === ruleB);
+      const stepsA = optA.calc(ruleN);
+      const stepsB = optB.calc(ruleN);
+      const dom = optA.rank >= optB.rank ? optA : optB;
+      const mulBigO = getMulBigO(ruleA, ruleB);
+
+      // Update Addition Card
+      document.getElementById('addResultBigO').textContent = dom.label;
+      document.getElementById('addFormulaText').textContent = `max(${optA.label}, ${optB.label}) = ${dom.label}`;
+      document.getElementById('addStepCount').textContent = `${stepsA + stepsB} bước`;
+      document.getElementById('codeAddACount').textContent = `${stepsA} bước`;
+      document.getElementById('codeAddBCount').textContent = `${stepsB} bước`;
+      document.getElementById('addDominantLabel').textContent = optA.rank === optB.rank
+        ? 'Cùng bậc tăng trưởng'
+        : (optA.rank > optB.rank ? `Chi phối: Khối A (${optA.label})` : `Chi phối: Khối B (${optB.label})`);
+
+      const capA = Math.min(stepsA, 24);
+      const capB = Math.min(stepsB, 24);
+      let addHtml = '';
+      for (let i = 0; i < capA; i++) {
+        addHtml += `<div data-add-idx="${i}" class="exec-cell w-6 h-6 rounded-md bg-indigo-100 border border-indigo-300 text-[10px] mono-num font-bold text-indigo-700 flex items-center justify-center">A</div>`;
+      }
+      if (stepsA > capA) {
+        addHtml += `<span class="mono-num text-[11px] font-bold text-indigo-600 px-1.5 self-center">+${stepsA - capA}</span>`;
+      }
+      addHtml += `<div class="w-4 h-6 flex items-center justify-center text-slate-400 font-bold text-xs">+</div>`;
+      for (let j = 0; j < capB; j++) {
+        addHtml += `<div data-add-idx="${capA + j}" class="exec-cell w-6 h-6 rounded-md bg-amber-100 border border-amber-300 text-[10px] mono-num font-bold text-amber-700 flex items-center justify-center">B</div>`;
+      }
+      if (stepsB > capB) {
+        addHtml += `<span class="mono-num text-[11px] font-bold text-amber-600 px-1.5 self-center">+${stepsB - capB}</span>`;
+      }
+      document.getElementById('addBlocksStage').innerHTML = addHtml;
+
+      // Update Multiplication Card
+      document.getElementById('mulResultBigO').textContent = mulBigO;
+      document.getElementById('mulFormulaText').textContent = `${optA.label} × ${optB.label} = ${mulBigO}`;
+      document.getElementById('mulStepCount').textContent = `${(stepsA * stepsB).toLocaleString('en-US')} bước`;
+      document.getElementById('codeMulACount').textContent = `${stepsA} lần`;
+      document.getElementById('codeMulBCount').textContent = `${stepsB} bước`;
+      document.getElementById('mulGridNote').textContent = `${stepsA} × ${stepsB}`;
+
+      const rows = Math.min(stepsA, 8);
+      const cols = Math.min(stepsB, 10);
+      let gridHtml = `<div class="inline-flex flex-col gap-1">`;
+      let cellIdx = 0;
+      for (let r = 0; r < rows; r++) {
+        gridHtml += `<div class="flex items-center gap-1">`;
+        gridHtml += `<span class="mono-num text-[10px] font-bold text-indigo-500 w-5 text-right mr-0.5">A${r + 1}</span>`;
+        for (let c = 0; c < cols; c++) {
+          gridHtml += `<div data-mul-idx="${cellIdx}" class="exec-cell w-5 h-5 rounded bg-violet-100/80 border border-violet-200 flex items-center justify-center"></div>`;
+          cellIdx++;
+        }
+        if (stepsB > cols) gridHtml += `<span class="mono-num text-[10px] text-slate-400 pl-1">…</span>`;
+        gridHtml += `</div>`;
+      }
+      if (stepsA > rows) {
+        gridHtml += `<div class="mono-num text-[10px] text-slate-400 pl-6">… còn ${stepsA - rows} hàng nữa</div>`;
+      }
+      gridHtml += `</div>`;
+      document.getElementById('mulGridStage').innerHTML = gridHtml;
+    }
+
+    function playRulesAnimation() {
+      stopRuleAnim();
+      const addCells = Array.from(document.querySelectorAll('[data-add-idx]'));
+      const mulCells = Array.from(document.querySelectorAll('[data-mul-idx]'));
+      addCells.forEach(el => {
+        el.classList.remove('bg-indigo-600', 'bg-amber-500', 'text-white', 'is-active');
+      });
+      mulCells.forEach(el => {
+        el.classList.remove('bg-violet-600', 'border-violet-700', 'is-active');
+      });
+
+      const optA = RULE_OPTIONS.find(o => o.id === ruleA);
+      const capA = Math.min(optA.calc(ruleN), 24);
+      let tick = 0;
+      const maxTicks = Math.max(addCells.length, mulCells.length);
+
+      ruleAnimTimer = setInterval(() => {
+        if (tick < addCells.length) {
+          const el = addCells[tick];
+          const isA = tick < capA;
+          el.classList.add(isA ? 'bg-indigo-600' : 'bg-amber-500', 'text-white', 'is-active');
+          setTimeout(() => el.classList.remove('is-active'), 160);
+          document.getElementById('codeAddA').classList.toggle('bg-indigo-500/30', isA);
+          document.getElementById('codeAddB').classList.toggle('bg-amber-500/30', !isA);
+        } else {
+          document.getElementById('codeAddA').classList.remove('bg-indigo-500/30');
+          document.getElementById('codeAddB').classList.remove('bg-amber-500/30');
+        }
+
+        if (tick < mulCells.length) {
+          const el = mulCells[tick];
+          el.classList.add('bg-violet-600', 'border-violet-700', 'is-active');
+          setTimeout(() => el.classList.remove('is-active'), 160);
+          document.getElementById('codeMulA').classList.add('bg-indigo-500/30');
+          document.getElementById('codeMulB').classList.add('bg-amber-500/30');
+        }
+
+        tick++;
+        if (tick >= maxTicks) {
+          stopRuleAnim();
+        }
+      }, 65);
+    }
+
+    // =========================================================================
+    // TAB 3: 4 ALGORITHM DESIGN TECHNIQUES (SVG STEP-THROUGH ANIMATIONS)
+    // =========================================================================
+    const techState = {
+      dc:     { step: 0, max: 4, timer: null },
+      dp:     { step: 0, max: 5, timer: null },
+      greedy: { step: 0, max: 5, timer: null },
+      bt:     { step: 0, max: 5, timer: null }
+    };
+
+    function renderDC(step) {
+      const svg = document.getElementById('svg-dc');
+      const captions = [
+        'Bước 1: Bài toán gốc [8, 3, 5, 2]',
+        'Bước 2 (Chia): Tách đôi thành [8, 3] và [5, 2]',
+        'Bước 3 (Trị): Tách tới phần tử đơn [8] [3] [5] [2]',
+        'Bước 4 (Gộp): Trộn có thứ tự → [3, 8], [2, 5] → [2, 3, 5, 8]'
+      ];
+      document.getElementById('caption-dc').textContent = captions[step];
+      document.getElementById('step-dc').textContent = `${step + 1}/4`;
+
+      const box = (x, y, w, text, fill, stroke, textCol) => `
+        <rect x="${x}" y="${y}" width="${w}" height="28" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>
+        <text x="${x + w/2}" y="${y + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${textCol}" class="mono-num">${text}</text>
+      `;
+
+      let h = '';
+      // Root
+      h += box(155, 10, 110, '8, 3, 5, 2', step === 0 ? '#eef2ff' : '#ffffff', step === 0 ? '#4f46e5' : '#cbd5e1', '#0f172a');
+
+      // Level 1 split
+      if (step >= 1) {
+        h += `<path d="M190,38 L115,62 M230,38 L305,62" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4 2"/>`;
+        h += box(70, 62, 90, '8, 3', step === 1 ? '#fef3c7' : '#ffffff', step === 1 ? '#f59e0b' : '#cbd5e1', '#0f172a');
+        h += box(260, 62, 90, '5, 2', step === 1 ? '#fef3c7' : '#ffffff', step === 1 ? '#f59e0b' : '#cbd5e1', '#0f172a');
+      }
+
+      // Level 2 atomic
+      if (step >= 2) {
+        h += `<path d="M95,90 L60,112 M135,90 L160,112 M285,90 L260,112 M325,90 L360,112" stroke="#f59e0b" stroke-width="1.5"/>`;
+        h += box(40, 112, 40, '8', '#e0f2fe', '#0ea5e9', '#0369a1');
+        h += box(140, 112, 40, '3', '#e0f2fe', '#0ea5e9', '#0369a1');
+        h += box(240, 112, 40, '5', '#e0f2fe', '#0ea5e9', '#0369a1');
+        h += box(340, 112, 40, '2', '#e0f2fe', '#0ea5e9', '#0369a1');
+      }
+
+      // Level 3 merged result
+      if (step >= 3) {
+        h += `<path d="M60,140 L145,160 M160,140 L185,160 M260,140 L235,160 M360,140 L275,160" stroke="#10b981" stroke-width="1.8"/>`;
+        h += box(140, 158, 140, '2, 3, 5, 8', '#d1fae5', '#10b981', '#065f46');
+      }
+
+      svg.innerHTML = h;
+    }
+
+    function renderDP(step) {
+      const svg = document.getElementById('svg-dp');
+      const vals = [0, 1, 1, 2, 3, 5];
+      const captions = [
+        'Khởi tạo cơ sở: dp[0] = 0, dp[1] = 1',
+        'Tính dp[2] = dp[1] + dp[0] = 1 (lưu vào bảng)',
+        'Tính dp[3] = dp[2] + dp[1] = 2 (tái dùng dp[2])',
+        'Tính dp[4] = dp[3] + dp[2] = 3 (tái dùng dp[3], dp[2])',
+        'Tính dp[5] = dp[4] + dp[3] = 5 — O(n) thay vì O(2ⁿ)!'
+      ];
+      document.getElementById('caption-dp').textContent = captions[step];
+      document.getElementById('step-dp').textContent = `${step + 1}/5`;
+
+      const targetIdx = step + 1; // 1..5
+      let h = `<text x="210" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#475569" class="mono-num">Bảng nhớ Fibonacci: dp[i] = dp[i-1] + dp[i-2]</text>`;
+
+      // Reuse arcs for step >= 1
+      if (step >= 1) {
+        const cur = step + 1;
+        const x1 = 42 + (cur - 2) * 60 + 26;
+        const x2 = 42 + (cur - 1) * 60 + 26;
+        const xt = 42 + cur * 60 + 26;
+        h += `<path d="M${x1},82 Q${(x1+xt)/2},36 ${xt},82" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 2"/>`;
+        h += `<path d="M${x2},82 Q${(x2+xt)/2},54 ${xt},82" fill="none" stroke="#0ea5e9" stroke-width="2"/>`;
+        h += `<rect x="${(x1+xt)/2 - 36}" y="38" width="72" height="18" rx="9" fill="#d1fae5" stroke="#10b981" stroke-width="1"/>`;
+        h += `<text x="${(x1+xt)/2}" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">Tái sử dụng</text>`;
+      }
+
+      // Draw 6 cells
+      for (let i = 0; i < 6; i++) {
+        const x = 42 + i * 60;
+        const y = 84;
+        const filled = i <= targetIdx;
+        const isCurrent = step >= 1 && i === targetIdx;
+        const isSrc = step >= 1 && (i === targetIdx - 1 || i === targetIdx - 2);
+
+        const fill = isCurrent ? '#eef2ff' : isSrc ? '#d1fae5' : filled ? '#ffffff' : '#f1f5f9';
+        const stroke = isCurrent ? '#4f46e5' : isSrc ? '#10b981' : filled ? '#94a3b8' : '#cbd5e1';
+
+        h += `<text x="${x + 26}" y="${y + 66}" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b" class="mono-num">dp[${i}]</text>`;
+        h += `<rect x="${x}" y="${y}" width="52" height="48" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${isCurrent ? 2.4 : 1.6}"/>`;
+        h += `<text x="${x + 26}" y="${y + 30}" text-anchor="middle" font-size="16" font-weight="800" fill="${filled ? '#0f172a' : '#94a3b8'}" class="mono-num">${filled ? vals[i] : '?'}</text>`;
+      }
+
+      svg.innerHTML = h;
+    }
+
+    function renderGreedy(step) {
+      const svg = document.getElementById('svg-greedy');
+      const coins = [10, 5, 2, 1];
+      const remList = [18, 8, 3, 1, 0];
+      const picked = coins.slice(0, step);
+      const rem = remList[step];
+      const captions = [
+        'Mục tiêu: Đổi 18 đơn vị với ít tờ nhất từ {10, 5, 2, 1}',
+        'Chọn mệnh giá lớn nhất ≤ 18 → Chọn 10 (còn 8)',
+        'Chọn mệnh giá lớn nhất ≤ 8 → Chọn 5 (còn 3)',
+        'Chọn mệnh giá lớn nhất ≤ 3 → Chọn 2 (còn 1)',
+        'Chọn 1 → Còn 0! Tổng: 4 tờ {10, 5, 2, 1}'
+      ];
+      document.getElementById('caption-greedy').textContent = captions[step];
+      document.getElementById('step-greedy').textContent = `${step + 1}/5`;
+
+      let h = '';
+      // Remaining progress bar
+      const pct = (rem / 18) * 320;
+      h += `<text x="50" y="28" font-size="11.5" font-weight="700" fill="#475569">Còn lại cần đổi:</text>`;
+      h += `<text x="370" y="28" text-anchor="end" font-size="13" font-weight="800" fill="${rem === 0 ? '#10b981' : '#f59e0b'}" class="mono-num">${rem} / 18</text>`;
+      h += `<rect x="50" y="38" width="320" height="14" rx="7" fill="#e2e8f0"/>`;
+      h += `<rect x="50" y="38" width="${pct}" height="14" rx="7" fill="${rem === 0 ? '#10b981' : '#f59e0b'}"/>`;
+
+      // Available coins row
+      coins.forEach((c, idx) => {
+        const cx = 86 + idx * 82;
+        const cy = 104;
+        const isCurrent = step === idx + 1;
+        const isDone = step > idx + 1;
+        const fill = isCurrent ? '#fef3c7' : isDone ? '#d1fae5' : '#ffffff';
+        const stroke = isCurrent ? '#f59e0b' : isDone ? '#10b981' : '#cbd5e1';
+        h += `<circle cx="${cx}" cy="${cy}" r="26" fill="${fill}" stroke="${stroke}" stroke-width="${isCurrent ? 2.8 : 1.8}"/>`;
+        h += `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a" class="mono-num">${c}</text>`;
+        if (isCurrent) {
+          h += `<text x="${cx}" y="${cy - 32}" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">CHỌN!</text>`;
+        }
+      });
+
+      // Picked bag
+      h += `<rect x="50" y="148" width="320" height="34" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>`;
+      h += `<text x="64" y="169" font-size="11" font-weight="700" fill="#64748b">Đã chọn:</text>`;
+      h += `<text x="128" y="169" font-size="12.5" font-weight="800" fill="#10b981" class="mono-num">${picked.length ? picked.join(' + ') + ' = ' + (18 - rem) : '—'}</text>`;
+
+      svg.innerHTML = h;
+    }
+
+    function renderBT(step) {
+      const svg = document.getElementById('svg-bt');
+      const captions = [
+        'Bắt đầu tại nút gốc S để tìm đường đến Đích',
+        'Thử nhánh trái S → A → A1',
+        'A1 gặp ngõ cụt (X) → Quay lui về A, rồi quay lui về S!',
+        'Từ S thử nhánh phải S → B',
+        'Đi tới B2 → Tìm thấy Đích hợp lệ!'
+      ];
+      document.getElementById('caption-bt').textContent = captions[step];
+      document.getElementById('step-bt').textContent = `${step + 1}/5`;
+
+      const nodes = {
+        S:  { x: 210, y: 28,  label: 'S' },
+        A:  { x: 120, y: 92,  label: 'A' },
+        B:  { x: 300, y: 92,  label: 'B' },
+        A1: { x: 70,  y: 160, label: 'X' },
+        A2: { x: 165, y: 160, label: 'X' },
+        B1: { x: 255, y: 160, label: 'X' },
+        B2: { x: 350, y: 160, label: 'OK' }
+      };
+      const edges = [
+        ['S','A'], ['S','B'], ['A','A1'], ['A','A2'], ['B','B1'], ['B','B2']
+      ];
+
+      let h = '';
+      // Draw base edges
+      edges.forEach(([u, v]) => {
+        const a = nodes[u], b = nodes[v];
+        let stroke = '#cbd5e1', sw = 1.8, dash = '';
+        if (step === 1 && ((u==='S'&&v==='A') || (u==='A'&&v==='A1'))) { stroke = '#f59e0b'; sw = 2.8; }
+        if (step >= 2 && ((u==='S'&&v==='A') || (u==='A'&&v==='A1'))) { stroke = '#f43f5e'; sw = 2.2; dash = '5 3'; }
+        if (step >= 3 && (u==='S'&&v==='B')) { stroke = '#4f46e5'; sw = 2.8; }
+        if (step >= 4 && (u==='B'&&v==='B2')) { stroke = '#10b981'; sw = 3; }
+        h += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${stroke}" stroke-width="${sw}" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`;
+      });
+
+      // Backtrack curved arrow at step 2
+      if (step === 2) {
+        h += `<path d="M55,146 Q68,85 178,34" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4 2"/>`;
+        h += `<rect x="44" y="54" width="66" height="18" rx="9" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1"/>`;
+        h += `<text x="77" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">Quay lui</text>`;
+      }
+
+      // Draw nodes
+      Object.entries(nodes).forEach(([k, n]) => {
+        let fill = '#ffffff', stroke = '#94a3b8', col = '#0f172a';
+        if (k === 'S') { fill = '#eef2ff'; stroke = '#4f46e5'; }
+        if (step === 1 && (k === 'A' || k === 'A1')) { fill = '#fef3c7'; stroke = '#f59e0b'; }
+        if (step >= 2 && k === 'A1') { fill = '#ffe4e6'; stroke = '#f43f5e'; col = '#be123c'; }
+        if (step >= 3 && k === 'B') { fill = '#eef2ff'; stroke = '#4f46e5'; }
+        if (step >= 4 && k === 'B2') { fill = '#d1fae5'; stroke = '#10b981'; col = '#065f46'; }
+        h += `<circle cx="${n.x}" cy="${n.y}" r="18" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>`;
+        h += `<text x="${n.x}" y="${n.y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="${col}" class="mono-num">${n.label}</text>`;
+      });
+
+      svg.innerHTML = h;
+    }
+
+    const techRenderers = { dc: renderDC, dp: renderDP, greedy: renderGreedy, bt: renderBT };
+
+    function stepTech(key) {
+      const st = techState[key];
+      if (st.timer) { clearInterval(st.timer); st.timer = null; }
+      st.step = (st.step + 1) % st.max;
+      techRenderers[key](st.step);
+    }
+
+    function playTech(key) {
+      const st = techState[key];
+      if (st.timer) { clearInterval(st.timer); st.timer = null; }
+      st.step = 0;
+      techRenderers[key](0);
+      st.timer = setInterval(() => {
+        st.step++;
+        if (st.step >= st.max) {
+          clearInterval(st.timer);
+          st.timer = null;
+          return;
+        }
+        techRenderers[key](st.step);
+      }, 950);
+    }
+
+    function playAllTechniques() {
+      ['dc', 'dp', 'greedy', 'bt'].forEach(playTech);
+      if (window.showToast) window.showToast('Đang chạy minh họa cả 4 kỹ thuật giải thuật');
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    renderCurveToggles();
+    updateN(12);
+    renderRulePickers();
+    renderRulesStage();
+    renderDC(0);
+    renderDP(0);
+    renderGreedy(0);
+    renderBT(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương IV: Cấu trúc dữ liệu Cây — DSA Visual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="shared/common.css" />
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --ink-primary: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --accent-hover: #4338ca;
+      --state-idle: #0ea5e9;
+      --state-compare: #f59e0b;
+      --state-swap: #f43f5e;
+      --state-done: #10b981;
+      --state-pivot: #7c3aed;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    html, body {
+      overflow-x: clip;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+    }
+
+    .font-mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .seg-tab {
+      min-height: 40px;
+      transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .seg-tab[aria-selected="true"] {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    }
+
+    .seg-tab[aria-selected="false"] {
+      color: var(--ink-secondary);
+    }
+
+    .seg-tab[aria-selected="false"]:hover {
+      background-color: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .pill-btn {
+      min-height: 40px;
+      transition: all 150ms ease;
+    }
+
+    .pill-btn.active {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tree-node-group {
+      cursor: pointer;
+      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tree-edge {
+      transition: stroke 200ms ease, stroke-width 200ms ease, opacity 200ms ease;
+    }
+
+    .arr-cell {
+      min-width: 56px;
+      transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .arr-cell:hover {
+      transform: translateY(-2px);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.84); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .pop-in {
+      animation: popIn 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pulseRing {
+      0% { opacity: 0.7; transform: scale(1); }
+      70% { opacity: 0; transform: scale(1.38); }
+      100% { opacity: 0; transform: scale(1.38); }
+    }
+
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 1.3s ease-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tree-node-group, .tree-edge, .arr-cell, .pop-in, .pulse-ring {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-page="tree" class="min-h-screen antialiased">
+  <div id="dsa-nav"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+    <!-- Compact Page Header & Primary Tab Bar -->
+    <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-600 font-mono-num">
+          <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+          <span>Chương IV</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mt-0.5">
+          Cấu trúc dữ liệu Cây
+        </h1>
+      </div>
+
+      <!-- Segmented Tab Switcher -->
+      <div role="tablist" aria-label="Chế độ học Cây" class="inline-flex p-1 bg-white border border-slate-200 rounded-xl shadow-xs self-start md:self-auto">
+        <button id="tab-btn-binary" role="tab" aria-selected="true" aria-controls="panel-binary"
+          class="seg-tab px-4 py-2 text-sm font-semibold rounded-lg inline-flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="5" r="3"></circle>
+            <circle cx="6" cy="19" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <path d="M10.5 7.5 7.5 16.5"></path>
+            <path d="M13.5 7.5 16.5 16.5"></path>
+          </svg>
+          <span>Cây nhị phân &amp; Duyệt</span>
+        </button>
+        <button id="tab-btn-bst" role="tab" aria-selected="false" aria-controls="panel-bst"
+          class="seg-tab px-4 py-2 text-sm font-semibold rounded-lg inline-flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"></path>
+            <path d="M5 9l7-6 7 6"></path>
+            <path d="M4 15h16"></path>
+          </svg>
+          <span>BST &amp; Cân bằng AVL</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: BINARY TREE & 3 TRAVERSALS + ARRAY (2i, 2i+1)      -->
+    <!-- ========================================================= -->
+    <section id="panel-binary" role="tabpanel" aria-labelledby="tab-btn-binary" class="space-y-4">
+      <!-- Toolbar -->
+      <div class="dsa-card bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Traversal Mode -->
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Phép duyệt cây">
+            <button data-trav="preorder" class="trav-mode-btn pill-btn active px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-200 bg-white text-slate-700 font-medium">
+              Tiền thứ tự <span class="font-mono-num text-xs opacity-75 ml-1">NLR</span>
+            </button>
+            <button data-trav="inorder" class="trav-mode-btn pill-btn px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-200 bg-white text-slate-700 font-medium">
+              Trung thứ tự <span class="font-mono-num text-xs opacity-75 ml-1">LNR</span>
+            </button>
+            <button data-trav="postorder" class="trav-mode-btn pill-btn px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-200 bg-white text-slate-700 font-medium">
+              Hậu thứ tự <span class="font-mono-num text-xs opacity-75 ml-1">LRN</span>
+            </button>
+          </div>
+
+          <!-- Preset Selector -->
+          <div class="flex items-center gap-2">
+            <label for="bt-preset" class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Cây mẫu</label>
+            <select id="bt-preset" class="min-h-[40px] px-3 py-1.5 text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="syllabus">Cây chuẩn (A–H)</option>
+              <option value="sparse">Cây không đầy đủ (lệch)</option>
+              <option value="expr">Cây biểu thức (+, *, -)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Playback Row -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="bt-play" class="dsa-btn dsa-btn-primary min-h-[40px] px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold inline-flex items-center gap-2 transition">
+              <svg id="bt-play-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              <span id="bt-play-label">Chạy</span>
+            </button>
+            <button id="bt-prev" class="dsa-btn min-h-[40px] px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold inline-flex items-center gap-1.5 transition" title="Bước trước">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+              <span class="hidden sm:inline">Lùi</span>
+            </button>
+            <button id="bt-step" class="dsa-btn min-h-[40px] px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold inline-flex items-center gap-1.5 transition" title="Từng bước">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+              <span>Từng bước</span>
+            </button>
+            <button id="bt-reset" class="dsa-btn min-h-[40px] px-3 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold inline-flex items-center gap-1.5 transition" title="Đặt lại">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+              <span class="hidden sm:inline">Đặt lại</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Tốc độ</span>
+            <input id="bt-speed" type="range" min="1" max="5" step="1" value="3" class="w-24 accent-indigo-600 cursor-pointer" aria-label="Tốc độ duyệt cây" />
+            <span id="bt-speed-val" class="font-mono-num text-xs font-semibold text-slate-700 w-9">1.0x</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Workspace: SVG Tree + Node Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- SVG Binary Tree Canvas -->
+        <div class="lg:col-span-8 dsa-card bg-white border border-slate-200 rounded-2xl p-4 shadow-xs flex flex-col justify-between gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="bt-step-banner" class="dsa-step-banner flex-1 min-w-[200px] px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-500 shrink-0"></span>
+              <span id="bt-banner-text">Chọn nút để xem chỉ số 2i / 2i+1 hoặc nhấn Chạy để duyệt cây.</span>
+            </div>
+            <span id="bt-step-counter" class="font-mono-num text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600">0 / 0</span>
+          </div>
+
+          <div class="w-full overflow-hidden rounded-xl bg-slate-50/70 border border-slate-100">
+            <svg id="bt-svg" viewBox="0 0 640 300" class="w-full h-auto block select-none" role="img" aria-label="Biểu đồ cây nhị phân"></svg>
+          </div>
+
+          <!-- Output Sequence Strip -->
+          <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 shrink-0">Thứ tự kết quả:</span>
+            <div id="bt-output" class="flex flex-wrap items-center gap-1.5 min-h-[32px]">
+              <span class="text-xs text-slate-400 font-mono-num">— Chưa duyệt —</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side Inspector: [LChild | Data | RChild] + Legend -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="dsa-card bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold text-slate-900">Cấu trúc nút liên kết</h2>
+              <span id="bt-insp-idx" class="font-mono-num text-xs font-bold px-2 py-0.5 rounded-md bg-violet-100 text-violet-700">i = 1</span>
+            </div>
+
+            <!-- [LChild | Data | RChild] visual struct -->
+            <div class="grid grid-cols-3 rounded-xl overflow-hidden border border-slate-200 text-center font-mono-num">
+              <button id="bt-insp-left-btn" class="p-2.5 bg-indigo-50/70 hover:bg-indigo-100/80 transition border-r border-slate-200 flex flex-col items-center justify-center">
+                <span class="text-[10px] font-semibold uppercase text-indigo-600">LChild</span>
+                <span id="bt-insp-left" class="text-sm font-bold text-slate-800 mt-0.5">B</span>
+              </button>
+              <div class="p-2.5 bg-violet-50 border-r border-slate-200 flex flex-col items-center justify-center">
+                <span class="text-[10px] font-semibold uppercase text-violet-600">Data</span>
+                <span id="bt-insp-data" class="text-base font-extrabold text-violet-900 mt-0.5">A</span>
+              </div>
+              <button id="bt-insp-right-btn" class="p-2.5 bg-sky-50/70 hover:bg-sky-100/80 transition flex flex-col items-center justify-center">
+                <span class="text-[10px] font-semibold uppercase text-sky-600">RChild</span>
+                <span id="bt-insp-right" class="text-sm font-bold text-slate-800 mt-0.5">C</span>
+              </button>
+            </div>
+
+            <!-- Index Formulas -->
+            <div class="grid grid-cols-3 gap-2 font-mono-num text-xs">
+              <div class="p-2 rounded-lg bg-slate-50 border border-slate-200/80 text-center">
+                <div class="text-[10px] text-slate-500">Cha ⌊i/2⌋</div>
+                <div id="bt-form-parent" class="font-bold text-slate-800 mt-0.5">—</div>
+              </div>
+              <div class="p-2 rounded-lg bg-indigo-50/60 border border-indigo-200/70 text-center">
+                <div class="text-[10px] text-indigo-600">Trái 2i</div>
+                <div id="bt-form-left" class="font-bold text-indigo-800 mt-0.5">2 (B)</div>
+              </div>
+              <div class="p-2 rounded-lg bg-sky-50/60 border border-sky-200/70 text-center">
+                <div class="text-[10px] text-sky-600">Phải 2i+1</div>
+                <div id="bt-form-right" class="font-bold text-sky-800 mt-0.5">3 (C)</div>
+              </div>
+            </div>
+
+            <!-- Rule summary chip -->
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-600">Quy tắc duyệt</span>
+              <span id="bt-rule-chip" class="font-mono-num font-bold text-indigo-700">Gốc → Trái → Phải</span>
+            </div>
+          </div>
+
+          <!-- Compact Color Legend -->
+          <div class="dsa-card bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Trạng thái nút</h3>
+            <div class="grid grid-cols-2 gap-2 text-xs font-medium text-slate-700">
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-sky-500"></span>Chưa duyệt</div>
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-500"></span>Đang thăm</div>
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-500"></span>Đã xuất kết quả</div>
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-violet-600"></span>Đang chọn (i)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Synced Array Storage (1-based: 2i, 2i+1) -->
+      <div class="dsa-card bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm font-bold text-slate-900">Lưu trữ bằng mảng (chỉ số 1-based)</h2>
+            <span class="font-mono-num text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Trái = 2i · Phải = 2i+1</span>
+          </div>
+          <span class="text-xs text-slate-500">Di chuột hoặc chạm vào ô để đối chiếu với cây</span>
+        </div>
+        <div id="bt-array-strip" class="flex items-stretch gap-2 overflow-x-auto pb-1.5 pt-1"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: BST & AVL SELF-BALANCING TREE                      -->
+    <!-- ========================================================= -->
+    <section id="panel-bst" role="tabpanel" aria-labelledby="tab-btn-bst" class="hidden space-y-4">
+      <!-- Toolbar -->
+      <div class="dsa-card bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Mode Toggle: BST vs AVL -->
+          <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200">
+            <button id="mode-bst-btn" class="min-h-[36px] px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-lg bg-white text-indigo-700 shadow-xs transition">
+              BST (Tìm kiếm)
+            </button>
+            <button id="mode-avl-btn" class="min-h-[36px] px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">
+              AVL (Cân bằng BF)
+            </button>
+          </div>
+
+          <!-- Input & Operations -->
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="bst-input" type="number" min="1" max="99" placeholder="1–99"
+              class="font-mono-num min-h-[40px] w-20 px-3 py-1.5 text-sm font-bold bg-slate-50 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="bst-insert-btn" class="min-h-[40px] px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span>Thêm</span>
+            </button>
+            <button id="bst-search-btn" class="min-h-[40px] px-3.5 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <span>Tìm</span>
+            </button>
+            <button id="bst-delete-btn" class="min-h-[40px] px-3.5 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+              <span>Xóa</span>
+            </button>
+          </div>
+
+          <!-- Sample & Clear -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="bst-sample-btn" class="min-h-[40px] px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">Cây mẫu</button>
+            <button id="bst-clear-btn" class="min-h-[40px] px-3 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs sm:text-sm font-semibold transition">Xóa rỗng</button>
+          </div>
+        </div>
+
+        <!-- AVL Quick Rotation Demos (shown only in AVL mode) -->
+        <div id="avl-demo-row" class="hidden flex-wrap items-center gap-2 pt-2.5 border-t border-slate-100">
+          <span class="text-xs font-bold uppercase tracking-wider text-violet-700 mr-1">Thử phép xoay AVL:</span>
+          <button data-avl-demo="LL" class="avl-demo-btn min-h-[36px] px-3 py-1 rounded-lg border border-violet-200 bg-violet-50 hover:bg-violet-100 text-violet-800 text-xs font-mono-num font-bold transition">Demo LL (Xoay phải)</button>
+          <button data-avl-demo="RR" class="avl-demo-btn min-h-[36px] px-3 py-1 rounded-lg border border-violet-200 bg-violet-50 hover:bg-violet-100 text-violet-800 text-xs font-mono-num font-bold transition">Demo RR (Xoay trái)</button>
+          <button data-avl-demo="LR" class="avl-demo-btn min-h-[36px] px-3 py-1 rounded-lg border border-violet-200 bg-violet-50 hover:bg-violet-100 text-violet-800 text-xs font-mono-num font-bold transition">Demo LR (Trái → Phải)</button>
+          <button data-avl-demo="RL" class="avl-demo-btn min-h-[36px] px-3 py-1 rounded-lg border border-violet-200 bg-violet-50 hover:bg-violet-100 text-violet-800 text-xs font-mono-num font-bold transition">Demo RL (Phải → Trái)</button>
+        </div>
+
+        <!-- Playback Row -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="bst-play" class="min-h-[40px] px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold inline-flex items-center gap-2 transition">
+              <svg id="bst-play-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              <span id="bst-play-label">Chạy</span>
+            </button>
+            <button id="bst-prev" class="min-h-[40px] px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold inline-flex items-center gap-1.5 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+              <span class="hidden sm:inline">Lùi</span>
+            </button>
+            <button id="bst-step" class="min-h-[40px] px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold inline-flex items-center gap-1.5 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+              <span>Từng bước</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Tốc độ</span>
+            <input id="bst-speed" type="range" min="1" max="5" step="1" value="3" class="w-24 accent-indigo-600 cursor-pointer" aria-label="Tốc độ hoạt họa BST" />
+            <span id="bst-speed-val" class="font-mono-num text-xs font-semibold text-slate-700 w-9">1.0x</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BST/AVL Canvas Card -->
+      <div class="dsa-card bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="dsa-step-banner flex-1 min-w-[220px] px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 flex items-center gap-2">
+            <span id="bst-banner-dot" class="w-2.5 h-2.5 rounded-full bg-indigo-500 shrink-0"></span>
+            <span id="bst-banner-text">Nhập số (1–99) rồi chọn Thêm, Tìm hoặc Xóa để xem đường đi từ gốc.</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="bst-rotation-badge" class="hidden font-mono-num text-xs font-bold px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 border border-rose-200"></span>
+            <span id="bst-step-counter" class="font-mono-num text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600">0 / 0</span>
+          </div>
+        </div>
+
+        <div class="w-full overflow-hidden rounded-xl bg-slate-50/70 border border-slate-100">
+          <svg id="bst-svg" viewBox="0 0 760 360" class="w-full h-auto block select-none" role="img" aria-label="Biểu đồ cây BST / AVL"></svg>
+        </div>
+
+        <!-- Bottom Metrics & Inorder Strip -->
+        <div class="pt-2.5 border-t border-slate-100 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Duyệt LNR (tăng dần):</span>
+            <div id="bst-inorder" class="flex flex-wrap items-center gap-1"></div>
+          </div>
+          <div class="flex items-center gap-3 font-mono-num text-xs text-slate-600 shrink-0">
+            <span>Nút: <strong id="bst-stat-n" class="text-slate-900">0</strong></span>
+            <span>Chiều cao: <strong id="bst-stat-h" class="text-slate-900">0</strong></span>
+            <span id="bst-stat-bf-legend" class="hidden text-violet-700 font-semibold">BF = hL − hR</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="shared/nav.js"></script>
+  <script>
+    (() => {
+      const toast = (msg) => { if (typeof window.showToast === 'function') window.showToast(msg); };
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const svgEl = (tag, attrs = {}) => {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+        return el;
+      };
+
+      const SPEED_MAP = { 1: { ms: 1350, label: '0.5x' }, 2: { ms: 950, label: '0.75x' }, 3: { ms: 650, label: '1.0x' }, 4: { ms: 400, label: '1.5x' }, 5: { ms: 220, label: '2.5x' } };
+
+      /* =================================================================
+         TAB SWITCHING
+         ================================================================= */
+      const tabBinaryBtn = document.getElementById('tab-btn-binary');
+      const tabBstBtn = document.getElementById('tab-btn-bst');
+      const panelBinary = document.getElementById('panel-binary');
+      const panelBst = document.getElementById('panel-bst');
+
+      function switchMainTab(which) {
+        stopBtTimer();
+        stopBstTimer();
+        const isBinary = which === 'binary';
+        tabBinaryBtn.setAttribute('aria-selected', String(isBinary));
+        tabBstBtn.setAttribute('aria-selected', String(!isBinary));
+        panelBinary.classList.toggle('hidden', !isBinary);
+        panelBst.classList.toggle('hidden', isBinary);
+      }
+
+      tabBinaryBtn.addEventListener('click', () => switchMainTab('binary'));
+      tabBstBtn.addEventListener('click', () => switchMainTab('bst'));
+
+      /* =================================================================
+         TAB 1: BINARY TREE, 3 TRAVERSALS & 1-BASED ARRAY (2i, 2i+1)
+         ================================================================= */
+      const BT_PRESETS = {
+        syllabus: {
+          // Classic 7-node tree A, B, C, E, F, G, H
+          nodes: { 1: 'A', 2: 'B', 3: 'C', 4: 'E', 5: 'F', 6: 'G', 7: 'H' },
+          maxSlot: 7
+        },
+        sparse: {
+          // Demonstrates empty slots in 2i / 2i+1 array
+          nodes: { 1: 'A', 2: 'B', 3: 'C', 4: 'D', 7: 'E', 8: 'F', 9: 'G' },
+          maxSlot: 11
+        },
+        expr: {
+          // Expression tree: (a * b) + (c - d)
+          nodes: { 1: '+', 2: '*', 3: '-', 4: 'a', 5: 'b', 6: 'c', 7: 'd' },
+          maxSlot: 7
+        }
+      };
+
+      const TRAV_RULES = {
+        preorder: 'Gốc → Trái → Phải',
+        inorder: 'Trái → Gốc → Phải',
+        postorder: 'Trái → Phải → Gốc'
+      };
+
+      let btPresetKey = 'syllabus';
+      let btTravMode = 'preorder';
+      let btSelectedIdx = 1;
+      let btHoverIdx = null;
+      let btFrames = [];
+      let btStepIdx = -1;
+      let btTimer = null;
+
+      function getBtNodes() { return BT_PRESETS[btPresetKey].nodes; }
+
+      function computeBtPositions(nodes) {
+        const pos = {};
+        const levelY = [0, 52, 130, 210, 272];
+        for (const k of Object.keys(nodes)) {
+          const i = Number(k);
+          const depth = Math.floor(Math.log2(i)); // 0..3
+          const levelStart = 1 << depth;
+          const offset = i - levelStart;
+          const count = 1 << depth;
+          const pad = 44;
+          const usable = 640 - pad * 2;
+          const x = pad + ((offset + 0.5) / count) * usable;
+          const y = levelY[depth + 1] || 272;
+          pos[i] = { x, y };
+        }
+        return pos;
+      }
+
+      function buildTraversalFrames() {
+        const nodes = getBtNodes();
+        const frames = [];
+        const visited = [];
+        const mode = btTravMode;
+
+        function dfs(i, parentIdx) {
+          if (!nodes[i]) return;
+          const val = nodes[i];
+          frames.push({
+            active: i,
+            edge: parentIdx ? [parentIdx, i] : null,
+            visited: [...visited],
+            text: `Đi tới nút ${val} (chỉ số i = ${i})`
+          });
+
+          if (mode === 'preorder') {
+            visited.push({ idx: i, val });
+            frames.push({
+              active: i,
+              edge: null,
+              visited: [...visited],
+              emitted: i,
+              text: `Thăm Gốc: xuất ${val} vào kết quả`
+            });
+            dfs(2 * i, i);
+            dfs(2 * i + 1, i);
+          } else if (mode === 'inorder') {
+            dfs(2 * i, i);
+            visited.push({ idx: i, val });
+            frames.push({
+              active: i,
+              edge: null,
+              visited: [...visited],
+              emitted: i,
+              text: `Thăm Gốc (sau nhánh trái): xuất ${val} vào kết quả`
+            });
+            dfs(2 * i + 1, i);
+          } else {
+            dfs(2 * i, i);
+            dfs(2 * i + 1, i);
+            visited.push({ idx: i, val });
+            frames.push({
+              active: i,
+              edge: null,
+              visited: [...visited],
+              emitted: i,
+              text: `Thăm Gốc (sau 2 nhánh con): xuất ${val} vào kết quả`
+            });
+          }
+        }
+
+        dfs(1, null);
+        frames.push({
+          active: null,
+          edge: null,
+          visited: [...visited],
+          done: true,
+          text: `Hoàn tất duyệt ${mode === 'preorder' ? 'Tiền thứ tự (NLR)' : mode === 'inorder' ? 'Trung thứ tự (LNR)' : 'Hậu thứ tự (LRN)'}: ${visited.map(v => v.val).join(' → ')}`
+        });
+        return frames;
+      }
+
+      function renderBtInspector() {
+        const nodes = getBtNodes();
+        const focus = btHoverIdx || btSelectedIdx || 1;
+        const val = nodes[focus] ?? '∅';
+        const leftIdx = focus * 2;
+        const rightIdx = focus * 2 + 1;
+        const parentIdx = Math.floor(focus / 2);
+
+        document.getElementById('bt-insp-idx').textContent = `i = ${focus}`;
+        document.getElementById('bt-insp-data').textContent = val;
+        document.getElementById('bt-insp-left').textContent = nodes[leftIdx] ?? 'NULL';
+        document.getElementById('bt-insp-right').textContent = nodes[rightIdx] ?? 'NULL';
+
+        document.getElementById('bt-form-parent').textContent = parentIdx >= 1 ? `${parentIdx} (${nodes[parentIdx] ?? '∅'})` : 'Gốc';
+        document.getElementById('bt-form-left').textContent = nodes[leftIdx] ? `${leftIdx} (${nodes[leftIdx]})` : `${leftIdx} (∅)`;
+        document.getElementById('bt-form-right').textContent = nodes[rightIdx] ? `${rightIdx} (${nodes[rightIdx]})` : `${rightIdx} (∅)`;
+        document.getElementById('bt-rule-chip').textContent = TRAV_RULES[btTravMode];
+
+        const lBtn = document.getElementById('bt-insp-left-btn');
+        const rBtn = document.getElementById('bt-insp-right-btn');
+        lBtn.disabled = !nodes[leftIdx];
+        rBtn.disabled = !nodes[rightIdx];
+        lBtn.classList.toggle('opacity-50', !nodes[leftIdx]);
+        rBtn.classList.toggle('opacity-50', !nodes[rightIdx]);
+      }
+
+      function renderBtAll() {
+        const nodes = getBtNodes();
+        const pos = computeBtPositions(nodes);
+        const frame = btStepIdx >= 0 ? btFrames[btStepIdx] : null;
+        const visitedSet = new Set(frame ? frame.visited.map(v => v.idx) : []);
+        const focus = btHoverIdx || btSelectedIdx;
+        const focusLeft = focus ? focus * 2 : null;
+        const focusRight = focus ? focus * 2 + 1 : null;
+
+        // Banner & counter
+        const bannerText = document.getElementById('bt-banner-text');
+        const counter = document.getElementById('bt-step-counter');
+        bannerText.textContent = frame ? frame.text : 'Chạm/di chuột vào nút hoặc ô mảng để xem quan hệ 2i / 2i+1.';
+        counter.textContent = `${Math.max(0, btStepIdx + 1)} / ${btFrames.length}`;
+
+        // Render SVG
+        const svg = document.getElementById('bt-svg');
+        svg.innerHTML = '';
+
+        // Edges
+        for (const k of Object.keys(nodes)) {
+          const i = Number(k);
+          if (i === 1) continue;
+          const p = Math.floor(i / 2);
+          if (!pos[p]) continue;
+          const isTravEdge = frame && frame.edge && frame.edge[0] === p && frame.edge[1] === i;
+          const isFocusLeftEdge = focus === p && i === focusLeft;
+          const isFocusRightEdge = focus === p && i === focusRight;
+
+          let stroke = '#cbd5e1';
+          let sw = 2;
+          if (isTravEdge) { stroke = '#f59e0b'; sw = 3.5; }
+          else if (isFocusLeftEdge) { stroke = '#4f46e5'; sw = 3; }
+          else if (isFocusRightEdge) { stroke = '#0ea5e9'; sw = 3; }
+
+          svg.appendChild(svgEl('line', {
+            x1: pos[p].x, y1: pos[p].y,
+            x2: pos[i].x, y2: pos[i].y,
+            stroke, 'stroke-width': sw, class: 'tree-edge'
+          }));
+        }
+
+        // Nodes
+        for (const k of Object.keys(nodes)) {
+          const i = Number(k);
+          const { x, y } = pos[i];
+          const val = nodes[i];
+          const isActive = frame && frame.active === i;
+          const isVisited = visitedSet.has(i);
+          const isFocus = focus === i;
+          const isChildL = focusLeft === i;
+          const isChildR = focusRight === i;
+
+          let fill = '#ffffff';
+          let stroke = '#0ea5e9';
+          let textFill = '#0f172a';
+          let sw = 2.4;
+
+          if (isActive) { fill = '#fef3c7'; stroke = '#f59e0b'; sw = 3.2; }
+          else if (isVisited) { fill = '#d1fae5'; stroke = '#10b981'; sw = 2.6; }
+          else if (isFocus) { fill = '#ede9fe'; stroke = '#7c3aed'; sw = 3; }
+
+          const g = svgEl('g', { class: 'tree-node-group', transform: `translate(${x}, ${y})` });
+
+          if (isActive) {
+            g.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 24, fill: 'none', stroke: '#f59e0b', 'stroke-width': 2.5, class: 'pulse-ring' }));
+          }
+          if (isChildL || isChildR) {
+            g.appendChild(svgEl('circle', {
+              cx: 0, cy: 0, r: 27, fill: 'none',
+              stroke: isChildL ? '#4f46e5' : '#0ea5e9',
+              'stroke-width': 2, 'stroke-dasharray': '4 3'
+            }));
+          }
+
+          g.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 22, fill, stroke, 'stroke-width': sw }));
+
+          const label = svgEl('text', {
+            x: 0, y: 1, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+            fill: textFill, 'font-family': 'JetBrains Mono, monospace', 'font-size': 15, 'font-weight': 700
+          });
+          label.textContent = val;
+          g.appendChild(label);
+
+          // Index badge i
+          g.appendChild(svgEl('rect', {
+            x: 13, y: -26, width: 18, height: 15, rx: 5,
+            fill: isFocus ? '#7c3aed' : isChildL ? '#4f46e5' : isChildR ? '#0ea5e9' : '#e2e8f0'
+          }));
+          const idxTxt = svgEl('text', {
+            x: 22, y: -18.5, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+            fill: (isFocus || isChildL || isChildR) ? '#ffffff' : '#475569',
+            'font-family': 'JetBrains Mono, monospace', 'font-size': 9.5, 'font-weight': 700
+          });
+          idxTxt.textContent = String(i);
+          g.appendChild(idxTxt);
+
+          g.addEventListener('mouseenter', () => { btHoverIdx = i; renderBtAll(); });
+          g.addEventListener('mouseleave', () => { btHoverIdx = null; renderBtAll(); });
+          g.addEventListener('click', () => { btSelectedIdx = i; renderBtAll(); });
+
+          svg.appendChild(g);
+        }
+
+        // Output Sequence Strip
+        const outEl = document.getElementById('bt-output');
+        outEl.innerHTML = '';
+        if (!frame || frame.visited.length === 0) {
+          outEl.innerHTML = '<span class="text-xs text-slate-400 font-mono-num">— Chưa duyệt —</span>';
+        } else {
+          frame.visited.forEach((item, idx) => {
+            if (idx > 0) {
+              const arrow = document.createElement('span');
+              arrow.className = 'text-slate-400 font-mono-num text-xs';
+              arrow.textContent = '→';
+              outEl.appendChild(arrow);
+            }
+            const pill = document.createElement('span');
+            const isNewest = idx === frame.visited.length - 1 && frame.emitted === item.idx;
+            pill.className = `pop-in font-mono-num text-xs font-bold px-2.5 py-1 rounded-lg border ${
+              isNewest
+                ? 'bg-amber-100 border-amber-400 text-amber-900'
+                : 'bg-emerald-50 border-emerald-300 text-emerald-800'
+            }`;
+            pill.textContent = item.val;
+            outEl.appendChild(pill);
+          });
+        }
+
+        // Synced Array Strip (1..maxSlot)
+        const arrEl = document.getElementById('bt-array-strip');
+        arrEl.innerHTML = '';
+        const maxSlot = Math.max(BT_PRESETS[btPresetKey].maxSlot, focusRight && nodes[focusRight] ? focusRight : 0);
+        for (let i = 1; i <= maxSlot; i++) {
+          const val = nodes[i];
+          const isFocus = focus === i;
+          const isL = focusLeft === i;
+          const isR = focusRight === i;
+          const isParent = focus && Math.floor(focus / 2) === i;
+          const isActive = frame && frame.active === i;
+
+          let cardCls = 'bg-slate-50 border-slate-200 text-slate-700';
+          let tag = '';
+          let tagCls = 'text-slate-400';
+
+          if (isActive) { cardCls = 'bg-amber-50 border-amber-400 ring-2 ring-amber-200'; tag = 'đang thăm'; tagCls = 'text-amber-700'; }
+          else if (isFocus) { cardCls = 'bg-violet-50 border-violet-500 ring-2 ring-violet-200'; tag = 'i'; tagCls = 'text-violet-700 font-bold'; }
+          else if (isL) { cardCls = 'bg-indigo-50 border-indigo-400'; tag = '2i (L)'; tagCls = 'text-indigo-700 font-bold'; }
+          else if (isR) { cardCls = 'bg-sky-50 border-sky-400'; tag = '2i+1 (R)'; tagCls = 'text-sky-700 font-bold'; }
+          else if (isParent) { cardCls = 'bg-slate-100 border-slate-400'; tag = '⌊i/2⌋'; tagCls = 'text-slate-600 font-semibold'; }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `arr-cell shrink-0 rounded-xl border p-2 text-center font-mono-num flex flex-col items-center justify-between ${cardCls}`;
+          btn.innerHTML = `
+            <span class="text-[10px] font-semibold text-slate-400">[${i}]</span>
+            <span class="text-sm font-extrabold my-0.5 ${val ? 'text-slate-900' : 'text-slate-300'}">${val ?? '∅'}</span>
+            <span class="text-[10px] leading-tight min-h-[14px] ${tagCls}">${tag || (i === 1 ? 'Gốc' : '')}</span>
+          `;
+          btn.addEventListener('mouseenter', () => { btHoverIdx = i; renderBtAll(); });
+          btn.addEventListener('mouseleave', () => { btHoverIdx = null; renderBtAll(); });
+          btn.addEventListener('click', () => { btSelectedIdx = i; renderBtAll(); });
+          arrEl.appendChild(btn);
+        }
+
+        renderBtInspector();
+      }
+
+      function updateBtPlayBtn() {
+        const playing = btTimer !== null;
+        document.getElementById('bt-play-label').textContent = playing ? 'Tạm dừng' : 'Chạy';
+        document.getElementById('bt-play-icon').innerHTML = playing
+          ? '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>'
+          : '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
+      }
+
+      function stopBtTimer() {
+        if (btTimer) { clearInterval(btTimer); btTimer = null; }
+        updateBtPlayBtn();
+      }
+
+      function resetBtTraversal() {
+        stopBtTimer();
+        btFrames = buildTraversalFrames();
+        btStepIdx = -1;
+        renderBtAll();
+      }
+
+      function stepBtForward() {
+        if (btStepIdx < btFrames.length - 1) {
+          btStepIdx++;
+          renderBtAll();
+          if (btStepIdx === btFrames.length - 1) stopBtTimer();
+        } else {
+          stopBtTimer();
+        }
+      }
+
+      document.getElementById('bt-play').addEventListener('click', () => {
+        if (btTimer) { stopBtTimer(); return; }
+        if (btStepIdx >= btFrames.length - 1) btStepIdx = -1;
+        stepBtForward();
+        const ms = SPEED_MAP[document.getElementById('bt-speed').value].ms;
+        btTimer = setInterval(stepBtForward, ms);
+        updateBtPlayBtn();
+      });
+
+      document.getElementById('bt-step').addEventListener('click', () => { stopBtTimer(); stepBtForward(); });
+      document.getElementById('bt-prev').addEventListener('click', () => {
+        stopBtTimer();
+        if (btStepIdx > -1) { btStepIdx--; renderBtAll(); }
+      });
+      document.getElementById('bt-reset').addEventListener('click', resetBtTraversal);
+
+      document.getElementById('bt-speed').addEventListener('input', (e) => {
+        const cfg = SPEED_MAP[e.target.value];
+        document.getElementById('bt-speed-val').textContent = cfg.label;
+        if (btTimer) {
+          clearInterval(btTimer);
+          btTimer = setInterval(stepBtForward, cfg.ms);
+        }
+      });
+
+      document.querySelectorAll('.trav-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.trav-mode-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          btTravMode = btn.dataset.trav;
+          resetBtTraversal();
+        });
+      });
+
+      document.getElementById('bt-preset').addEventListener('change', (e) => {
+        btPresetKey = e.target.value;
+        btSelectedIdx = 1;
+        resetBtTraversal();
+      });
+
+      document.getElementById('bt-insp-left-btn').addEventListener('click', () => {
+        const next = (btSelectedIdx || 1) * 2;
+        if (getBtNodes()[next]) { btSelectedIdx = next; renderBtAll(); }
+      });
+      document.getElementById('bt-insp-right-btn').addEventListener('click', () => {
+        const next = (btSelectedIdx || 1) * 2 + 1;
+        if (getBtNodes()[next]) { btSelectedIdx = next; renderBtAll(); }
+      });
+
+      /* =================================================================
+         TAB 2: BST & AVL SELF-BALANCING TREE WITH SNAPSHOT ENGINE
+         ================================================================= */
+      let bstMode = 'bst'; // 'bst' | 'avl'
+      let nextNodeId = 1;
+      let bstRoot = null;
+      let bstFrames = [];
+      let bstStepIdx = 0;
+      let bstTimer = null;
+
+      function createNode(val) {
+        return { id: nextNodeId++, val, left: null, right: null, h: 1 };
+      }
+
+      function cloneTree(node) {
+        if (!node) return null;
+        return { id: node.id, val: node.val, h: node.h, left: cloneTree(node.left), right: cloneTree(node.right) };
+      }
+
+      function height(n) { return n ? n.h : 0; }
+      function updateHeight(n) { if (n) n.h = 1 + Math.max(height(n.left), height(n.right)); }
+      function getBF(n) { return n ? height(n.left) - height(n.right) : 0; }
+
+      function recomputeHeights(n) {
+        if (!n) return 0;
+        const lh = recomputeHeights(n.left);
+        const rh = recomputeHeights(n.right);
+        n.h = 1 + Math.max(lh, rh);
+        return n.h;
+      }
+
+      function rotateRight(y) {
+        const x = y.left;
+        const T2 = x.right;
+        x.right = y;
+        y.left = T2;
+        updateHeight(y);
+        updateHeight(x);
+        return x;
+      }
+
+      function rotateLeft(x) {
+        const y = x.right;
+        const T2 = y.left;
+        y.left = x;
+        x.right = T2;
+        updateHeight(x);
+        updateHeight(y);
+        return y;
+      }
+
+      function insertSilentAVL(node, val) {
+        if (!node) return createNode(val);
+        if (val < node.val) node.left = insertSilentAVL(node.left, val);
+        else if (val > node.val) node.right = insertSilentAVL(node.right, val);
+        else return node;
+        updateHeight(node);
+        const bf = getBF(node);
+        if (bf > 1 && val < node.left.val) return rotateRight(node);
+        if (bf < -1 && val > node.right.val) return rotateLeft(node);
+        if (bf > 1 && val > node.left.val) { node.left = rotateLeft(node.left); return rotateRight(node); }
+        if (bf < -1 && val < node.right.val) { node.right = rotateRight(node.right); return rotateLeft(node); }
+        return node;
+      }
+
+      function insertSilentBST(node, val) {
+        if (!node) return createNode(val);
+        if (val < node.val) node.left = insertSilentBST(node.left, val);
+        else if (val > node.val) node.right = insertSilentBST(node.right, val);
+        updateHeight(node);
+        return node;
+      }
+
+      function collectInorder(node, out = []) {
+        if (!node) return out;
+        collectInorder(node.left, out);
+        out.push(node.val);
+        collectInorder(node.right, out);
+        return out;
+      }
+
+      function countNodes(node) {
+        if (!node) return 0;
+        return 1 + countNodes(node.left) + countNodes(node.right);
+      }
+
+      // Compute clean non-overlapping SVG coordinates for BST/AVL
+      function layoutBst(root) {
+        const coords = new Map();
+        const edges = [];
+        if (!root) return { coords, edges };
+
+        function traverse(node, depth, xMin, xMax) {
+          const x = (xMin + xMax) / 2;
+          const y = 44 + depth * 64;
+          coords.set(node.id, { x, y, node });
+          if (node.left) {
+            edges.push([node.id, node.left.id]);
+            traverse(node.left, depth + 1, xMin, x);
+          }
+          if (node.right) {
+            edges.push([node.id, node.right.id]);
+            traverse(node.right, depth + 1, x, xMax);
+          }
+        }
+        traverse(root, 0, 28, 732);
+        return { coords, edges };
+      }
+
+      // Build animated frames for INSERT
+      function buildInsertFrames(val) {
+        const frames = [];
+        const working = cloneTree(bstRoot);
+        const path = [];
+
+        if (!working) {
+          const created = createNode(val);
+          frames.push({
+            tree: cloneTree(created),
+            activeId: created.id,
+            foundId: created.id,
+            pathIds: [created.id],
+            banner: `Cây rỗng → Thêm ${val} làm nút Gốc.`
+          });
+          return { frames, finalRoot: created };
+        }
+
+        // 1. Walk down from root
+        let cur = working;
+        const ancestors = [];
+        while (cur) {
+          path.push(cur.id);
+          if (val === cur.val) {
+            frames.push({
+              tree: cloneTree(working),
+              activeId: cur.id,
+              imbalanceId: cur.id,
+              pathIds: [...path],
+              banner: `Giá trị ${val} đã tồn tại trong cây (không thêm trùng).`
+            });
+            return { frames, finalRoot: working, duplicate: true };
+          }
+          const dir = val < cur.val ? 'left' : 'right';
+          frames.push({
+            tree: cloneTree(working),
+            activeId: cur.id,
+            pathIds: [...path],
+            banner: val < cur.val
+              ? `${val} < ${cur.val} → Đi sang nhánh trái`
+              : `${val} > ${cur.val} → Đi sang nhánh phải`
+          });
+          ancestors.push({ node: cur, dir });
+          if (!cur[dir]) {
+            const newNode = createNode(val);
+            cur[dir] = newNode;
+            recomputeHeights(working);
+            path.push(newNode.id);
+            frames.push({
+              tree: cloneTree(working),
+              activeId: newNode.id,
+              foundId: newNode.id,
+              pathIds: [...path],
+              banner: `Chèn ${val} làm con ${dir === 'left' ? 'trái' : 'phải'} của ${cur.val}.`
+            });
+            break;
+          }
+          cur = cur[dir];
+        }
+
+        // 2. If AVL mode, check balance bottom-up
+        let rootRef = working;
+        if (bstMode === 'avl') {
+          for (let i = ancestors.length - 1; i >= 0; i--) {
+            const anc = ancestors[i].node;
+            recomputeHeights(rootRef);
+            const bf = getBF(anc);
+            if (Math.abs(bf) > 1) {
+              let rotType = '';
+              if (bf > 1 && val < anc.left.val) rotType = 'LL';
+              else if (bf < -1 && val > anc.right.val) rotType = 'RR';
+              else if (bf > 1 && val > anc.left.val) rotType = 'LR';
+              else if (bf < -1 && val < anc.right.val) rotType = 'RL';
+
+              const rotLabelMap = {
+                LL: 'Xoay phải đơn (LL)',
+                RR: 'Xoay trái đơn (RR)',
+                LR: 'Xoay kép Trái → Phải (LR)',
+                RL: 'Xoay kép Phải → Trái (RL)'
+              };
+
+              frames.push({
+                tree: cloneTree(rootRef),
+                imbalanceId: anc.id,
+                pathIds: [...path],
+                rotationType: rotType,
+                banner: `Mất cân bằng tại ${anc.val} (BF = ${bf > 0 ? '+' + bf : bf}) → Cần ${rotLabelMap[rotType]}`
+              });
+
+              // Apply rotation (double rotation shown in 2 clear steps!)
+              const replaceChild = (newSub) => {
+                if (i === 0) rootRef = newSub;
+                else {
+                  const parent = ancestors[i - 1].node;
+                  parent[ancestors[i - 1].dir] = newSub;
+                }
+              };
+
+              if (rotType === 'LL') {
+                const newSub = rotateRight(anc);
+                replaceChild(newSub);
+                recomputeHeights(rootRef);
+                frames.push({
+                  tree: cloneTree(rootRef),
+                  foundId: newSub.id,
+                  rotationType: 'LL',
+                  banner: `Đã xoay phải đơn (LL) quanh ${anc.val} → ${newSub.val} lên làm gốc nhánh. Cây cân bằng!`
+                });
+              } else if (rotType === 'RR') {
+                const newSub = rotateLeft(anc);
+                replaceChild(newSub);
+                recomputeHeights(rootRef);
+                frames.push({
+                  tree: cloneTree(rootRef),
+                  foundId: newSub.id,
+                  rotationType: 'RR',
+                  banner: `Đã xoay trái đơn (RR) quanh ${anc.val} → ${newSub.val} lên làm gốc nhánh. Cây cân bằng!`
+                });
+              } else if (rotType === 'LR') {
+                anc.left = rotateLeft(anc.left);
+                recomputeHeights(rootRef);
+                frames.push({
+                  tree: cloneTree(rootRef),
+                  activeId: anc.left.id,
+                  imbalanceId: anc.id,
+                  rotationType: 'LR',
+                  banner: `Bước 1/2 (LR): Xoay trái con trái → chuyển về dạng LL.`
+                });
+                const newSub = rotateRight(anc);
+                replaceChild(newSub);
+                recomputeHeights(rootRef);
+                frames.push({
+                  tree: cloneTree(rootRef),
+                  foundId: newSub.id,
+                  rotationType: 'LR',
+                  banner: `Bước 2/2 (LR): Xoay phải quanh ${anc.val} → ${newSub.val} lên làm gốc nhánh. Cây cân bằng!`
+                });
+              } else if (rotType === 'RL') {
+                anc.right = rotateRight(anc.right);
+                recomputeHeights(rootRef);
+                frames.push({
+                  tree: cloneTree(rootRef),
+                  activeId: anc.right.id,
+                  imbalanceId: anc.id,
+                  rotationType: 'RL',
+                  banner: `Bước 1/2 (RL): Xoay phải con phải → chuyển về dạng RR.`
+                });
+                const newSub = rotateLeft(anc);
+                replaceChild(newSub);
+                recomputeHeights(rootRef);
+                frames.push({
+                  tree: cloneTree(rootRef),
+                  foundId: newSub.id,
+                  rotationType: 'RL',
+                  banner: `Bước 2/2 (RL): Xoay trái quanh ${anc.val} → ${newSub.val} lên làm gốc nhánh. Cây cân bằng!`
+                });
+              }
+              break;
+            }
+          }
+        }
+
+        return { frames, finalRoot: rootRef };
+      }
+
+      // Build animated frames for SEARCH
+      function buildSearchFrames(val) {
+        const frames = [];
+        const snap = cloneTree(bstRoot);
+        const path = [];
+        let cur = snap;
+        while (cur) {
+          path.push(cur.id);
+          if (val === cur.val) {
+            frames.push({
+              tree: snap,
+              foundId: cur.id,
+              pathIds: [...path],
+              banner: `Tìm thấy ${val} sau ${path.length} bước so sánh!`
+            });
+            return frames;
+          }
+          frames.push({
+            tree: snap,
+            activeId: cur.id,
+            pathIds: [...path],
+            banner: val < cur.val
+              ? `${val} < ${cur.val} → Tìm tiếp bên trái`
+              : `${val} > ${cur.val} → Tìm tiếp bên phải`
+          });
+          cur = val < cur.val ? cur.left : cur.right;
+        }
+        frames.push({
+          tree: snap,
+          pathIds: [...path],
+          banner: `Không tìm thấy ${val} trong cây (đến nhánh NULL).`
+        });
+        return frames;
+      }
+
+      // Build animated frames for DELETE
+      function buildDeleteFrames(val) {
+        const frames = [];
+        const working = cloneTree(bstRoot);
+        const path = [];
+
+        // Trace search path first
+        let cur = working;
+        while (cur) {
+          path.push(cur.id);
+          if (cur.val === val) {
+            frames.push({
+              tree: cloneTree(working),
+              imbalanceId: cur.id,
+              pathIds: [...path],
+              banner: `Tìm thấy nút cần xóa: ${val}.`
+            });
+            break;
+          }
+          frames.push({
+            tree: cloneTree(working),
+            activeId: cur.id,
+            pathIds: [...path],
+            banner: val < cur.val
+              ? `${val} < ${cur.val} → Đi sang nhánh trái`
+              : `${val} > ${cur.val} → Đi sang nhánh phải`
+          });
+          cur = val < cur.val ? cur.left : cur.right;
+        }
+
+        if (!cur) {
+          frames.push({
+            tree: cloneTree(working),
+            pathIds: [...path],
+            banner: `Không có nút ${val} để xóa.`
+          });
+          return { frames, finalRoot: working };
+        }
+
+        function deleteRec(node, target) {
+          if (!node) return null;
+          if (target < node.val) node.left = deleteRec(node.left, target);
+          else if (target > node.val) node.right = deleteRec(node.right, target);
+          else {
+            if (!node.left || !node.right) {
+              return node.left || node.right;
+            }
+            // Two children: inorder successor (min of right subtree)
+            let succ = node.right;
+            while (succ.left) succ = succ.left;
+            node.val = succ.val;
+            node.right = deleteRec(node.right, succ.val);
+          }
+          updateHeight(node);
+          if (bstMode === 'avl') {
+            const bf = getBF(node);
+            if (bf > 1 && getBF(node.left) >= 0) return rotateRight(node);
+            if (bf > 1 && getBF(node.left) < 0) { node.left = rotateLeft(node.left); return rotateRight(node); }
+            if (bf < -1 && getBF(node.right) <= 0) return rotateLeft(node);
+            if (bf < -1 && getBF(node.right) > 0) { node.right = rotateRight(node.right); return rotateLeft(node); }
+          }
+          return node;
+        }
+
+        const nextRoot = deleteRec(working, val);
+        recomputeHeights(nextRoot);
+        frames.push({
+          tree: cloneTree(nextRoot),
+          banner: bstMode === 'avl'
+            ? `Đã xóa ${val} và tự động cân bằng lại cây AVL.`
+            : `Đã xóa nút ${val} khỏi cây BST.`
+        });
+
+        return { frames, finalRoot: nextRoot };
+      }
+
+      // Render BST/AVL frame
+      function renderBstFrame() {
+        const frame = bstFrames[bstStepIdx] || { tree: bstRoot, banner: 'Nhập số (1–99) để Thêm, Tìm hoặc Xóa.' };
+        const tree = frame.tree;
+        const { coords, edges } = layoutBst(tree);
+        const pathSet = new Set(frame.pathIds || []);
+
+        // Banner & Badges
+        document.getElementById('bst-banner-text').textContent = frame.banner;
+        document.getElementById('bst-step-counter').textContent = `${bstFrames.length ? bstStepIdx + 1 : 0} / ${bstFrames.length}`;
+        const dot = document.getElementById('bst-banner-dot');
+        dot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${
+          frame.imbalanceId ? 'bg-rose-500' : frame.foundId ? 'bg-emerald-500' : frame.activeId ? 'bg-amber-500' : 'bg-indigo-500'
+        }`;
+
+        const rotBadge = document.getElementById('bst-rotation-badge');
+        if (frame.rotationType) {
+          rotBadge.textContent = `Xoay ${frame.rotationType}`;
+          rotBadge.classList.remove('hidden');
+        } else {
+          rotBadge.classList.add('hidden');
+        }
+
+        // SVG
+        const svg = document.getElementById('bst-svg');
+        svg.innerHTML = '';
+
+        if (!tree) {
+          const txt = svgEl('text', {
+            x: 380, y: 180, 'text-anchor': 'middle', fill: '#94a3b8',
+            'font-family': 'Plus Jakarta Sans, sans-serif', 'font-size': 15, 'font-weight': 600
+          });
+          txt.textContent = 'Cây đang rỗng — Nhập số rồi nhấn Thêm hoặc chọn Cây mẫu.';
+          svg.appendChild(txt);
+        } else {
+          // Edges
+          for (const [uId, vId] of edges) {
+            const u = coords.get(uId);
+            const v = coords.get(vId);
+            const onPath = pathSet.has(uId) && pathSet.has(vId);
+            svg.appendChild(svgEl('line', {
+              x1: u.x, y1: u.y, x2: v.x, y2: v.y,
+              stroke: onPath ? '#f59e0b' : '#cbd5e1',
+              'stroke-width': onPath ? 3 : 2,
+              class: 'tree-edge'
+            }));
+          }
+
+          // Nodes
+          for (const [id, info] of coords.entries()) {
+            const { x, y, node } = info;
+            const bf = getBF(node);
+            const isImb = frame.imbalanceId === id || (bstMode === 'avl' && Math.abs(bf) > 1);
+            const isFound = frame.foundId === id;
+            const isActive = frame.activeId === id;
+            const onPath = pathSet.has(id);
+
+            let fill = '#ffffff';
+            let stroke = '#0ea5e9';
+            let sw = 2.4;
+
+            if (isImb) { fill = '#ffe4e6'; stroke = '#f43f5e'; sw = 3.2; }
+            else if (isFound) { fill = '#d1fae5'; stroke = '#10b981'; sw = 3; }
+            else if (isActive) { fill = '#fef3c7'; stroke = '#f59e0b'; sw = 3; }
+            else if (onPath) { fill = '#ede9fe'; stroke = '#7c3aed'; sw = 2.6; }
+
+            const g = svgEl('g', { class: 'tree-node-group', transform: `translate(${x}, ${y})` });
+
+            if (isImb || isActive) {
+              g.appendChild(svgEl('circle', {
+                cx: 0, cy: 0, r: 22, fill: 'none',
+                stroke: isImb ? '#f43f5e' : '#f59e0b',
+                'stroke-width': 2.5, class: 'pulse-ring'
+              }));
+            }
+
+            g.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 20, fill, stroke, 'stroke-width': sw }));
+
+            const valTxt = svgEl('text', {
+              x: 0, y: 1, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+              fill: '#0f172a', 'font-family': 'JetBrains Mono, monospace', 'font-size': 14, 'font-weight': 700
+            });
+            valTxt.textContent = String(node.val);
+            g.appendChild(valTxt);
+
+            // Live Balance Factor badge in AVL mode
+            if (bstMode === 'avl') {
+              const bfStr = bf > 0 ? `+${bf}` : String(bf);
+              const bad = Math.abs(bf) > 1;
+              g.appendChild(svgEl('rect', {
+                x: 13, y: -25, width: 26, height: 15, rx: 5,
+                fill: bad ? '#f43f5e' : bf === 0 ? '#10b981' : '#4f46e5'
+              }));
+              const bfTxt = svgEl('text', {
+                x: 26, y: -17.5, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+                fill: '#ffffff', 'font-family': 'JetBrains Mono, monospace', 'font-size': 9.5, 'font-weight': 700
+              });
+              bfTxt.textContent = bfStr;
+              g.appendChild(bfTxt);
+            }
+
+            // Clicking node puts its value in input for fast search/delete
+            g.addEventListener('click', () => {
+              document.getElementById('bst-input').value = node.val;
+              toast(`Đã chọn nút ${node.val}`);
+            });
+
+            svg.appendChild(g);
+          }
+        }
+
+        // Inorder & Stats
+        const inArr = collectInorder(tree);
+        const inEl = document.getElementById('bst-inorder');
+        inEl.innerHTML = '';
+        if (inArr.length === 0) {
+          inEl.innerHTML = '<span class="text-xs text-slate-400 font-mono-num">— Rỗng —</span>';
+        } else {
+          inArr.forEach(v => {
+            const chip = document.createElement('span');
+            chip.className = 'font-mono-num text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200';
+            chip.textContent = v;
+            inEl.appendChild(chip);
+          });
+        }
+        document.getElementById('bst-stat-n').textContent = String(countNodes(tree));
+        document.getElementById('bst-stat-h').textContent = String(height(tree));
+      }
+
+      function updateBstPlayBtn() {
+        const playing = bstTimer !== null;
+        document.getElementById('bst-play-label').textContent = playing ? 'Tạm dừng' : 'Chạy';
+        document.getElementById('bst-play-icon').innerHTML = playing
+          ? '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>'
+          : '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
+      }
+
+      function stopBstTimer() {
+        if (bstTimer) { clearInterval(bstTimer); bstTimer = null; }
+        updateBstPlayBtn();
+      }
+
+      function playBstFrames(frames) {
+        stopBstTimer();
+        bstFrames = frames;
+        bstStepIdx = 0;
+        renderBstFrame();
+        if (frames.length <= 1) return;
+        const ms = SPEED_MAP[document.getElementById('bst-speed').value].ms;
+        bstTimer = setInterval(() => {
+          if (bstStepIdx < bstFrames.length - 1) {
+            bstStepIdx++;
+            renderBstFrame();
+          } else {
+            stopBstTimer();
+          }
+        }, ms);
+        updateBstPlayBtn();
+      }
+
+      function loadSampleBst() {
+        stopBstTimer();
+        bstRoot = null;
+        const vals = [50, 30, 70, 20, 40, 60, 80];
+        vals.forEach(v => { bstRoot = bstMode === 'avl' ? insertSilentAVL(bstRoot, v) : insertSilentBST(bstRoot, v); });
+        bstFrames = [{ tree: cloneTree(bstRoot), banner: `Đã tải cây ${bstMode.toUpperCase()} mẫu (7 nút).` }];
+        bstStepIdx = 0;
+        renderBstFrame();
+      }
+
+      function setBstMode(mode) {
+        stopBstTimer();
+        bstMode = mode;
+        const isAvl = mode === 'avl';
+        document.getElementById('mode-bst-btn').className = isAvl
+          ? 'min-h-[36px] px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-lg text-slate-600 hover:text-slate-900 transition'
+          : 'min-h-[36px] px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-lg bg-white text-indigo-700 shadow-xs transition';
+        document.getElementById('mode-avl-btn').className = isAvl
+          ? 'min-h-[36px] px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-lg bg-white text-violet-700 shadow-xs transition'
+          : 'min-h-[36px] px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-lg text-slate-600 hover:text-slate-900 transition';
+
+        const demoRow = document.getElementById('avl-demo-row');
+        demoRow.classList.toggle('hidden', !isAvl);
+        demoRow.classList.toggle('flex', isAvl);
+        document.getElementById('bst-stat-bf-legend').classList.toggle('hidden', !isAvl);
+
+        // If switching to AVL, rebalance current keys cleanly
+        if (isAvl && bstRoot) {
+          const keys = collectInorder(bstRoot);
+          bstRoot = null;
+          keys.forEach(k => { bstRoot = insertSilentAVL(bstRoot, k); });
+        }
+        bstFrames = [{
+          tree: cloneTree(bstRoot),
+          banner: isAvl
+            ? 'Chế độ AVL: hiển thị hệ số cân bằng BF = hL − hR trên từng nút.'
+            : 'Chế độ BST: nhánh trái < gốc < nhánh phải.'
+        }];
+        bstStepIdx = 0;
+        renderBstFrame();
+      }
+
+      document.getElementById('mode-bst-btn').addEventListener('click', () => setBstMode('bst'));
+      document.getElementById('mode-avl-btn').addEventListener('click', () => setBstMode('avl'));
+
+      function readBstInput() {
+        const raw = document.getElementById('bst-input').value.trim();
+        const val = parseInt(raw, 10);
+        if (Number.isNaN(val) || val < 1 || val > 99) {
+          toast('Vui lòng nhập số nguyên từ 1 đến 99.');
+          return null;
+        }
+        return val;
+      }
+
+      document.getElementById('bst-insert-btn').addEventListener('click', () => {
+        const val = readBstInput();
+        if (val === null) return;
+        const { frames, finalRoot } = buildInsertFrames(val);
+        bstRoot = finalRoot;
+        playBstFrames(frames);
+      });
+
+      document.getElementById('bst-search-btn').addEventListener('click', () => {
+        const val = readBstInput();
+        if (val === null) return;
+        const frames = buildSearchFrames(val);
+        playBstFrames(frames);
+      });
+
+      document.getElementById('bst-delete-btn').addEventListener('click', () => {
+        const val = readBstInput();
+        if (val === null) return;
+        const { frames, finalRoot } = buildDeleteFrames(val);
+        bstRoot = finalRoot;
+        playBstFrames(frames);
+      });
+
+      document.getElementById('bst-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') document.getElementById('bst-insert-btn').click();
+      });
+
+      document.getElementById('bst-sample-btn').addEventListener('click', loadSampleBst);
+      document.getElementById('bst-clear-btn').addEventListener('click', () => {
+        stopBstTimer();
+        bstRoot = null;
+        bstFrames = [{ tree: null, banner: 'Đã xóa rỗng cây.' }];
+        bstStepIdx = 0;
+        renderBstFrame();
+        toast('Đã xóa rỗng cây.');
+      });
+
+      // AVL 1-click Rotation Demos (LL, RR, LR, RL)
+      const AVL_DEMOS = {
+        LL: { base: [30, 20], trigger: 10 },
+        RR: { base: [10, 20], trigger: 30 },
+        LR: { base: [30, 10], trigger: 20 },
+        RL: { base: [10, 30], trigger: 20 }
+      };
+
+      document.querySelectorAll('.avl-demo-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.avlDemo;
+          const spec = AVL_DEMOS[key];
+          stopBstTimer();
+          bstRoot = null;
+          spec.base.forEach(v => { bstRoot = insertSilentAVL(bstRoot, v); });
+          document.getElementById('bst-input').value = spec.trigger;
+          const { frames, finalRoot } = buildInsertFrames(spec.trigger);
+          bstRoot = finalRoot;
+          playBstFrames(frames);
+          toast(`Đang mô phỏng phép xoay ${key}`);
+        });
+      });
+
+      document.getElementById('bst-play').addEventListener('click', () => {
+        if (bstTimer) { stopBstTimer(); return; }
+        if (bstFrames.length <= 1) return;
+        if (bstStepIdx >= bstFrames.length - 1) bstStepIdx = 0;
+        renderBstFrame();
+        const ms = SPEED_MAP[document.getElementById('bst-speed').value].ms;
+        bstTimer = setInterval(() => {
+          if (bstStepIdx < bstFrames.length - 1) { bstStepIdx++; renderBstFrame(); }
+          else stopBstTimer();
+        }, ms);
+        updateBstPlayBtn();
+      });
+
+      document.getElementById('bst-step').addEventListener('click', () => {
+        stopBstTimer();
+        if (bstStepIdx < bstFrames.length - 1) { bstStepIdx++; renderBstFrame(); }
+      });
+
+      document.getElementById('bst-prev').addEventListener('click', () => {
+        stopBstTimer();
+        if (bstStepIdx > 0) { bstStepIdx--; renderBstFrame(); }
+      });
+
+      document.getElementById('bst-speed').addEventListener('input', (e) => {
+        const cfg = SPEED_MAP[e.target.value];
+        document.getElementById('bst-speed-val').textContent = cfg.label;
+        if (bstTimer) {
+          clearInterval(bstTimer);
+          bstTimer = setInterval(() => {
+            if (bstStepIdx < bstFrames.length - 1) { bstStepIdx++; renderBstFrame(); }
+            else stopBstTimer();
+          }, cfg.ms);
+        }
+      });
+
+      // Init both tabs
+      resetBtTraversal();
+      loadSampleBst();
+    })();
+  </script>
+</body>
+</html>

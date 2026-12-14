@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương III: Stack, Queue &amp; Danh sách liên kết — DSA Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="shared/common.css" />
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --ink-primary: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --accent-hover: #4338ca;
+      --state-idle: #0ea5e9;
+      --state-compare: #f59e0b;
+      --state-swap: #f43f5e;
+      --state-done: #10b981;
+      --state-pivot: #7c3aed;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    html, body {
+      overflow-x: clip;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+    }
+
+    .font-mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .workbench-grid {
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Stack animations */
+    @keyframes stackSlideIn {
+      0% { opacity: 0; transform: translateY(-28px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes stackSlideOut {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-30px) scale(0.94); }
+    }
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+    @keyframes pulsePeek {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+    }
+
+    .anim-slide-in { animation: stackSlideIn 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-slide-out { animation: stackSlideOut 260ms ease-in forwards; }
+    .anim-shake { animation: shakeError 360ms ease-in-out; }
+    .anim-peek { animation: pulsePeek 650ms ease-out 2; }
+
+    /* Hatched wasted memory slot for linear queue drift */
+    .drift-slot {
+      background: repeating-linear-gradient(
+        -45deg,
+        #fff1f2,
+        #fff1f2 6px,
+        #ffe4e6 6px,
+        #ffe4e6 12px
+      );
+      border-color: #fda4af;
+      color: #be123c;
+    }
+
+    /* Custom subtle scrollbars for wide SVG list canvases */
+    .stage-scroll::-webkit-scrollbar { height: 7px; }
+    .stage-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    .stage-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .stage-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    .tab-btn {
+      min-height: 40px;
+      transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(79, 70, 229, 0.28);
+    }
+    .tab-btn[aria-selected="false"] {
+      color: var(--ink-secondary);
+    }
+    .tab-btn[aria-selected="false"]:hover {
+      background-color: #f1f5f9;
+      color: var(--ink-primary);
+    }
+
+    .ctrl-btn {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0 0.875rem;
+      transition: all 140ms ease;
+      white-space: nowrap;
+    }
+    .ctrl-btn:focus-visible,
+    .tab-btn:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-slide-in, .anim-slide-out, .anim-shake, .anim-peek {
+        animation: none !important;
+      }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body data-page="linear-ds" class="min-h-screen bg-[#f8fafc] text-[#0f172a] antialiased">
+  <div id="dsa-nav"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+    <!-- Compact Page Header + Tab Switcher -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="font-mono-num text-xs font-bold tracking-wider uppercase px-2.5 py-1 rounded-md bg-[#eef2ff] text-[#4f46e5] border border-[#c7d2fe] shrink-0">
+          Chương III
+        </span>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] not-italic truncate">
+          Cấu trúc dữ liệu tuyến tính
+        </h1>
+      </div>
+
+      <!-- 4 Clean Tabs -->
+      <div role="tablist" aria-label="Chọn cấu trúc dữ liệu tuyến tính" class="inline-flex flex-wrap gap-1 p-1 bg-white border border-[#e2e8f0] rounded-xl shadow-xs">
+        <button role="tab" id="tab-stack" aria-selected="true" aria-controls="panel-stack" data-tab="stack" class="tab-btn px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 15h12"/><path d="M6 11h12"/><path d="M6 7h12"/></svg>
+          <span>Ngăn xếp</span>
+        </button>
+        <button role="tab" id="tab-queue" aria-selected="false" aria-controls="panel-queue" data-tab="queue" class="tab-btn px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>
+          <span>Hàng đợi</span>
+        </button>
+        <button role="tab" id="tab-sll" aria-selected="false" aria-controls="panel-sll" data-tab="sll" class="tab-btn px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="7" height="8" rx="1.5"/><rect x="15" y="8" width="7" height="8" rx="1.5"/><path d="M9 12h6"/><path d="m13 9 2 3-2 3"/></svg>
+          <span>DSLK Đơn</span>
+        </button>
+        <button role="tab" id="tab-dll" aria-selected="false" aria-controls="panel-dll" data-tab="dll" class="tab-btn px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="6" height="8" rx="1.5"/><rect x="16" y="8" width="6" height="8" rx="1.5"/><path d="M8 10h8"/><path d="m14 8 2 2-2 2"/><path d="M16 14H8"/><path d="m10 12-2 2 2 2"/></svg>
+          <span>DSLK Đôi</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 1: STACK (LIFO)                                               -->
+    <!-- =================================================================== -->
+    <section id="panel-stack" role="tabpanel" aria-labelledby="tab-stack" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-9 flex flex-col gap-4">
+        <!-- Controls Bar -->
+        <div class="bg-white border border-[#e2e8f0] rounded-xl p-3.5 shadow-xs flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-2">
+            <label for="stack-input" class="text-xs font-semibold uppercase tracking-wider text-[#64748b]">Giá trị</label>
+            <input id="stack-input" type="text" maxlength="6" placeholder="42" value="42" class="font-mono-num w-20 h-10 px-2.5 text-sm font-semibold text-center rounded-lg border border-[#cbd5e1] bg-[#f8fafc] text-[#0f172a]" />
+          </div>
+          <button id="stack-push" class="ctrl-btn bg-[#4f46e5] hover:bg-[#4338ca] text-white">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            Push
+          </button>
+          <button id="stack-pop" class="ctrl-btn bg-[#fff1f2] hover:bg-[#ffe4e6] text-[#e11d48] border border-[#fecdd3]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+            Pop
+          </button>
+          <button id="stack-peek" class="ctrl-btn bg-[#fffbeb] hover:bg-[#fef3c7] text-[#b45309] border border-[#fde68a]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            Peek
+          </button>
+          <div class="h-6 w-px bg-[#e2e8f0] hidden sm:block"></div>
+          <button id="stack-clear" class="ctrl-btn bg-white hover:bg-[#f8fafc] text-[#64748b] border border-[#e2e8f0]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+            Xóa rỗng
+          </button>
+        </div>
+
+        <!-- Live Formula / State Bar -->
+        <div class="bg-white border border-[#e2e8f0] rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="stack-state-dot" class="w-2.5 h-2.5 rounded-full bg-[#0ea5e9] shrink-0"></span>
+            <p id="stack-status" class="text-sm font-medium text-[#0f172a] truncate">Sẵn sàng — LIFO: phần tử vào sau ra trước.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="stack-top-pill" class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-md bg-[#f5f3ff] text-[#7c3aed] border border-[#ddd6fe]">Top = 3</span>
+            <span id="stack-empty-pill" class="font-mono-num text-xs font-semibold px-2.5 py-1 rounded-md bg-[#f1f5f9] text-[#475569] border border-[#e2e8f0]">Empty: False</span>
+            <span class="font-mono-num text-xs font-bold px-2 py-1 rounded-md bg-[#ecfdf5] text-[#059669] border border-[#a7f3d0]">O(1)</span>
+          </div>
+        </div>
+
+        <!-- Visual Stage -->
+        <div class="bg-white border border-[#e2e8f0] rounded-xl p-5 sm:p-6 workbench-grid flex flex-col items-center justify-between min-h-[430px]">
+          <!-- Capacity Bar -->
+          <div class="w-full max-w-md mb-4">
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-[#64748b] uppercase tracking-wider">Dung lượng (MaxSize = 7)</span>
+              <span id="stack-cap-text" class="font-mono-num text-[#0f172a]">3 / 7</span>
+            </div>
+            <div class="h-2 w-full bg-[#e2e8f0] rounded-full overflow-hidden">
+              <div id="stack-cap-bar" class="h-full bg-[#4f46e5] rounded-full transition-all duration-300" style="width: 42.8%"></div>
+            </div>
+          </div>
+
+          <!-- Vertical Stack Container + Top Pointer -->
+          <div class="relative flex items-end justify-center gap-3 sm:gap-5 my-2 w-full max-w-md">
+            <!-- Slot Indices Column -->
+            <div id="stack-indices" class="flex flex-col-reverse gap-1.5 pb-2 text-right select-none">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- U-shaped Stack Vessel -->
+            <div id="stack-vessel" class="relative w-44 sm:w-52 bg-white/90 border-x-[3px] border-b-[3px] border-[#334155] rounded-b-2xl px-2.5 pt-3 pb-2 flex flex-col-reverse gap-1.5 shadow-inner min-h-[322px]">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Live Top Pointer Column -->
+            <div class="relative w-24 sm:w-28 min-h-[322px] select-none">
+              <div id="stack-top-pointer" class="absolute left-0 flex items-center gap-1.5 transition-all duration-300 ease-out" style="bottom: 10px;">
+                <svg class="w-5 h-5 text-[#7c3aed] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span class="font-mono-num text-xs font-bold px-2 py-1 rounded-md bg-[#7c3aed] text-white shadow-sm whitespace-nowrap">
+                  Top = <span id="stack-top-val">3</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Base Label -->
+          <div class="mt-2 flex items-center gap-2 text-xs font-mono-num text-[#64748b]">
+            <span class="px-2 py-0.5 rounded bg-[#f1f5f9] border border-[#e2e8f0]">Top = 0 ⇒ Rỗng</span>
+            <span class="px-2 py-0.5 rounded bg-[#f1f5f9] border border-[#e2e8f0]">Top = MaxSize ⇒ Đầy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Reference Card -->
+      <aside class="lg:col-span-3 flex flex-col gap-4">
+        <div class="bg-white border border-[#e2e8f0] rounded-xl p-4 shadow-xs">
+          <h2 class="text-sm font-bold text-[#0f172a] mb-3 not-italic flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#4f46e5]"></span>
+            Độ phức tạp Stack
+          </h2>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between py-1.5 border-b border-[#f1f5f9]">
+              <span class="text-[#475569] font-medium">Push (Thêm đỉnh)</span>
+              <span class="font-mono-num font-bold text-[#059669] bg-[#ecfdf5] px-2 py-0.5 rounded">O(1)</span>
+            </div>
+            <div class="flex items-center justify-between py-1.5 border-b border-[#f1f5f9]">
+              <span class="text-[#475569] font-medium">Pop (Lấy đỉnh)</span>
+              <span class="font-mono-num font-bold text-[#059669] bg-[#ecfdf5] px-2 py-0.5 rounded">O(1)</span>
+            </div>
+            <div class="flex items-center justify-between py-1.5">
+              <span class="text-[#475569] font-medium">Peek / IsEmpty</span>
+              <span class="font-mono-num font-bold text-[#059669] bg-[#ecfdf5] px-2 py-0.5 rounded">O(1)</span>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#e2e8f0] flex flex-wrap gap-1.5">
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#f5f3ff] text-[#7c3aed]">LIFO: Vào sau ra trước</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#f0f9ff] text-[#0284c7]">Chỉ thao tác tại Top</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#fff1f2] text-[#e11d48]">Tràn khi Top = MaxSize</span>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="bg-white border border-[#e2e8f0] rounded-xl p-4 shadow-xs">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748b] mb-2.5 not-italic">Chú giải màu</h3>
+          <div class="grid grid-cols-2 gap-2 text-xs font-medium text-[#475569]">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-[#0ea5e9]"></span>Phần tử</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-[#10b981]"></span>Vừa Push</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-[#f59e0b]"></span>Peek</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-[#f43f5e]"></span>Pop / Tràn</div>
+            <div class="flex items-center gap-2 col-span-2"><span class="w-3 h-3 rounded bg-[#7c3aed]"></span>Con trỏ Top</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 2: QUEUE (LINEAR vs CIRCULAR)                                 -->
+    <!-- =================================================================== -->
+    <section id="panel-queue" role="tabpanel" aria-labelledby="tab-queue" class="hidden grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-9 flex flex-col gap-4">
+        <!-- Mode Toggle + Controls -->
+        <div class="bg-white border border-[#e2e8f0] rounded-xl p-3.5 shadow-xs flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex p-1 bg-[#f1f5f9] rounded-lg border border-[#e2e8f0]">
+            <button id="q-mode-linear" class="px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all bg-white text-[#4f46e5] shadow-xs">
+              Mảng tuyến tính
+            </button>
+            <button id="q-mode-circular" class="px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all text-[#64748b] hover:text-[#0f172a]">
+              Hàng đợi vòng (Circular)
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="queue-input" type="text" maxlength="5" placeholder="64" value="64" aria-label="Giá trị thêm vào hàng đợi" class="font-mono-num w-16 h-10 px-2 text-sm font-semibold text-center rounded-lg border border-[#cbd5e1] bg-[#f8fafc] text-[#0f172a]" />
+            <button id="queue-enq" class="ctrl-btn bg-[#4f46e5] hover:bg-[#4338ca] text-white">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              AddQ
+            </button>
+            <button id="queue-deq" class="ctrl-btn bg-[#fff1f2] hover:bg-[#ffe4e6] text-[#e11d48] border border-[#fecdd3]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+              RemoveQ
+            </button>
+            <button id="queue-reset" class="ctrl-btn bg-white hover:bg-[#f8fafc] text-[#64748b] border border-[#e2e8f0]">
+              Đặt lại
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Formula / Status Bar -->
+        <div class="bg-white border border-[#e2e8f0] rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="queue-state-dot" class="w-2.5 h-2.5 rounded-full bg-[#0ea5e9] shrink-0"></span>
+            <p id="queue-status" class="text-sm font-medium text-[#0f172a] truncate">FIFO — Vào trước ra trước.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <span id="queue-formula-badge" class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-md bg-[#eef2ff] text-[#4f46e5] border border-[#c7d2fe]">MaxSize = 6</span>
+            <span id="queue-front-badge" class="font-mono-num text-xs font-bold px-2 py-1 rounded-md bg-[#f5f3ff] text-[#7c3aed] border border-[#ddd6fe]">Front = 0</span>
+            <span id="queue-rear-badge" class="font-mono-num text-xs font-bold px-2 py-1 rounded-md bg-[#f0f9ff] text-[#0284c7] border border-[#bae6fd]">Rear = 2</span>
+          </div>
+        </div>
+
+        <!-- Visual Stage -->
+        <div class="bg-white border border-[#e2e8f0] rounded-xl p-5 sm:p-6 workbench-grid min-h-[410px] flex flex-col items-center justify-center">
+          <!-- LINEAR QUEUE VIEW -->
+          <div id="queue-linear-stage" class="w-full flex flex-col items-center">
+            <div class="w-full overflow-x-auto stage-scroll pb-2">
+              <div id="queue-linear-cells" class="flex items-center justify-center gap-2.5 min-w-[480px] py-10 px-2">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+            <!-- Drift Indicator Banner -->
+            <div id="queue-drift-alert" class="mt-2 hidden items-center gap-2 px-3.5 py-2 rounded-lg bg-[#fff1f2] border border-[#fecdd3] text-[#be123c] text-xs font-semibold">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              <span id="queue-drift-text">Lãng phí ô trống (Array Drift): các ô đầu mảng bị bỏ trống nhưng Rear đã chạm cuối!</span>
+            </div>
+          </div>
+
+          <!-- CIRCULAR QUEUE VIEW (SVG RING) -->
+          <div id="queue-circular-stage" class="hidden w-full flex-col items-center">
+            <svg id="queue-ring-svg" viewBox="0 0 420 340" class="w-full max-w-[420px] h-auto select-none" role="img" aria-label="Minh họa hàng đợi vòng"></svg>
+            <div class="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs font-mono-num">
+              <span class="px-2.5 py-1 rounded-md bg-[#f8fafc] border border-[#e2e8f0] text-[#334155]">Rear = (Rear + 1) % 6</span>
+              <span class="px-2.5 py-1 rounded-md bg-[#f8fafc] border border-[#e2e8f0] text-[#334155]">Front = (Front + 1) % 6</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Reference Card -->
+      <aside class="lg:col-span-3 flex flex-col gap-4">
+        <div class="bg-white border border-[#e2e8f0] rounded-xl p-4 shadow-xs">
+          <h2 class="text-sm font-bold text-[#0f172a] mb-3 not-italic flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#4f46e5]"></span>
+            Độ phức tạp Queue
+          </h2>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between py-1.5 border-b border-[#f1f5f9]">
+              <span class="text-[#475569] font-medium">AddQ (Enqueue)</span>
+              <span class="font-mono-num font-bold text-[#059669] bg-[#ecfdf5] px-2 py-0.5 rounded">O(1)</span>
+            </div>
+            <div class="flex items-center justify-between py-1.5 border-b border-[#f1f5f9]">
+              <span class="text-[#475569] font-medium">RemoveQ (Dequeue)</span>
+              <span class="font-mono-num font-bold text-[#059669] bg-[#ecfdf5] px-2 py-0.5 rounded">O(1)</span>
+            </div>
+            <div class="flex items-center justify-between py-1.5">
+              <span class="text-[#475569] font-medium">Không gian</span>
+              <span class="font-mono-num font-bold text-[#0284c7] bg-[#f0f9ff] px-2 py-0.5 rounded">O(MaxSize)</span>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#e2e8f0] flex flex-wrap gap-1.5">
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#f5f3ff] text-[#7c3aed]">FIFO: Vào trước ra trước</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#fff1f2] text-[#e11d48]">Mảng thường: Tràn giả (Drift)</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#ecfdf5] text-[#059669]">Vòng: Tái sử dụng ô bằng %</span>
+          </div>
+        </div>
+
+        <div class="bg-white border border-[#e2e8f0] rounded-xl p-4 shadow-xs">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748b] mb-2.5 not-italic">Chú giải</h3>
+          <div class="grid grid-cols-2 gap-2 text-xs font-medium text-[#475569]">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-[#7c3aed]"></span>Front (Đầu)</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-[#4f46e5]"></span>Rear (Cuối)</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-[#0ea5e9]"></span>Có dữ liệu</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded drift-slot border"></span>Ô lãng phí</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 3: SINGLY LINKED LIST                                         -->
+    <!-- =================================================================== -->
+    <section id="panel-sll" role="tabpanel" aria-labelledby="tab-sll" class="hidden grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-9 flex flex-col gap-4">
+        <!-- Operations Toolbar -->
+        <div class="bg-white border border-[#e2e8f0] rounded-xl p-3.5 shadow-xs flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1.5">
+              <label for="sll-val" class="text-xs font-semibold text-[#64748b]">Val</label>
+              <input id="sll-val" type="text" maxlength="5" value="25" class="font-mono-num w-16 h-10 px-2 text-sm font-semibold text-center rounded-lg border border-[#cbd5e1] bg-[#f8fafc]" />
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label for="sll-pos" class="text-xs font-semibold text-[#64748b]">Vị trí k</label>
+              <input id="sll-pos" type="number" min="1" max="10" value="2" class="font-mono-num w-14 h-10 px-2 text-sm font-semibold text-center rounded-lg border border-[#cbd5e1] bg-[#f8fafc]" />
+            </div>
+            <button id="sll-add-head" class="ctrl-btn bg-[#4f46e5] hover:bg-[#4338ca] text-white">Thêm đầu</button>
+            <button id="sll-add-tail" class="ctrl-btn bg-[#eef2ff] hover:bg-[#e0e7ff] text-[#4338ca] border border-[#c7d2fe]">Thêm cuối</button>
+            <button id="sll-add-pos" class="ctrl-btn bg-[#f0f9ff] hover:bg-[#e0f2fe] text-[#0369a1] border border-[#bae6fd]">Thêm vị trí k</button>
+            <button id="sll-del-pos" class="ctrl-btn bg-[#fff1f2] hover:bg-[#ffe4e6] text-[#e11d48] border border-[#fecdd3]">Xóa vị trí k</button>
+            <button id="sll-search" class="ctrl-btn bg-[#fffbeb] hover:bg-[#fef3c7] text-[#b45309] border border-[#fde68a]">Tìm kiếm</button>
+          </div>
+
+          <!-- Playback Strip -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#f1f5f9]">
+            <div class="flex items-center gap-2">
+              <button id="sll-play" class="ctrl-btn h-9 min-h-[36px] px-3 bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span>Chạy</span>
+              </button>
+              <button id="sll-step" class="ctrl-btn h-9 min-h-[36px] px-3 bg-[#f8fafc] hover:bg-[#f1f5f9] text-[#334155] border border-[#cbd5e1] text-xs">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                Từng bước
+              </button>
+              <span id="sll-step-counter" class="font-mono-num text-xs font-semibold text-[#64748b] px-2">Bước 0/0</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-[#64748b]">Tốc độ</span>
+              <div class="inline-flex rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-0.5 text-xs font-mono-num">
+                <button data-sll-speed="1200" class="sll-speed-btn px-2 py-1 rounded text-[#64748b]">0.5x</button>
+                <button data-sll-speed="700" class="sll-speed-btn px-2 py-1 rounded bg-white text-[#4f46e5] font-bold shadow-xs">1x</button>
+                <button data-sll-speed="350" class="sll-speed-btn px-2 py-1 rounded text-[#64748b]">2x</button>
+              </div>
+              <button id="sll-reset" class="ctrl-btn h-9 min-h-[36px] px-2.5 bg-white hover:bg-[#f8fafc] text-[#64748b] border border-[#e2e8f0] text-xs">
+                Mẫu mặc định
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step Status Banner -->
+        <div class="bg-white border border-[#e2e8f0] rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="sll-status-dot" class="w-2.5 h-2.5 rounded-full bg-[#0ea5e9] shrink-0"></span>
+            <p id="sll-status" class="text-sm font-medium text-[#0f172a] truncate">Chọn thao tác để xem nối con trỏ từng bước.</p>
+          </div>
+          <code id="sll-code-pill" class="font-mono-num text-xs font-semibold px-2.5 py-1 rounded-md bg-[#f5f3ff] text-[#7c3aed] border border-[#ddd6fe]">L → [10 | •]</code>
+        </div>
+
+        <!-- SVG Stage -->
+        <div class="bg-white border border-[#e2e8f0] rounded-xl p-4 workbench-grid min-h-[330px] flex items-center">
+          <div class="w-full overflow-x-auto stage-scroll">
+            <svg id="sll-svg" class="block mx-auto select-none" height="280" role="img" aria-label="Minh họa danh sách liên kết đơn"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Reference Card -->
+      <aside class="lg:col-span-3 flex flex-col gap-4">
+        <div class="bg-white border border-[#e2e8f0] rounded-xl p-4 shadow-xs">
+          <h2 class="text-sm font-bold text-[#0f172a] mb-3 not-italic flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#4f46e5]"></span>
+            Độ phức tạp DSLK Đơn
+          </h2>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between py-1.5 border-b border-[#f1f5f9]">
+              <span class="text-[#475569] font-medium">Thêm / Xóa đầu</span>
+              <span class="font-mono-num font-bold text-[#059669] bg-[#ecfdf5] px-2 py-0.5 rounded">O(1)</span>
+            </div>
+            <div class="flex items-center justify-between py-1.5 border-b border-[#f1f5f9]">
+              <span class="text-[#475569] font-medium">Thêm / Xóa vị trí k</span>
+              <span class="font-mono-num font-bold text-[#d97706] bg-[#fffbeb] px-2 py-0.5 rounded">O(n)</span>
+            </div>
+            <div class="flex items-center justify-between py-1.5">
+              <span class="text-[#475569] font-medium">Tìm kiếm</span>
+              <span class="font-mono-num font-bold text-[#d97706] bg-[#fffbeb] px-2 py-0.5 rounded">O(n)</span>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#e2e8f0] flex flex-wrap gap-1.5">
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#f0f9ff] text-[#0284c7]">Node: [ Data | Next ]</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#f5f3ff] text-[#7c3aed]">1 chiều: L → NULL</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#ecfdf5] text-[#059669]">Nối con trỏ trước khi cắt</span>
+          </div>
+        </div>
+
+        <div class="bg-white border border-[#e2e8f0] rounded-xl p-4 shadow-xs">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748b] mb-2.5 not-italic">Trạng thái Node</h3>
+          <div class="grid grid-cols-2 gap-2 text-xs font-medium text-[#475569]">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-[#0ea5e9]"></span>Bình thường</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-[#f59e0b]"></span>Đang duyệt</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-[#10b981]"></span>Mới / Tìm thấy</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-[#f43f5e]"></span>Chuẩn bị xóa</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 4: DOUBLY LINKED LIST                                         -->
+    <!-- =================================================================== -->
+    <section id="panel-dll" role="tabpanel" aria-labelledby="tab-dll" class="hidden grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-9 flex flex-col gap-4">
+        <!-- Operations Toolbar -->
+        <div class="bg-white border border-[#e2e8f0] rounded-xl p-3.5 shadow-xs flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1.5">
+              <label for="dll-val" class="text-xs font-semibold text-[#64748b]">Val</label>
+              <input id="dll-val" type="text" maxlength="5" value="88" class="font-mono-num w-16 h-10 px-2 text-sm font-semibold text-center rounded-lg border border-[#cbd5e1] bg-[#f8fafc]" />
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label for="dll-pos" class="text-xs font-semibold text-[#64748b]">Vị trí k</label>
+              <input id="dll-pos" type="number" min="1" max="10" value="2" class="font-mono-num w-14 h-10 px-2 text-sm font-semibold text-center rounded-lg border border-[#cbd5e1] bg-[#f8fafc]" />
+            </div>
+            <button id="dll-add-head" class="ctrl-btn bg-[#4f46e5] hover:bg-[#4338ca] text-white">Thêm đầu</button>
+            <button id="dll-add-tail" class="ctrl-btn bg-[#eef2ff] hover:bg-[#e0e7ff] text-[#4338ca] border border-[#c7d2fe]">Thêm cuối</button>
+            <button id="dll-del-pos" class="ctrl-btn bg-[#fff1f2] hover:bg-[#ffe4e6] text-[#e11d48] border border-[#fecdd3]">Xóa vị trí k</button>
+            <button id="dll-trav-fwd" class="ctrl-btn bg-[#ecfdf5] hover:bg-[#d1fae5] text-[#047857] border border-[#a7f3d0]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              Duyệt xuôi (L → R)
+            </button>
+            <button id="dll-trav-bwd" class="ctrl-btn bg-[#f5f3ff] hover:bg-[#ede9fe] text-[#6d28d9] border border-[#ddd6fe]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+              Duyệt ngược (R → L)
+            </button>
+          </div>
+
+          <!-- Playback Strip -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#f1f5f9]">
+            <div class="flex items-center gap-2">
+              <button id="dll-play" class="ctrl-btn h-9 min-h-[36px] px-3 bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span>Chạy</span>
+              </button>
+              <button id="dll-step" class="ctrl-btn h-9 min-h-[36px] px-3 bg-[#f8fafc] hover:bg-[#f1f5f9] text-[#334155] border border-[#cbd5e1] text-xs">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                Từng bước
+              </button>
+              <span id="dll-step-counter" class="font-mono-num text-xs font-semibold text-[#64748b] px-2">Bước 0/0</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-[#64748b]">Tốc độ</span>
+              <div class="inline-flex rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-0.5 text-xs font-mono-num">
+                <button data-dll-speed="1200" class="dll-speed-btn px-2 py-1 rounded text-[#64748b]">0.5x</button>
+                <button data-dll-speed="700" class="dll-speed-btn px-2 py-1 rounded bg-white text-[#4f46e5] font-bold shadow-xs">1x</button>
+                <button data-dll-speed="350" class="dll-speed-btn px-2 py-1 rounded text-[#64748b]">2x</button>
+              </div>
+              <button id="dll-reset" class="ctrl-btn h-9 min-h-[36px] px-2.5 bg-white hover:bg-[#f8fafc] text-[#64748b] border border-[#e2e8f0] text-xs">
+                Mẫu mặc định
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step Status Banner -->
+        <div class="bg-white border border-[#e2e8f0] rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="dll-status-dot" class="w-2.5 h-2.5 rounded-full bg-[#0ea5e9] shrink-0"></span>
+            <p id="dll-status" class="text-sm font-medium text-[#0f172a] truncate">Chọn thao tác để xem liên kết hai chiều LPtr / RPtr.</p>
+          </div>
+          <code id="dll-code-pill" class="font-mono-num text-xs font-semibold px-2.5 py-1 rounded-md bg-[#f5f3ff] text-[#7c3aed] border border-[#ddd6fe]">[ LPtr | Data | RPtr ]</code>
+        </div>
+
+        <!-- SVG Stage -->
+        <div class="bg-white border border-[#e2e8f0] rounded-xl p-4 workbench-grid min-h-[340px] flex flex-col justify-center">
+          <div class="w-full overflow-x-auto stage-scroll">
+            <svg id="dll-svg" class="block mx-auto select-none" height="270" role="img" aria-label="Minh họa danh sách liên kết đôi"></svg>
+          </div>
+          <!-- Live Traversal Result Strip -->
+          <div id="dll-trav-strip" class="hidden mt-3 pt-3 border-t border-[#e2e8f0] flex-wrap items-center gap-2 text-xs">
+            <span id="dll-trav-label" class="font-semibold text-[#64748b] uppercase tracking-wider">Thứ tự duyệt:</span>
+            <div id="dll-trav-pills" class="flex flex-wrap items-center gap-1.5 font-mono-num"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Reference Card -->
+      <aside class="lg:col-span-3 flex flex-col gap-4">
+        <div class="bg-white border border-[#e2e8f0] rounded-xl p-4 shadow-xs">
+          <h2 class="text-sm font-bold text-[#0f172a] mb-3 not-italic flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#4f46e5]"></span>
+            Độ phức tạp DSLK Đôi
+          </h2>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between py-1.5 border-b border-[#f1f5f9]">
+              <span class="text-[#475569] font-medium">Thêm đầu (L)</span>
+              <span class="font-mono-num font-bold text-[#059669] bg-[#ecfdf5] px-2 py-0.5 rounded">O(1)</span>
+            </div>
+            <div class="flex items-center justify-between py-1.5 border-b border-[#f1f5f9]">
+              <span class="text-[#475569] font-medium">Thêm cuối (R)</span>
+              <span class="font-mono-num font-bold text-[#059669] bg-[#ecfdf5] px-2 py-0.5 rounded">O(1)</span>
+            </div>
+            <div class="flex items-center justify-between py-1.5">
+              <span class="text-[#475569] font-medium">Xóa vị trí k / Duyệt</span>
+              <span class="font-mono-num font-bold text-[#d97706] bg-[#fffbeb] px-2 py-0.5 rounded">O(n)</span>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#e2e8f0] flex flex-wrap gap-1.5">
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#f0f9ff] text-[#0284c7]">[ LPtr | Data | RPtr ]</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#ecfdf5] text-[#059669]">RPtr: Duyệt xuôi L → R</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#f5f3ff] text-[#7c3aed]">LPtr: Duyệt ngược R → L</span>
+          </div>
+        </div>
+
+        <div class="bg-white border border-[#e2e8f0] rounded-xl p-4 shadow-xs">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748b] mb-2.5 not-italic">Liên kết</h3>
+          <div class="space-y-2 text-xs font-medium text-[#475569]">
+            <div class="flex items-center gap-2"><span class="w-5 h-0.5 bg-[#0ea5e9]"></span>RPtr (Con trỏ phải →)</div>
+            <div class="flex items-center gap-2"><span class="w-5 h-0.5 bg-[#7c3aed]"></span>LPtr (Con trỏ trái ←)</div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-[#f59e0b]"></span>Đang duyệt / Nối</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="shared/nav.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const toast = (msg) => {
+        if (typeof window.showToast === 'function') {
+          window.showToast(msg);
+        }
+      };
+
+      const randVal = () => Math.floor(Math.random() * 90) + 10;
+
+      // =========================================================================
+      // TAB MANAGEMENT
+      // =========================================================================
+      const tabs = document.querySelectorAll('[role="tab"]');
+      const panels = {
+        stack: document.getElementById('panel-stack'),
+        queue: document.getElementById('panel-queue'),
+        sll: document.getElementById('panel-sll'),
+        dll: document.getElementById('panel-dll')
+      };
+
+      let sllPlayer = null;
+      let dllPlayer = null;
+
+      function switchTab(target) {
+        if (sllPlayer) sllPlayer.pause();
+        if (dllPlayer) dllPlayer.pause();
+
+        tabs.forEach((btn) => {
+          const active = btn.dataset.tab === target;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        Object.entries(panels).forEach(([key, el]) => {
+          if (key === target) {
+            el.classList.remove('hidden');
+            el.classList.add('grid');
+          } else {
+            el.classList.add('hidden');
+            el.classList.remove('grid');
+          }
+        });
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // =========================================================================
+      // 1. STACK VISUALIZER (LIFO)
+      // =========================================================================
+      const STACK_MAX = 7;
+      let stackData = [14, 28, 53];
+      let stackBusy = false;
+
+      const stackInput = document.getElementById('stack-input');
+      const stackVessel = document.getElementById('stack-vessel');
+      const stackIndices = document.getElementById('stack-indices');
+      const stackTopPointer = document.getElementById('stack-top-pointer');
+      const stackTopVal = document.getElementById('stack-top-val');
+      const stackTopPill = document.getElementById('stack-top-pill');
+      const stackEmptyPill = document.getElementById('stack-empty-pill');
+      const stackCapText = document.getElementById('stack-cap-text');
+      const stackCapBar = document.getElementById('stack-cap-bar');
+      const stackStatus = document.getElementById('stack-status');
+      const stackStateDot = document.getElementById('stack-state-dot');
+
+      function setStackStatus(msg, color = '#0ea5e9') {
+        stackStatus.textContent = msg;
+        stackStateDot.style.backgroundColor = color;
+      }
+
+      function renderStack(highlightTop = null) {
+        const top = stackData.length;
+
+        // Render slot indices 1..7
+        stackIndices.innerHTML = '';
+        for (let i = 1; i <= STACK_MAX; i++) {
+          const idxEl = document.createElement('div');
+          idxEl.className = 'h-10 flex items-center justify-end font-mono-num text-xs font-semibold ' +
+            (i === top ? 'text-[#7c3aed] font-bold' : 'text-[#94a3b8]');
+          idxEl.textContent = `[${i}]`;
+          stackIndices.appendChild(idxEl);
+        }
+
+        // Render blocks
+        stackVessel.innerHTML = '';
+        if (top === 0) {
+          const emptyEl = document.createElement('div');
+          emptyEl.className = 'my-auto text-center text-xs font-mono-num text-[#94a3b8] py-4';
+          emptyEl.textContent = 'Ngăn xếp rỗng (Top = 0)';
+          stackVessel.appendChild(emptyEl);
+        } else {
+          stackData.forEach((val, idx) => {
+            const isTop = idx === top - 1;
+            const block = document.createElement('div');
+            let bgClass = 'bg-[#0ea5e9] border-[#0284c7] text-white';
+            let animClass = '';
+            if (isTop && highlightTop === 'push') {
+              bgClass = 'bg-[#10b981] border-[#059669] text-white';
+              animClass = 'anim-slide-in';
+            } else if (isTop && highlightTop === 'peek') {
+              bgClass = 'bg-[#f59e0b] border-[#d97706] text-white';
+              animClass = 'anim-peek';
+            }
+            block.className = `h-10 rounded-lg border-2 font-mono-num font-bold text-sm flex items-center justify-between px-3 shadow-xs transition-colors duration-300 ${bgClass} ${animClass}`;
+            block.innerHTML = `<span>${val}</span><span class="text-[10px] opacity-80">${isTop ? 'TOP' : '#' + (idx + 1)}</span>`;
+            block.dataset.stackIndex = idx;
+            stackVessel.appendChild(block);
+          });
+        }
+
+        // Update Top pointer vertical offset: each slot = 40px + 6px gap = 46px; bottom padding = 8px
+        const bottomPx = top === 0 ? 10 : 8 + (top - 1) * 46 + 4;
+        stackTopPointer.style.bottom = `${bottomPx}px`;
+        stackTopVal.textContent = top;
+        stackTopPill.textContent = `Top = ${top}`;
+        stackEmptyPill.textContent = top === 0 ? 'Empty: True' : 'Empty: False';
+        stackEmptyPill.className = top === 0
+          ? 'font-mono-num text-xs font-semibold px-2.5 py-1 rounded-md bg-[#fffbeb] text-[#b45309] border border-[#fde68a]'
+          : 'font-mono-num text-xs font-semibold px-2.5 py-1 rounded-md bg-[#f1f5f9] text-[#475569] border border-[#e2e8f0]';
+
+        // Capacity bar
+        const pct = Math.round((top / STACK_MAX) * 100);
+        stackCapText.textContent = `${top} / ${STACK_MAX}`;
+        stackCapBar.style.width = `${pct}%`;
+        stackCapBar.style.backgroundColor = top === STACK_MAX ? '#f43f5e' : (top >= 5 ? '#f59e0b' : '#4f46e5');
+      }
+
+      document.getElementById('stack-push').addEventListener('click', () => {
+        if (stackBusy) return;
+        const raw = stackInput.value.trim();
+        const val = raw === '' ? randVal() : raw;
+        if (stackData.length >= STACK_MAX) {
+          stackVessel.classList.remove('anim-shake');
+          void stackVessel.offsetWidth;
+          stackVessel.classList.add('anim-shake');
+          setStackStatus(`Tràn ngăn xếp (Overflow)! Top = ${STACK_MAX} = MaxSize.`, '#f43f5e');
+          toast('Tràn ngăn xếp (Stack Overflow)!');
+          return;
+        }
+        stackData.push(val);
+        renderStack('push');
+        setStackStatus(`Push(${val}) → tăng Top lên ${stackData.length}, đặt ${val} vào S[${stackData.length}].`, '#10b981');
+        stackInput.value = randVal();
+        setTimeout(() => {
+          if (stackData.length > 0) renderStack(null);
+        }, 750);
+      });
+
+      document.getElementById('stack-pop').addEventListener('click', () => {
+        if (stackBusy) return;
+        if (stackData.length === 0) {
+          stackVessel.classList.remove('anim-shake');
+          void stackVessel.offsetWidth;
+          stackVessel.classList.add('anim-shake');
+          setStackStatus('Ngăn xếp rỗng (Underflow)! Top = 0, không thể Pop.', '#f43f5e');
+          toast('Ngăn xếp rỗng (Underflow)!');
+          return;
+        }
+        stackBusy = true;
+        const topEl = stackVessel.lastElementChild;
+        const popped = stackData[stackData.length - 1];
+        if (topEl) {
+          topEl.className = 'h-10 rounded-lg border-2 font-mono-num font-bold text-sm flex items-center justify-between px-3 bg-[#f43f5e] border-[#e11d48] text-white anim-slide-out';
+        }
+        setStackStatus(`Pop() → lấy ${popped} từ S[${stackData.length}], giảm Top xuống ${stackData.length - 1}.`, '#f43f5e');
+        setTimeout(() => {
+          stackData.pop();
+          stackBusy = false;
+          renderStack(null);
+        }, 260);
+      });
+
+      document.getElementById('stack-peek').addEventListener('click', () => {
+        if (stackData.length === 0) {
+          setStackStatus('Peek() → Ngăn xếp rỗng (Top = 0).', '#f43f5e');
+          toast('Ngăn xếp đang rỗng!');
+          return;
+        }
+        const topVal = stackData[stackData.length - 1];
+        renderStack('peek');
+        setStackStatus(`Peek() → phần tử đỉnh S[${stackData.length}] = ${topVal} (không xóa).`, '#f59e0b');
+        setTimeout(() => renderStack(null), 1100);
+      });
+
+      document.getElementById('stack-clear').addEventListener('click', () => {
+        if (stackBusy) return;
+        stackData = [];
+        renderStack(null);
+        setStackStatus('Đã xóa rỗng ngăn xếp (Top = 0).', '#64748b');
+      });
+
+      stackInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') document.getElementById('stack-push').click();
+      });
+
+      renderStack(null);
+
+      // =========================================================================
+      // 2. QUEUE VISUALIZER (LINEAR vs CIRCULAR)
+      // =========================================================================
+      const Q_MAX = 6;
+      let qMode = 'linear'; // 'linear' | 'circular'
+
+      // Linear queue state (0-based indices 0..5)
+      let lqArr = [null, 18, 34, 52, null, null];
+      let lqFront = 1; // Starts with 1 wasted slot so user sees drift immediately!
+      let lqRear = 3;
+      let lqLastHighlight = -1;
+      let lqLastType = '';
+
+      // Circular queue state
+      let cqArr = [12, 27, 45, null, null, null];
+      let cqFront = 0;
+      let cqRear = 2;
+      let cqCount = 3;
+      let cqLastHighlight = -1;
+      let cqLastType = '';
+
+      const qInput = document.getElementById('queue-input');
+      const qLinearBtn = document.getElementById('q-mode-linear');
+      const qCircularBtn = document.getElementById('q-mode-circular');
+      const qLinearStage = document.getElementById('queue-linear-stage');
+      const qCircularStage = document.getElementById('queue-circular-stage');
+      const qLinearCells = document.getElementById('queue-linear-cells');
+      const qDriftAlert = document.getElementById('queue-drift-alert');
+      const qDriftText = document.getElementById('queue-drift-text');
+      const qRingSvg = document.getElementById('queue-ring-svg');
+      const qStatus = document.getElementById('queue-status');
+      const qStateDot = document.getElementById('queue-state-dot');
+      const qFormulaBadge = document.getElementById('queue-formula-badge');
+      const qFrontBadge = document.getElementById('queue-front-badge');
+      const qRearBadge = document.getElementById('queue-rear-badge');
+
+      function setQueueStatus(msg, formula, color = '#0ea5e9') {
+        qStatus.textContent = msg;
+        qStateDot.style.backgroundColor = color;
+        if (formula) qFormulaBadge.textContent = formula;
+      }
+
+      function renderLinearQueue() {
+        const isEmpty = lqFront === -1 || lqFront > lqRear;
+        qFrontBadge.textContent = `Front = ${isEmpty ? -1 : lqFront}`;
+        qRearBadge.textContent = `Rear = ${isEmpty ? -1 : lqRear}`;
+
+        qLinearCells.innerHTML = '';
+        for (let i = 0; i < Q_MAX; i++) {
+          const isOccupied = !isEmpty && i >= lqFront && i <= lqRear;
+          const isWasted = !isEmpty && i < lqFront;
+          const isFront = !isEmpty && i === lqFront;
+          const isRear = !isEmpty && i === lqRear;
+
+          const wrap = document.createElement('div');
+          wrap.className = 'relative flex flex-col items-center';
+
+          // Top badge (Front)
+          const topBadge = document.createElement('div');
+          topBadge.className = 'h-7 flex items-end justify-center mb-1';
+          if (isFront) {
+            topBadge.innerHTML = `<span class="font-mono-num text-[11px] font-bold px-2 py-0.5 rounded bg-[#7c3aed] text-white shadow-xs">Front</span>`;
+          }
+          wrap.appendChild(topBadge);
+
+          // Cell box
+          const cell = document.createElement('div');
+          let cls = 'w-16 h-16 sm:w-20 sm:h-16 rounded-xl border-2 flex flex-col items-center justify-center font-mono-num transition-all duration-300 ';
+          if (isOccupied) {
+            if (i === lqLastHighlight && lqLastType === 'add') {
+              cls += 'bg-[#10b981] border-[#059669] text-white shadow-sm scale-105';
+            } else {
+              cls += 'bg-[#0ea5e9] border-[#0284c7] text-white shadow-xs';
+            }
+          } else if (isWasted) {
+            cls += 'drift-slot border-dashed';
+          } else {
+            cls += 'bg-white border-[#cbd5e1] text-[#94a3b8]';
+          }
+          cell.className = cls;
+          cell.innerHTML = isOccupied
+            ? `<span class="text-base font-bold">${lqArr[i]}</span>`
+            : isWasted
+              ? `<span class="text-[10px] font-bold uppercase tracking-tight">Trống</span><span class="text-[9px] opacity-80">Lãng phí</span>`
+              : `<span class="text-xs">—</span>`;
+          wrap.appendChild(cell);
+
+          // Index label
+          const idxLabel = document.createElement('div');
+          idxLabel.className = 'mt-1.5 font-mono-num text-xs font-semibold text-[#64748b]';
+          idxLabel.textContent = `[${i}]`;
+          wrap.appendChild(idxLabel);
+
+          // Bottom badge (Rear)
+          const botBadge = document.createElement('div');
+          botBadge.className = 'h-7 flex items-start justify-center mt-1';
+          if (isRear) {
+            botBadge.innerHTML = `<span class="font-mono-num text-[11px] font-bold px-2 py-0.5 rounded bg-[#4f46e5] text-white shadow-xs">Rear</span>`;
+          }
+          wrap.appendChild(botBadge);
+
+          qLinearCells.appendChild(wrap);
+        }
+
+        // Drift alert check
+        const wastedCount = !isEmpty && lqFront > 0 ? lqFront : 0;
+        if (wastedCount > 0) {
+          qDriftAlert.classList.remove('hidden');
+          qDriftAlert.classList.add('flex');
+          if (lqRear === Q_MAX - 1) {
+            qDriftText.textContent = `Tràn giả (False Overflow)! Rear = ${Q_MAX - 1} chạm cuối mảng dù còn ${wastedCount} ô trống lãng phí ở đầu.`;
+          } else {
+            qDriftText.textContent = `Hiện tượng trôi mảng (Drift): ${wastedCount} ô đầu [0..${lqFront - 1}] không thể tái sử dụng trong mảng thường.`;
+          }
+        } else {
+          qDriftAlert.classList.add('hidden');
+          qDriftAlert.classList.remove('flex');
+        }
+      }
+
+      function renderCircularQueue() {
+        qFrontBadge.textContent = `Front = ${cqCount === 0 ? -1 : cqFront}`;
+        qRearBadge.textContent = `Rear = ${cqCount === 0 ? -1 : cqRear}`;
+
+        const cx = 210;
+        const cy = 170;
+        const outerR = 118;
+        const innerR = 66;
+        const step = (2 * Math.PI) / Q_MAX;
+        const startOffset = -Math.PI / 2; // index 0 at top
+
+        let svgHtml = '';
+
+        // Subtle outer guide ring
+        svgHtml += `<circle cx="${cx}" cy="${cy}" r="${outerR + 24}" fill="none" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1.2" />`;
+
+        for (let i = 0; i < Q_MAX; i++) {
+          const a0 = startOffset + i * step + 0.04;
+          const a1 = startOffset + (i + 1) * step - 0.04;
+          const midA = (a0 + a1) / 2;
+
+          const x0o = cx + outerR * Math.cos(a0);
+          const y0o = cy + outerR * Math.sin(a0);
+          const x1o = cx + outerR * Math.cos(a1);
+          const y1o = cy + outerR * Math.sin(a1);
+          const x1i = cx + innerR * Math.cos(a1);
+          const y1i = cy + innerR * Math.sin(a1);
+          const x0i = cx + innerR * Math.cos(a0);
+          const y0i = cy + innerR * Math.sin(a0);
+
+          const pathD = [
+            `M ${x0o.toFixed(1)} ${y0o.toFixed(1)}`,
+            `A ${outerR} ${outerR} 0 0 1 ${x1o.toFixed(1)} ${y1o.toFixed(1)}`,
+            `L ${x1i.toFixed(1)} ${y1i.toFixed(1)}`,
+            `A ${innerR} ${innerR} 0 0 0 ${x0i.toFixed(1)} ${y0i.toFixed(1)}`,
+            'Z'
+          ].join(' ');
+
+          const occupied = cqArr[i] !== null;
+          let fill = '#ffffff';
+          let stroke = '#cbd5e1';
+          let textFill = '#94a3b8';
+
+          if (occupied) {
+            if (i === cqLastHighlight && cqLastType === 'add') {
+              fill = '#10b981'; stroke = '#059669'; textFill = '#ffffff';
+            } else {
+              fill = '#0ea5e9'; stroke = '#0284c7'; textFill = '#ffffff';
+            }
+          } else if (i === cqLastHighlight && cqLastType === 'rem') {
+            fill = '#fff1f2'; stroke = '#f43f5e'; textFill = '#e11d48';
+          }
+
+          svgHtml += `<path d="${pathD}" fill="${fill}" stroke="${stroke}" stroke-width="2" />`;
+
+          // Value text
+          const valR = (outerR + innerR) / 2;
+          const vx = cx + valR * Math.cos(midA);
+          const vy = cy + valR * Math.sin(midA);
+          svgHtml += `<text x="${vx.toFixed(1)}" y="${(vy + 4).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="${textFill}">${occupied ? cqArr[i] : '—'}</text>`;
+
+          // Index label outside wedge
+          const idxR = outerR + 15;
+          const ix = cx + idxR * Math.cos(midA);
+          const iy = cy + idxR * Math.sin(midA);
+          svgHtml += `<text x="${ix.toFixed(1)}" y="${(iy + 4).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#64748b">[${i}]</text>`;
+        }
+
+        // Front & Rear Pointer Badges on outer perimeter
+        if (cqCount > 0) {
+          const drawRingPointer = (idx, label, color, angleShift) => {
+            const midA = startOffset + (idx + 0.5) * step + angleShift;
+            const px = cx + (outerR + 40) * Math.cos(midA);
+            const py = cy + (outerR + 40) * Math.sin(midA);
+            const ax = cx + (outerR + 22) * Math.cos(midA);
+            const ay = cy + (outerR + 22) * Math.sin(midA);
+            svgHtml += `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="${color}" stroke-width="2.5" stroke-linecap="round" />`;
+            svgHtml += `<rect x="${(px - 24).toFixed(1)}" y="${(py - 11).toFixed(1)}" width="48" height="22" rx="6" fill="${color}" />`;
+            svgHtml += `<text x="${px.toFixed(1)}" y="${(py + 4).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#ffffff">${label}</text>`;
+          };
+
+          const sameSlot = cqFront === cqRear;
+          drawRingPointer(cqFront, 'Front', '#7c3aed', sameSlot ? -0.22 : 0);
+          drawRingPointer(cqRear, 'Rear', '#4f46e5', sameSlot ? 0.22 : 0);
+        }
+
+        // Center Hub
+        svgHtml += `<circle cx="${cx}" cy="${cy}" r="${innerR - 8}" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />`;
+        svgHtml += `<text x="${cx}" y="${cy - 6}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800" fill="#0f172a">${cqCount} / ${Q_MAX}</text>`;
+        svgHtml += `<text x="${cx}" y="${cy + 14}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#64748b">${cqCount === 0 ? 'Rỗng' : (cqCount === Q_MAX ? 'Đầy' : 'Phần tử')}</text>`;
+
+        qRingSvg.innerHTML = svgHtml;
+      }
+
+      function renderQueue() {
+        if (qMode === 'linear') {
+          qLinearStage.classList.remove('hidden');
+          qLinearStage.classList.add('flex');
+          qCircularStage.classList.add('hidden');
+          qCircularStage.classList.remove('flex');
+          renderLinearQueue();
+        } else {
+          qLinearStage.classList.add('hidden');
+          qLinearStage.classList.remove('flex');
+          qCircularStage.classList.remove('hidden');
+          qCircularStage.classList.add('flex');
+          renderCircularQueue();
+        }
+      }
+
+      qLinearBtn.addEventListener('click', () => {
+        qMode = 'linear';
+        qLinearBtn.className = 'px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all bg-white text-[#4f46e5] shadow-xs';
+        qCircularBtn.className = 'px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all text-[#64748b] hover:text-[#0f172a]';
+        setQueueStatus('Chế độ Mảng tuyến tính — chú ý các ô trống bị lãng phí khi Front tăng.', 'Rear = Rear + 1', '#0ea5e9');
+        renderQueue();
+      });
+
+      qCircularBtn.addEventListener('click', () => {
+        qMode = 'circular';
+        qCircularBtn.className = 'px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all bg-white text-[#4f46e5] shadow-xs';
+        qLinearBtn.className = 'px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all text-[#64748b] hover:text-[#0f172a]';
+        setQueueStatus('Chế độ Hàng đợi vòng — xoay vòng chỉ số bằng phép chia lấy dư % MaxSize.', '(idx + 1) % 6', '#4f46e5');
+        renderQueue();
+      });
+
+      document.getElementById('queue-enq').addEventListener('click', () => {
+        const raw = qInput.value.trim();
+        const val = raw === '' ? randVal() : raw;
+        qInput.value = randVal();
+
+        if (qMode === 'linear') {
+          if (lqRear === Q_MAX - 1) {
+            const wasted = lqFront > 0 ? lqFront : 0;
+            setQueueStatus(
+              wasted > 0
+                ? `Tràn giả (False Overflow)! Rear = ${Q_MAX - 1} dù còn ${wasted} ô trống đầu mảng.`
+                : `Tràn hàng đợi! Mảng đã đầy (${Q_MAX}/${Q_MAX}).`,
+              'Rear == MaxSize - 1',
+              '#f43f5e'
+            );
+            toast(wasted > 0 ? 'Tràn giả do Array Drift! Hãy thử Hàng đợi vòng.' : 'Hàng đợi đã đầy!');
+            renderQueue();
+            return;
+          }
+          if (lqFront === -1) {
+            lqFront = 0;
+            lqRear = 0;
+          } else {
+            lqRear++;
+          }
+          lqArr[lqRear] = val;
+          lqLastHighlight = lqRear;
+          lqLastType = 'add';
+          setQueueStatus(`AddQ(${val}) → Rear tăng lên ${lqRear}, gán Q[${lqRear}] = ${val}.`, `Rear = ${lqRear}`, '#10b981');
+          renderQueue();
+          setTimeout(() => { lqLastHighlight = -1; renderLinearQueue(); }, 700);
+        } else {
+          if (cqCount === Q_MAX) {
+            setQueueStatus(`Hàng đợi vòng đã đầy (${Q_MAX}/${Q_MAX})!`, 'Count == MaxSize', '#f43f5e');
+            toast('Hàng đợi vòng đã đầy!');
+            return;
+          }
+          const prevRear = cqRear;
+          if (cqCount === 0) {
+            cqFront = 0;
+            cqRear = 0;
+          } else {
+            cqRear = (cqRear + 1) % Q_MAX;
+          }
+          cqArr[cqRear] = val;
+          cqCount++;
+          cqLastHighlight = cqRear;
+          cqLastType = 'add';
+          const formula = cqCount === 1
+            ? 'Front = Rear = 0'
+            : `Rear = (${prevRear} + 1) % ${Q_MAX} = ${cqRear}`;
+          setQueueStatus(`AddQ(${val}) → thêm vào ô [${cqRear}]${prevRear === Q_MAX - 1 && cqRear === 0 ? ' (xoay vòng về 0!)' : ''}.`, formula, '#10b981');
+          renderQueue();
+          setTimeout(() => { cqLastHighlight = -1; renderCircularQueue(); }, 750);
+        }
+      });
+
+      document.getElementById('queue-deq').addEventListener('click', () => {
+        if (qMode === 'linear') {
+          if (lqFront === -1 || lqFront > lqRear) {
+            setQueueStatus('Hàng đợi rỗng! Không thể RemoveQ.', 'Front > Rear', '#f43f5e');
+            toast('Hàng đợi rỗng!');
+            return;
+          }
+          const removed = lqArr[lqFront];
+          lqArr[lqFront] = null;
+          const prevFront = lqFront;
+          lqFront++;
+          if (lqFront > lqRear) {
+            lqFront = -1;
+            lqRear = -1;
+            setQueueStatus(`RemoveQ() → lấy ${removed}. Hàng đợi trở về rỗng.`, 'Front = Rear = -1', '#f43f5e');
+          } else {
+            setQueueStatus(`RemoveQ() → lấy ${removed} tại [${prevFront}], Front tăng lên ${lqFront} (ô [${prevFront}] bị bỏ trống).`, `Front = ${lqFront}`, '#f59e0b');
+          }
+          renderQueue();
+        } else {
+          if (cqCount === 0) {
+            setQueueStatus('Hàng đợi vòng rỗng! Không thể RemoveQ.', 'Count == 0', '#f43f5e');
+            toast('Hàng đợi vòng rỗng!');
+            return;
+          }
+          const prevFront = cqFront;
+          const removed = cqArr[cqFront];
+          cqArr[cqFront] = null;
+          cqCount--;
+          cqLastHighlight = prevFront;
+          cqLastType = 'rem';
+          let formula = '';
+          if (cqCount === 0) {
+            cqFront = -1;
+            cqRear = -1;
+            formula = 'Count = 0 (Rỗng)';
+          } else {
+            cqFront = (cqFront + 1) % Q_MAX;
+            formula = `Front = (${prevFront} + 1) % ${Q_MAX} = ${cqFront}`;
+          }
+          setQueueStatus(`RemoveQ() → lấy ${removed} tại [${prevFront}].`, formula, '#f59e0b');
+          renderQueue();
+          setTimeout(() => { cqLastHighlight = -1; renderCircularQueue(); }, 700);
+        }
+      });
+
+      document.getElementById('queue-reset').addEventListener('click', () => {
+        if (qMode === 'linear') {
+          lqArr = [null, 18, 34, 52, null, null];
+          lqFront = 1;
+          lqRear = 3;
+          setQueueStatus('Đã đặt lại hàng đợi mảng tuyến tính.', 'Front = 1, Rear = 3', '#0ea5e9');
+        } else {
+          cqArr = [12, 27, 45, null, null, null];
+          cqFront = 0;
+          cqRear = 2;
+          cqCount = 3;
+          setQueueStatus('Đã đặt lại hàng đợi vòng.', 'Front = 0, Rear = 2', '#0ea5e9');
+        }
+        renderQueue();
+      });
+
+      qInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') document.getElementById('queue-enq').click();
+      });
+
+      renderQueue();
+
+      // =========================================================================
+      // REUSABLE STEP PLAYER HELPER (for SLL & DLL)
+      // =========================================================================
+      function createStepPlayer({ playBtn, stepBtn, counterEl, speedBtns, onRender, onFinish }) {
+        let frames = [];
+        let idx = 0;
+        let timer = null;
+        let speed = 700;
+
+        function updateUI() {
+          const total = frames.length;
+          counterEl.textContent = total ? `Bước ${idx + 1}/${total}` : 'Bước 0/0';
+          playBtn.innerHTML = timer
+            ? `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg><span>Tạm dừng</span>`
+            : `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Chạy</span>`;
+        }
+
+        function pause() {
+          if (timer) {
+            clearInterval(timer);
+            timer = null;
+          }
+          updateUI();
+        }
+
+        function stepForward() {
+          if (!frames.length) return;
+          if (idx < frames.length - 1) {
+            idx++;
+            onRender(frames[idx]);
+            updateUI();
+            if (idx === frames.length - 1) {
+              pause();
+              if (onFinish) onFinish(frames[idx]);
+            }
+          } else {
+            pause();
+          }
+        }
+
+        function play() {
+          if (!frames.length) return;
+          if (timer) {
+            pause();
+            return;
+          }
+          if (idx >= frames.length - 1) {
+            idx = 0;
+            onRender(frames[0]);
+          }
+          timer = setInterval(stepForward, speed);
+          updateUI();
+        }
+
+        function load(newFrames, autoPlay = true) {
+          pause();
+          frames = newFrames;
+          idx = 0;
+          if (frames.length) {
+            onRender(frames[0]);
+            if (frames.length === 1 && onFinish) onFinish(frames[0]);
+          }
+          updateUI();
+          if (autoPlay && frames.length > 1) {
+            timer = setInterval(stepForward, speed);
+            updateUI();
+          }
+        }
+
+        playBtn.addEventListener('click', play);
+        stepBtn.addEventListener('click', () => {
+          pause();
+          stepForward();
+        });
+
+        speedBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            speed = Number(btn.dataset.sllSpeed || btn.dataset.dllSpeed || 700);
+            speedBtns.forEach((b) => {
+              b.className = b === btn
+                ? `${btn.classList[0]} px-2 py-1 rounded bg-white text-[#4f46e5] font-bold shadow-xs`
+                : `${btn.classList[0]} px-2 py-1 rounded text-[#64748b]`;
+            });
+            if (timer) {
+              clearInterval(timer);
+              timer = setInterval(stepForward, speed);
+            }
+          });
+        });
+
+        return { load, pause, stepForward };
+      }
+
+      // =========================================================================
+      // 3. SINGLY LINKED LIST VISUALIZER
+      // =========================================================================
+      let sllList = [10, 24, 38, 51];
+      const sllSvg = document.getElementById('sll-svg');
+      const sllStatus = document.getElementById('sll-status');
+      const sllStatusDot = document.getElementById('sll-status-dot');
+      const sllCodePill = document.getElementById('sll-code-pill');
+      const sllValInput = document.getElementById('sll-val');
+      const sllPosInput = document.getElementById('sll-pos');
+
+      function renderSllFrame(frame) {
+        sllStatus.textContent = frame.msg;
+        sllStatusDot.style.backgroundColor = frame.dot || '#0ea5e9';
+        sllCodePill.textContent = frame.code || 'L → NULL';
+
+        const items = frame.items;
+        const n = items.length;
+        const nodeW = 104;
+        const dataW = 68;
+        const nodeH = 46;
+        const gap = 46;
+        const startX = 95;
+        const baseY = 148;
+        const totalW = Math.max(540, startX + (n + 1) * (nodeW + gap) + 30);
+
+        sllSvg.setAttribute('width', totalW);
+        sllSvg.setAttribute('viewBox', `0 0 ${totalW} 280`);
+
+        let html = `
+          <defs>
+            <marker id="sll-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+            </marker>
+            <marker id="sll-arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#10b981" />
+            </marker>
+            <marker id="sll-arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed" />
+            </marker>
+            <marker id="sll-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f59e0b" />
+            </marker>
+          </defs>
+        `;
+
+        // Helper for node x position
+        const nodeX = (i) => startX + i * (nodeW + gap);
+        const nullX = startX + n * (nodeW + gap);
+
+        // Head L badge
+        const headBoxX = 16;
+        const headBoxY = baseY + 5;
+        html += `
+          <rect x="${headBoxX}" y="${headBoxY}" width="44" height="36" rx="8" fill="#7c3aed" />
+          <text x="${headBoxX + 22}" y="${headBoxY + 23}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" fill="#ffffff">L</text>
+        `;
+
+        // Arrow from L to first node (or floating head, or NULL)
+        if (frame.headToFloating && frame.floating) {
+          const fx = frame.floating.x;
+          const fy = frame.floating.y;
+          html += `<path d="M ${headBoxX + 44} ${headBoxY + 18} C ${headBoxX + 68} ${headBoxY + 18}, ${fx - 26} ${fy + 23}, ${fx - 4} ${fy + 23}" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#sll-arrow-violet)" />`;
+        } else if (frame.headBypassToSecond && n >= 2) {
+          const tx = nodeX(1);
+          html += `<path d="M ${headBoxX + 44} ${headBoxY + 18} C ${headBoxX + 90} ${baseY - 58}, ${tx - 30} ${baseY - 58}, ${tx + 10} ${baseY - 4}" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#sll-arrow-violet)" />`;
+        } else {
+          const targetX = n > 0 ? nodeX(0) - 4 : nullX - 4;
+          html += `<line x1="${headBoxX + 44}" y1="${baseY + 23}" x2="${targetX}" y2="${baseY + 23}" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#sll-arrow-violet)" />`;
+        }
+
+        // Draw Nodes
+        items.forEach((val, i) => {
+          const x = nodeX(i);
+          let stroke = '#0284c7';
+          let dataBg = '#f0f9ff';
+          let nextBg = '#e0f2fe';
+          let textColor = '#0f172a';
+
+          if (i === frame.foundIdx || i === frame.newIdx) {
+            stroke = '#059669'; dataBg = '#ecfdf5'; nextBg = '#d1fae5'; textColor = '#065f46';
+          } else if (i === frame.deleteIdx) {
+            stroke = '#e11d48'; dataBg = '#fff1f2'; nextBg = '#ffe4e6'; textColor = '#9f1239';
+          } else if (i === frame.activeIdx) {
+            stroke = '#d97706'; dataBg = '#fffbeb'; nextBg = '#fef3c7'; textColor = '#92400e';
+          }
+
+          // Split box [ Data | Next ]
+          html += `
+            <g>
+              <rect x="${x}" y="${baseY}" width="${nodeW}" height="${nodeH}" rx="9" fill="${dataBg}" stroke="${stroke}" stroke-width="2" />
+              <path d="M ${x + dataW} ${baseY} h ${nodeW - dataW - 9} a 9 9 0 0 1 9 9 v ${nodeH - 18} a 9 9 0 0 1 -9 9 h -${nodeW - dataW - 9} Z" fill="${nextBg}" stroke="${stroke}" stroke-width="2" />
+              <text x="${x + dataW / 2}" y="${baseY + 28}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="${textColor}">${val}</text>
+              <circle cx="${x + dataW + (nodeW - dataW) / 2}" cy="${baseY + nodeH / 2}" r="4" fill="${stroke}" />
+              <text x="${x + dataW / 2}" y="${baseY - 7}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#94a3b8">Data</text>
+              <text x="${x + dataW + (nodeW - dataW) / 2}" y="${baseY - 7}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#94a3b8">Next</text>
+              <text x="${x + nodeW / 2}" y="${baseY + nodeH + 18}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#64748b">k = ${i + 1}</text>
+            </g>
+          `;
+
+          // Pointer Q badge below active node
+          if (i === frame.activeIdx) {
+            html += `
+              <rect x="${x + nodeW / 2 - 14}" y="${baseY + nodeH + 26}" width="28" height="20" rx="5" fill="#f59e0b" />
+              <text x="${x + nodeW / 2}" y="${baseY + nodeH + 40}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#ffffff">Q</text>
+            `;
+          }
+
+          // Standard Next arrow unless overridden by bypass or floating rewire
+          const skipArrow = (frame.cutNextFrom === i);
+          if (!skipArrow) {
+            const ax1 = x + dataW + (nodeW - dataW) / 2 + 4;
+            const ax2 = (i < n - 1 ? nodeX(i + 1) : nullX) - 4;
+            const arrowStroke = (i === frame.highlightLinkFrom) ? '#f59e0b' : '#475569';
+            const arrowMarker = (i === frame.highlightLinkFrom) ? 'url(#sll-arrow-amber)' : 'url(#sll-arrow)';
+            html += `<line x1="${ax1}" y1="${baseY + nodeH / 2}" x2="${ax2}" y2="${baseY + nodeH / 2}" stroke="${arrowStroke}" stroke-width="2" marker-end="${arrowMarker}" />`;
+          }
+        });
+
+        // Bypass arrow for Delete (from idx -> idx+2 or NULL)
+        if (typeof frame.bypassFrom === 'number') {
+          const fromIdx = frame.bypassFrom;
+          const sx = nodeX(fromIdx) + dataW + (nodeW - dataW) / 2;
+          const sy = baseY;
+          const targetIdx = fromIdx + 2;
+          const tx = targetIdx < n ? nodeX(targetIdx) + 16 : nullX + 26;
+          html += `<path d="M ${sx} ${sy} C ${sx + 20} ${baseY - 68}, ${tx - 20} ${baseY - 68}, ${tx} ${baseY - 4}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="6 3" marker-end="url(#sll-arrow-emerald)" />`;
+        }
+
+        // NULL terminator box
+        html += `
+          <rect x="${nullX}" y="${baseY + 5}" width="58" height="36" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" />
+          <text x="${nullX + 29}" y="${baseY + 28}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#475569">NULL</text>
+        `;
+
+        // Floating new node P (for insert animations)
+        if (frame.floating) {
+          const { val, x, y, linkToIdx, linkToNull, linkFromIdx } = frame.floating;
+          html += `
+            <g>
+              <rect x="${x}" y="${y}" width="${nodeW}" height="${nodeH}" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5" />
+              <path d="M ${x + dataW} ${y} h ${nodeW - dataW - 9} a 9 9 0 0 1 9 9 v ${nodeH - 18} a 9 9 0 0 1 -9 9 h -${nodeW - dataW - 9} Z" fill="#d1fae5" stroke="#10b981" stroke-width="2.5" />
+              <text x="${x + dataW / 2}" y="${y + 28}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#065f46">${val}</text>
+              <circle cx="${x + dataW + (nodeW - dataW) / 2}" cy="${y + nodeH / 2}" r="4" fill="#10b981" />
+              <rect x="${x + nodeW / 2 - 14}" y="${y - 24}" width="28" height="19" rx="5" fill="#10b981" />
+              <text x="${x + nodeW / 2}" y="${y - 11}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#ffffff">P</text>
+            </g>
+          `;
+
+          // P->Next link
+          const pxOut = x + dataW + (nodeW - dataW) / 2;
+          const pyOut = y + nodeH / 2;
+          if (typeof linkToIdx === 'number' && linkToIdx < n) {
+            const tx = nodeX(linkToIdx) + 12;
+            const ty = baseY - 3;
+            html += `<path d="M ${pxOut + 4} ${pyOut} C ${pxOut + 40} ${pyOut}, ${tx} ${pyOut + 20}, ${tx} ${ty}" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#sll-arrow-emerald)" />`;
+          } else if (linkToNull) {
+            const tx = nullX + 26;
+            const ty = baseY + 2;
+            html += `<path d="M ${pxOut + 4} ${pyOut} C ${pxOut + 36} ${pyOut}, ${tx} ${pyOut + 15}, ${tx} ${ty}" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#sll-arrow-emerald)" />`;
+          }
+
+          // Q->Next = P link
+          if (typeof linkFromIdx === 'number') {
+            const qx = nodeX(linkFromIdx) + dataW + (nodeW - dataW) / 2;
+            const qy = baseY;
+            html += `<path d="M ${qx} ${qy} C ${qx} ${y + nodeH + 10}, ${x - 24} ${y + 23}, ${x - 4} ${y + 23}" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#sll-arrow-emerald)" />`;
+          }
+        }
+
+        sllSvg.innerHTML = html;
+      }
+
+      sllPlayer = createStepPlayer({
+        playBtn: document.getElementById('sll-play'),
+        stepBtn: document.getElementById('sll-step'),
+        counterEl: document.getElementById('sll-step-counter'),
+        speedBtns: document.querySelectorAll('.sll-speed-btn'),
+        onRender: renderSllFrame,
+        onFinish: (lastFrame) => {
+          if (lastFrame.commitItems) sllList = [...lastFrame.commitItems];
+        }
+      });
+
+      function sllNodeX(i) { return 95 + i * (104 + 46); }
+
+      function runSllInsertHead(val) {
+        if (sllList.length >= 7) { toast('Tối đa 7 node để hiển thị rõ ràng!'); return; }
+        const frames = [];
+        const base = [...sllList];
+        const fx = 95;
+        const fy = 42;
+        frames.push({
+          items: base,
+          floating: { val, x: fx, y: fy },
+          msg: `Bước 1: Cấp phát node mới P có Data = ${val}.`,
+          code: `P = new Node(${val})`,
+          dot: '#10b981'
+        });
+        frames.push({
+          items: base,
+          floating: { val, x: fx, y: fy, linkToIdx: base.length ? 0 : undefined, linkToNull: base.length === 0 },
+          msg: `Bước 2: Gán P->Next trỏ vào phần tử đầu hiện tại L.`,
+          code: `P->Next = L`,
+          dot: '#10b981'
+        });
+        frames.push({
+          items: base,
+          floating: { val, x: fx, y: fy, linkToIdx: base.length ? 0 : undefined, linkToNull: base.length === 0 },
+          headToFloating: true,
+          msg: `Bước 3: Cập nhật con trỏ đầu L = P.`,
+          code: `L = P`,
+          dot: '#7c3aed'
+        });
+        const nextList = [val, ...base];
+        frames.push({
+          items: nextList,
+          newIdx: 0,
+          commitItems: nextList,
+          msg: `Hoàn tất! Đã thêm ${val} vào đầu danh sách — O(1).`,
+          code: `L → [${val} | •]`,
+          dot: '#10b981'
+        });
+        sllList = nextList;
+        sllPlayer.load(frames, true);
+      }
+
+      function runSllInsertTail(val) {
+        if (sllList.length >= 7) { toast('Tối đa 7 node để hiển thị rõ ràng!'); return; }
+        if (sllList.length === 0) { runSllInsertHead(val); return; }
+        const frames = [];
+        const base = [...sllList];
+        for (let i = 0; i < base.length; i++) {
+          frames.push({
+            items: base,
+            activeIdx: i,
+            highlightLinkFrom: i < base.length - 1 ? i : -1,
+            msg: i < base.length - 1
+              ? `Duyệt Q tới node thứ ${i + 1} (${base[i]}), Next ≠ NULL → đi tiếp.`
+              : `Q đã tới node cuối (${base[i]}) có Q->Next == NULL.`,
+            code: i < base.length - 1 ? `Q = Q->Next` : `Q->Next == NULL`,
+            dot: '#f59e0b'
+          });
+        }
+        const fx = sllNodeX(base.length - 1) + 72;
+        const fy = 42;
+        frames.push({
+          items: base,
+          activeIdx: base.length - 1,
+          floating: { val, x: fx, y: fy, linkToNull: true },
+          msg: `Tạo node mới P(${val}) với P->Next = NULL.`,
+          code: `P->Next = NULL`,
+          dot: '#10b981'
+        });
+        frames.push({
+          items: base,
+          activeIdx: base.length - 1,
+          cutNextFrom: base.length - 1,
+          floating: { val, x: fx, y: fy, linkToNull: true, linkFromIdx: base.length - 1 },
+          msg: `Nối con trỏ cuối: Q->Next = P.`,
+          code: `Q->Next = P`,
+          dot: '#10b981'
+        });
+        const nextList = [...base, val];
+        frames.push({
+          items: nextList,
+          newIdx: nextList.length - 1,
+          commitItems: nextList,
+          msg: `Hoàn tất! Đã thêm ${val} vào cuối danh sách.`,
+          code: `Tail → [${val} | NULL]`,
+          dot: '#10b981'
+        });
+        sllList = nextList;
+        sllPlayer.load(frames, true);
+      }
+
+      function runSllInsertPos(val, k) {
+        if (sllList.length >= 7) { toast('Tối đa 7 node để hiển thị rõ ràng!'); return; }
+        if (k <= 1 || sllList.length === 0) { runSllInsertHead(val); return; }
+        if (k > sllList.length) { runSllInsertTail(val); return; }
+
+        const frames = [];
+        const base = [...sllList];
+        const prevIdx = k - 2; // 0-based index of node k-1
+        for (let i = 0; i <= prevIdx; i++) {
+          frames.push({
+            items: base,
+            activeIdx: i,
+            highlightLinkFrom: i < prevIdx ? i : -1,
+            msg: i < prevIdx
+              ? `Duyệt Q tại vị trí ${i + 1}, tiếp tục tới vị trí ${k - 1}.`
+              : `Dừng Q tại vị trí ${k - 1} (${base[i]}), ngay trước vị trí chèn k = ${k}.`,
+            code: `Q ở vị trí ${i + 1}`,
+            dot: '#f59e0b'
+          });
+        }
+        const fx = (sllNodeX(prevIdx) + sllNodeX(prevIdx + 1)) / 2;
+        const fy = 40;
+        frames.push({
+          items: base,
+          activeIdx: prevIdx,
+          floating: { val, x: fx, y: fy, linkToIdx: prevIdx + 1 },
+          msg: `Tạo P(${val}) và nối P->Next = Q->Next (trỏ tới ${base[prevIdx + 1]}) trước!`,
+          code: `P->Next = Q->Next`,
+          dot: '#10b981'
+        });
+        frames.push({
+          items: base,
+          activeIdx: prevIdx,
+          cutNextFrom: prevIdx,
+          floating: { val, x: fx, y: fy, linkToIdx: prevIdx + 1, linkFromIdx: prevIdx },
+          msg: `Cập nhật Q->Next = P để chèn P vào vị trí k = ${k}.`,
+          code: `Q->Next = P`,
+          dot: '#10b981'
+        });
+        const nextList = [...base.slice(0, k - 1), val, ...base.slice(k - 1)];
+        frames.push({
+          items: nextList,
+          newIdx: k - 1,
+          commitItems: nextList,
+          msg: `Hoàn tất! Đã chèn ${val} vào vị trí k = ${k}.`,
+          code: `List[${k}] = ${val}`,
+          dot: '#10b981'
+        });
+        sllList = nextList;
+        sllPlayer.load(frames, true);
+      }
+
+      function runSllDeletePos(k) {
+        if (sllList.length === 0) { toast('Danh sách đang rỗng!'); return; }
+        const clampedK = Math.max(1, Math.min(k, sllList.length));
+        const frames = [];
+        const base = [...sllList];
+
+        if (clampedK === 1) {
+          frames.push({
+            items: base,
+            deleteIdx: 0,
+            msg: `Đánh dấu node đầu Del = L (${base[0]}) cần xóa.`,
+            code: `Del = L`,
+            dot: '#f43f5e'
+          });
+          frames.push({
+            items: base,
+            deleteIdx: 0,
+            headBypassToSecond: base.length >= 2,
+            msg: `Dời con trỏ đầu L = L->Next, bỏ qua node ${base[0]}.`,
+            code: `L = L->Next`,
+            dot: '#7c3aed'
+          });
+          const nextList = base.slice(1);
+          frames.push({
+            items: nextList,
+            commitItems: nextList,
+            msg: `Đã giải phóng node ${base[0]} ở đầu danh sách — O(1).`,
+            code: `delete Del`,
+            dot: '#10b981'
+          });
+          sllList = nextList;
+          sllPlayer.load(frames, true);
+          return;
+        }
+
+        const prevIdx = clampedK - 2;
+        const delIdx = clampedK - 1;
+        for (let i = 0; i <= prevIdx; i++) {
+          frames.push({
+            items: base,
+            activeIdx: i,
+            highlightLinkFrom: i < prevIdx ? i : -1,
+            msg: `Duyệt Q tới vị trí ${i + 1} (cần dừng ở k - 1 = ${clampedK - 1}).`,
+            code: `Q = Q->Next`,
+            dot: '#f59e0b'
+          });
+        }
+        frames.push({
+          items: base,
+          activeIdx: prevIdx,
+          deleteIdx: delIdx,
+          msg: `Xác định node cần xóa Del = Q->Next (${base[delIdx]}).`,
+          code: `Del = Q->Next`,
+          dot: '#f43f5e'
+        });
+        frames.push({
+          items: base,
+          activeIdx: prevIdx,
+          deleteIdx: delIdx,
+          cutNextFrom: prevIdx,
+          bypassFrom: prevIdx,
+          msg: `Nối tắt con trỏ: Q->Next = Del->Next, bỏ qua node ${base[delIdx]}.`,
+          code: `Q->Next = Del->Next`,
+          dot: '#10b981'
+        });
+        const nextList = [...base.slice(0, delIdx), ...base.slice(delIdx + 1)];
+        frames.push({
+          items: nextList,
+          commitItems: nextList,
+          msg: `Hoàn tất! Đã xóa node ${base[delIdx]} tại vị trí k = ${clampedK}.`,
+          code: `delete Del`,
+          dot: '#10b981'
+        });
+        sllList = nextList;
+        sllPlayer.load(frames, true);
+      }
+
+      function runSllSearch(target) {
+        if (sllList.length === 0) { toast('Danh sách đang rỗng!'); return; }
+        const frames = [];
+        const base = [...sllList];
+        let found = false;
+        for (let i = 0; i < base.length; i++) {
+          const match = String(base[i]) === String(target);
+          frames.push({
+            items: base,
+            activeIdx: match ? -1 : i,
+            foundIdx: match ? i : -1,
+            highlightLinkFrom: !match && i < base.length - 1 ? i : -1,
+            msg: match
+              ? `Tìm thấy ${target} tại vị trí k = ${i + 1}!`
+              : `So sánh Q->Data (${base[i]}) ≠ ${target} → đi tiếp Q->Next.`,
+            code: match ? `Found at k = ${i + 1}` : `${base[i]} != ${target}`,
+            dot: match ? '#10b981' : '#f59e0b'
+          });
+          if (match) { found = true; break; }
+        }
+        if (!found) {
+          frames.push({
+            items: base,
+            msg: `Đã duyệt tới NULL — không tìm thấy giá trị ${target}.`,
+            code: `Q == NULL (Not Found)`,
+            dot: '#f43f5e'
+          });
+        }
+        sllPlayer.load(frames, true);
+      }
+
+      document.getElementById('sll-add-head').addEventListener('click', () => {
+        const val = sllValInput.value.trim() || randVal();
+        sllValInput.value = randVal();
+        runSllInsertHead(val);
+      });
+      document.getElementById('sll-add-tail').addEventListener('click', () => {
+        const val = sllValInput.value.trim() || randVal();
+        sllValInput.value = randVal();
+        runSllInsertTail(val);
+      });
+      document.getElementById('sll-add-pos').addEventListener('click', () => {
+        const val = sllValInput.value.trim() || randVal();
+        const k = parseInt(sllPosInput.value, 10) || 1;
+        sllValInput.value = randVal();
+        runSllInsertPos(val, k);
+      });
+      document.getElementById('sll-del-pos').addEventListener('click', () => {
+        const k = parseInt(sllPosInput.value, 10) || 1;
+        runSllDeletePos(k);
+      });
+      document.getElementById('sll-search').addEventListener('click', () => {
+        const val = sllValInput.value.trim();
+        if (!val) { toast('Nhập giá trị cần tìm!'); return; }
+        runSllSearch(val);
+      });
+      document.getElementById('sll-reset').addEventListener('click', () => {
+        sllList = [10, 24, 38, 51];
+        sllPlayer.load([{
+          items: [...sllList],
+          msg: 'Đã khôi phục danh sách liên kết đơn mặc định.',
+          code: 'L → [10 | •]',
+          dot: '#0ea5e9'
+        }], false);
+      });
+
+      sllPlayer.load([{
+        items: [...sllList],
+        msg: 'Sẵn sàng — chọn thao tác để xem con trỏ duyệt và nối node từng bước.',
+        code: 'L → [10 | •]',
+        dot: '#0ea5e9'
+      }], false);
+
+      // =========================================================================
+      // 4. DOUBLY LINKED LIST VISUALIZER
+      // =========================================================================
+      let dllList = [15, 32, 47, 64];
+      const dllSvg = document.getElementById('dll-svg');
+      const dllStatus = document.getElementById('dll-status');
+      const dllStatusDot = document.getElementById('dll-status-dot');
+      const dllCodePill = document.getElementById('dll-code-pill');
+      const dllValInput = document.getElementById('dll-val');
+      const dllPosInput = document.getElementById('dll-pos');
+      const dllTravStrip = document.getElementById('dll-trav-strip');
+      const dllTravLabel = document.getElementById('dll-trav-label');
+      const dllTravPills = document.getElementById('dll-trav-pills');
+
+      function renderDllFrame(frame) {
+        dllStatus.textContent = frame.msg;
+        dllStatusDot.style.backgroundColor = frame.dot || '#0ea5e9';
+        dllCodePill.textContent = frame.code || '[ LPtr | Data | RPtr ]';
+
+        // Traversal strip
+        if (frame.travOrder && frame.travOrder.length) {
+          dllTravStrip.classList.remove('hidden');
+          dllTravStrip.classList.add('flex');
+          dllTravLabel.textContent = frame.travDir === 'bwd' ? 'Duyệt ngược (LPtr):' : 'Duyệt xuôi (RPtr):';
+          dllTravPills.innerHTML = frame.travOrder.map((v, i) => `
+            <span class="px-2 py-0.5 rounded font-bold ${frame.travDir === 'bwd' ? 'bg-[#f5f3ff] text-[#7c3aed] border border-[#ddd6fe]' : 'bg-[#ecfdf5] text-[#059669] border border-[#a7f3d0]'}">${v}</span>
+            ${i < frame.travOrder.length - 1 ? '<span class="text-[#94a3b8]">→</span>' : ''}
+          `).join('');
+        } else {
+          dllTravStrip.classList.add('hidden');
+          dllTravStrip.classList.remove('flex');
+        }
+
+        const items = frame.items;
+        const n = items.length;
+        const partW = 30;
+        const dataW = 56;
+        const nodeW = partW + dataW + partW; // 116
+        const nodeH = 46;
+        const gap = 46;
+        const startX = 96;
+        const baseY = 128;
+        const totalW = Math.max(620, startX + n * (nodeW + gap) + 74);
+
+        dllSvg.setAttribute('width', totalW);
+        dllSvg.setAttribute('viewBox', `0 0 ${totalW} 270`);
+
+        let html = `
+          <defs>
+            <marker id="dll-rptr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0ea5e9" />
+            </marker>
+            <marker id="dll-rptr-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#10b981" />
+            </marker>
+            <marker id="dll-lptr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed" />
+            </marker>
+            <marker id="dll-lptr-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f59e0b" />
+            </marker>
+          </defs>
+        `;
+
+        const nodeX = (i) => startX + i * (nodeW + gap);
+        const leftNilX = 16;
+        const rightNilX = n > 0 ? nodeX(n - 1) + nodeW + 32 : startX + 30;
+
+        // Left Nil box
+        html += `
+          <rect x="${leftNilX}" y="${baseY + 7}" width="44" height="32" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3" />
+          <text x="${leftNilX + 22}" y="${baseY + 27}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#475569">Nil</text>
+        `;
+
+        // Right Nil box
+        html += `
+          <rect x="${rightNilX}" y="${baseY + 7}" width="44" height="32" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3" />
+          <text x="${rightNilX + 22}" y="${baseY + 27}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#475569">Nil</text>
+        `;
+
+        // L (Head) & R (Tail) Pointer Badges
+        if (n > 0) {
+          const lx = nodeX(0) + nodeW / 2;
+          const rx = nodeX(n - 1) + nodeW / 2;
+
+          // L badge above first node (unless floating head)
+          if (!frame.hideHeadBadge) {
+            html += `
+              <rect x="${lx - 30}" y="${baseY - 64}" width="60" height="24" rx="6" fill="#7c3aed" />
+              <text x="${lx}" y="${baseY - 48}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#ffffff">L (Head)</text>
+              <line x1="${lx}" y1="${baseY - 40}" x2="${lx}" y2="${baseY - 5}" stroke="#7c3aed" stroke-width="2" marker-end="url(#dll-lptr)" />
+            `;
+          }
+          // R badge below last node
+          if (!frame.hideTailBadge) {
+            html += `
+              <rect x="${rx - 30}" y="${baseY + nodeH + 40}" width="60" height="24" rx="6" fill="#4f46e5" />
+              <text x="${rx}" y="${baseY + nodeH + 56}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#ffffff">R (Tail)</text>
+              <line x1="${rx}" y1="${baseY + nodeH + 40}" x2="${rx}" y2="${baseY + nodeH + 6}" stroke="#4f46e5" stroke-width="2" marker-end="url(#dll-rptr)" />
+            `;
+          }
+        }
+
+        // Draw Nodes
+        items.forEach((val, i) => {
+          const x = nodeX(i);
+          let stroke = '#0284c7';
+          let dataBg = '#ffffff';
+          let ptrBg = '#f0f9ff';
+          let textColor = '#0f172a';
+
+          if (i === frame.newIdx || (frame.visitedSet && frame.visitedSet.includes(i) && i !== frame.activeIdx)) {
+            stroke = '#059669'; dataBg = '#ecfdf5'; ptrBg = '#d1fae5'; textColor = '#065f46';
+          }
+          if (i === frame.deleteIdx) {
+            stroke = '#e11d48'; dataBg = '#fff1f2'; ptrBg = '#ffe4e6'; textColor = '#9f1239';
+          }
+          if (i === frame.activeIdx) {
+            stroke = '#d97706'; dataBg = '#fffbeb'; ptrBg = '#fef3c7'; textColor = '#92400e';
+          }
+
+          // 3-part box [ LPtr | Data | RPtr ]
+          html += `
+            <g>
+              <rect x="${x}" y="${baseY}" width="${nodeW}" height="${nodeH}" rx="9" fill="${ptrBg}" stroke="${stroke}" stroke-width="2" />
+              <rect x="${x + partW}" y="${baseY}" width="${dataW}" height="${nodeH}" fill="${dataBg}" stroke="${stroke}" stroke-width="2" />
+              <circle cx="${x + partW / 2}" cy="${baseY + nodeH / 2}" r="3.5" fill="#7c3aed" />
+              <text x="${x + partW + dataW / 2}" y="${baseY + 28}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="${textColor}">${val}</text>
+              <circle cx="${x + partW + dataW + partW / 2}" cy="${baseY + nodeH / 2}" r="3.5" fill="#0ea5e9" />
+              <text x="${x + partW / 2}" y="${baseY - 6}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#7c3aed">LPtr</text>
+              <text x="${x + partW + dataW + partW / 2}" y="${baseY - 6}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#0284c7">RPtr</text>
+              <text x="${x + nodeW / 2}" y="${baseY + nodeH + 17}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#64748b">k = ${i + 1}</text>
+            </g>
+          `;
+
+          // First node LPtr -> Left Nil
+          if (i === 0 && !frame.cutLeftOfZero) {
+            html += `<line x1="${x}" y1="${baseY + nodeH / 2}" x2="${leftNilX + 47}" y2="${baseY + nodeH / 2}" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#dll-lptr)" />`;
+          }
+          // Last node RPtr -> Right Nil
+          if (i === n - 1 && !frame.cutRightOfLast) {
+            html += `<line x1="${x + nodeW}" y1="${baseY + nodeH / 2}" x2="${rightNilX - 4}" y2="${baseY + nodeH / 2}" stroke="#0ea5e9" stroke-width="1.8" marker-end="url(#dll-rptr)" />`;
+          }
+
+          // Bidirectional links between i and i+1
+          if (i < n - 1) {
+            const nx = nodeX(i + 1);
+            const rActive = frame.activeRptr === i;
+            const lActive = frame.activeLptr === i + 1;
+
+            // Top arrow: RPtr (i -> i+1)
+            if (frame.cutRptrFrom !== i) {
+              html += `<line x1="${x + nodeW + 2}" y1="${baseY + 14}" x2="${nx - 4}" y2="${baseY + 14}" stroke="${rActive ? '#10b981' : '#0ea5e9'}" stroke-width="${rActive ? 3.2 : 2}" marker-end="${rActive ? 'url(#dll-rptr-active)' : 'url(#dll-rptr)'}" />`;
+            }
+            // Bottom arrow: LPtr (i+1 -> i)
+            if (frame.cutLptrFrom !== i + 1) {
+              html += `<line x1="${nx - 2}" y1="${baseY + 32}" x2="${x + nodeW + 4}" y2="${baseY + 32}" stroke="${lActive ? '#f59e0b' : '#7c3aed'}" stroke-width="${lActive ? 3.2 : 2}" marker-end="${lActive ? 'url(#dll-lptr-active)' : 'url(#dll-lptr)'}" />`;
+            }
+          }
+        });
+
+        // Dual bypass arcs for middle deletion
+        if (typeof frame.bypassMiddle === 'number') {
+          const delIdx = frame.bypassMiddle;
+          const prevX = nodeX(delIdx - 1) + nodeW - 10;
+          const nextX = nodeX(delIdx + 1) + 10;
+          // Top RPtr bypass (prev -> next)
+          html += `<path d="M ${prevX} ${baseY} C ${prevX + 24} ${baseY - 62}, ${nextX - 24} ${baseY - 62}, ${nextX} ${baseY - 4}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#dll-rptr-active)" />`;
+          // Bottom LPtr bypass (next -> prev)
+          html += `<path d="M ${nextX} ${baseY + nodeH} C ${nextX - 24} ${baseY + nodeH + 62}, ${prevX + 24} ${baseY + nodeH + 62}, ${prevX} ${baseY + nodeH + 4}" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#dll-lptr-active)" />`;
+        }
+
+        // Floating new node P
+        if (frame.floating) {
+          const { val, x, y, connectToHead, connectToTail } = frame.floating;
+          html += `
+            <g>
+              <rect x="${x}" y="${y}" width="${nodeW}" height="${nodeH}" rx="9" fill="#d1fae5" stroke="#10b981" stroke-width="2.5" />
+              <rect x="${x + partW}" y="${y}" width="${dataW}" height="${nodeH}" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5" />
+              <text x="${x + partW + dataW / 2}" y="${y + 28}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#065f46">${val}</text>
+              <rect x="${x + nodeW / 2 - 14}" y="${y - 22}" width="28" height="18" rx="5" fill="#10b981" />
+              <text x="${x + nodeW / 2}" y="${y - 10}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#ffffff">P</text>
+            </g>
+          `;
+          if (connectToHead && n > 0) {
+            const hx = nodeX(0);
+            html += `<path d="M ${x + nodeW} ${y + 23} C ${x + nodeW + 30} ${y + 23}, ${hx + 16} ${y + 52}, ${hx + 16} ${baseY - 4}" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#dll-rptr-active)" />`;
+            html += `<path d="M ${hx + 6} ${baseY} C ${hx - 14} ${y + 52}, ${x + nodeW - 10} ${y + 55}, ${x + nodeW - 6} ${y + nodeH + 4}" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#dll-lptr-active)" />`;
+          }
+          if (connectToTail && n > 0) {
+            const tx = nodeX(n - 1) + nodeW;
+            html += `<path d="M ${x} ${y + 23} C ${x - 28} ${y + 23}, ${tx - 16} ${y + 52}, ${tx - 16} ${baseY - 4}" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#dll-lptr-active)" />`;
+            html += `<path d="M ${tx - 4} ${baseY} C ${tx + 16} ${y + 52}, ${x + 12} ${y + 55}, ${x + 10} ${y + nodeH + 4}" fill="none" stroke="#10b981" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#dll-rptr-active)" />`;
+          }
+        }
+
+        dllSvg.innerHTML = html;
+      }
+
+      dllPlayer = createStepPlayer({
+        playBtn: document.getElementById('dll-play'),
+        stepBtn: document.getElementById('dll-step'),
+        counterEl: document.getElementById('dll-step-counter'),
+        speedBtns: document.querySelectorAll('.dll-speed-btn'),
+        onRender: renderDllFrame,
+        onFinish: (lastFrame) => {
+          if (lastFrame.commitItems) dllList = [...lastFrame.commitItems];
+        }
+      });
+
+      function runDllInsertHead(val) {
+        if (dllList.length >= 6) { toast('Tối đa 6 node để hiển thị 2 chiều rõ ràng!'); return; }
+        const base = [...dllList];
+        const frames = [];
+        frames.push({
+          items: base,
+          hideHeadBadge: true,
+          floating: { val, x: 76, y: 26 },
+          msg: `Bước 1: Tạo node P(${val}) với P->LPtr = Nil.`,
+          code: `P = new DNode(${val})`,
+          dot: '#10b981'
+        });
+        if (base.length > 0) {
+          frames.push({
+            items: base,
+            hideHeadBadge: true,
+            cutLeftOfZero: true,
+            floating: { val, x: 76, y: 26, connectToHead: true },
+            msg: `Bước 2: Nối hai chiều P->RPtr = L và L->LPtr = P.`,
+            code: `P->RPtr = L; L->LPtr = P`,
+            dot: '#f59e0b'
+          });
+        }
+        const nextList = [val, ...base];
+        frames.push({
+          items: nextList,
+          newIdx: 0,
+          commitItems: nextList,
+          msg: `Hoàn tất! Cập nhật L = P — thêm đầu O(1).`,
+          code: `L = P`,
+          dot: '#10b981'
+        });
+        dllList = nextList;
+        dllPlayer.load(frames, true);
+      }
+
+      function runDllInsertTail(val) {
+        if (dllList.length >= 6) { toast('Tối đa 6 node để hiển thị 2 chiều rõ ràng!'); return; }
+        if (dllList.length === 0) { runDllInsertHead(val); return; }
+        const base = [...dllList];
+        const lastX = 96 + (base.length - 1) * (116 + 46);
+        const fx = Math.max(96, lastX - 10);
+        const frames = [];
+        frames.push({
+          items: base,
+          floating: { val, x: fx, y: 26 },
+          msg: `Bước 1: Tạo node P(${val}) với P->RPtr = Nil (dùng trực tiếp Tail R).`,
+          code: `P = new DNode(${val})`,
+          dot: '#10b981'
+        });
+        frames.push({
+          items: base,
+          cutRightOfLast: true,
+          floating: { val, x: fx, y: 26, connectToTail: true },
+          msg: `Bước 2: Nối hai chiều P->LPtr = R và R->RPtr = P.`,
+          code: `P->LPtr = R; R->RPtr = P`,
+          dot: '#f59e0b'
+        });
+        const nextList = [...base, val];
+        frames.push({
+          items: nextList,
+          newIdx: nextList.length - 1,
+          commitItems: nextList,
+          msg: `Hoàn tất! Cập nhật R = P — thêm cuối O(1) nhờ con trỏ Tail R.`,
+          code: `R = P`,
+          dot: '#10b981'
+        });
+        dllList = nextList;
+        dllPlayer.load(frames, true);
+      }
+
+      function runDllDeletePos(k) {
+        if (dllList.length === 0) { toast('Danh sách đang rỗng!'); return; }
+        const clampedK = Math.max(1, Math.min(k, dllList.length));
+        const delIdx = clampedK - 1;
+        const base = [...dllList];
+        const frames = [];
+
+        for (let i = 0; i <= delIdx; i++) {
+          frames.push({
+            items: base,
+            activeIdx: i < delIdx ? i : -1,
+            deleteIdx: i === delIdx ? delIdx : -1,
+            activeRptr: i < delIdx ? i : -1,
+            msg: i < delIdx
+              ? `Duyệt theo RPtr tới vị trí ${i + 1}...`
+              : `Xác định node cần xóa Del tại vị trí k = ${clampedK} (${base[delIdx]}).`,
+            code: i < delIdx ? `Q = Q->RPtr` : `Del = Node[${clampedK}]`,
+            dot: i < delIdx ? '#f59e0b' : '#f43f5e'
+          });
+        }
+
+        if (delIdx > 0 && delIdx < base.length - 1) {
+          frames.push({
+            items: base,
+            deleteIdx: delIdx,
+            cutRptrFrom: delIdx - 1,
+            cutLptrFrom: delIdx + 1,
+            bypassMiddle: delIdx,
+            msg: `Nối tắt cả hai chiều: Del->LPtr->RPtr = Del->RPtr và Del->RPtr->LPtr = Del->LPtr.`,
+            code: `Rewire LPtr & RPtr`,
+            dot: '#10b981'
+          });
+        } else if (delIdx === 0) {
+          frames.push({
+            items: base,
+            deleteIdx: 0,
+            cutRptrFrom: 0,
+            cutLptrFrom: 1,
+            msg: `Cập nhật đầu danh sách L = L->RPtr và gán L->LPtr = Nil.`,
+            code: `L = L->RPtr; L->LPtr = Nil`,
+            dot: '#7c3aed'
+          });
+        } else {
+          frames.push({
+            items: base,
+            deleteIdx: delIdx,
+            cutRptrFrom: delIdx - 1,
+            cutLptrFrom: delIdx,
+            msg: `Cập nhật cuối danh sách R = R->LPtr và gán R->RPtr = Nil.`,
+            code: `R = R->LPtr; R->RPtr = Nil`,
+            dot: '#4f46e5'
+          });
+        }
+
+        const nextList = [...base.slice(0, delIdx), ...base.slice(delIdx + 1)];
+        frames.push({
+          items: nextList,
+          commitItems: nextList,
+          msg: `Hoàn tất! Đã xóa node ${base[delIdx]} tại vị trí k = ${clampedK}.`,
+          code: `delete Del`,
+          dot: '#10b981'
+        });
+        dllList = nextList;
+        dllPlayer.load(frames, true);
+      }
+
+      function runDllTraverse(dir) {
+        if (dllList.length === 0) { toast('Danh sách đang rỗng!'); return; }
+        const base = [...dllList];
+        const frames = [];
+        const visited = [];
+        const order = [];
+
+        if (dir === 'fwd') {
+          for (let i = 0; i < base.length; i++) {
+            visited.push(i);
+            order.push(base[i]);
+            frames.push({
+              items: base,
+              activeIdx: i,
+              visitedSet: [...visited],
+              activeRptr: i < base.length - 1 ? i : -1,
+              travDir: 'fwd',
+              travOrder: [...order],
+              msg: i < base.length - 1
+                ? `Duyệt xuôi: thăm ${base[i]}, đi tiếp theo RPtr →.`
+                : `Duyệt xuôi: thăm ${base[i]}, RPtr == Nil → kết thúc!`,
+              code: i < base.length - 1 ? `P = P->RPtr` : `P->RPtr == Nil`,
+              dot: '#10b981'
+            });
+          }
+        } else {
+          for (let i = base.length - 1; i >= 0; i--) {
+            visited.push(i);
+            order.push(base[i]);
+            frames.push({
+              items: base,
+              activeIdx: i,
+              visitedSet: [...visited],
+              activeLptr: i > 0 ? i : -1,
+              travDir: 'bwd',
+              travOrder: [...order],
+              msg: i > 0
+                ? `Duyệt ngược: thăm ${base[i]}, lùi về trước theo LPtr ←.`
+                : `Duyệt ngược: thăm ${base[i]}, LPtr == Nil → kết thúc!`,
+              code: i > 0 ? `P = P->LPtr` : `P->LPtr == Nil`,
+              dot: '#7c3aed'
+            });
+          }
+        }
+        dllPlayer.load(frames, true);
+      }
+
+      document.getElementById('dll-add-head').addEventListener('click', () => {
+        const val = dllValInput.value.trim() || randVal();
+        dllValInput.value = randVal();
+        runDllInsertHead(val);
+      });
+      document.getElementById('dll-add-tail').addEventListener('click', () => {
+        const val = dllValInput.value.trim() || randVal();
+        dllValInput.value = randVal();
+        runDllInsertTail(val);
+      });
+      document.getElementById('dll-del-pos').addEventListener('click', () => {
+        const k = parseInt(dllPosInput.value, 10) || 1;
+        runDllDeletePos(k);
+      });
+      document.getElementById('dll-trav-fwd').addEventListener('click', () => runDllTraverse('fwd'));
+      document.getElementById('dll-trav-bwd').addEventListener('click', () => runDllTraverse('bwd'));
+      document.getElementById('dll-reset').addEventListener('click', () => {
+        dllList = [15, 32, 47, 64];
+        dllPlayer.load([{
+          items: [...dllList],
+          msg: 'Đã khôi phục danh sách liên kết đôi mặc định.',
+          code: '[ LPtr | Data | RPtr ]',
+          dot: '#0ea5e9'
+        }], false);
+      });
+
+      dllPlayer.load([{
+        items: [...dllList],
+        msg: 'Sẵn sàng — thử Duyệt xuôi (RPtr) và Duyệt ngược (LPtr) hoặc Thêm/Xóa node.',
+        code: '[ LPtr | Data | RPtr ]',
+        dot: '#0ea5e9'
+      }], false);
+    })();
+  </script>
+</body>
+</html>
