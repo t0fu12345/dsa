@@ -27,35 +27,32 @@
 
     <!-- Compact Sub-Header for Chapter VII & 3 Tabs -->
     <section class="bg-[var(--bg-surface)] border-b border-[var(--border-subtle)]">
-        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
-            <div class="flex items-start gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-[var(--accent)] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-[var(--accent)] text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
                 </div>
-                <div class="min-w-0">
-                    <span class="inline-block px-2 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] font-mono-code text-xs font-bold uppercase tracking-wider mb-1">Chương VII</span>
-                    <h1 class="text-lg sm:text-xl font-extrabold text-[var(--ink-primary)] leading-tight [overflow-wrap:anywhere]">Các thuật toán Tìm kiếm</h1>
-                    <p class="text-xs sm:text-sm text-[var(--ink-secondary)] mt-0.5">Tìm kiếm tuyến tính, Tìm kiếm nhị phân &amp; Bảng băm (Hash Table)</p>
-                </div>
+                <span class="px-2 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] font-mono-code text-xs font-bold uppercase tracking-wider shrink-0">Chương VII</span>
+                <h1 class="text-base sm:text-lg font-extrabold text-[var(--ink-primary)] leading-tight [overflow-wrap:anywhere]">Các thuật toán Tìm kiếm</h1>
             </div>
 
             <!-- 3 Tabs -->
-            <div role="tablist" aria-label="Chọn thuật toán tìm kiếm" class="flex bg-[var(--bg-subtle)] p-1 rounded-xl self-start md:self-auto border border-[var(--border-subtle)] max-w-full overflow-x-auto gap-1">
-                <button id="tabLinear" type="button" role="tab" aria-selected="true" aria-controls="viewArraySearch" onclick="switchSearchTab('linear')" class="min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-[var(--bg-surface)] text-[var(--accent)] shadow-sm whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+            <div role="tablist" aria-label="Chọn thuật toán tìm kiếm" class="flex bg-[var(--bg-subtle)] p-0.5 rounded-xl border border-[var(--border-subtle)] max-w-full overflow-x-auto gap-1">
+                <button id="tabLinear" type="button" role="tab" aria-selected="true" aria-controls="viewArraySearch" onclick="switchSearchTab('linear')" class="min-h-[38px] px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-[var(--bg-surface)] text-[var(--accent)] shadow-sm whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
                     <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
                     <span>1. Tuyến tính</span>
                 </button>
-                <button id="tabBinary" type="button" role="tab" aria-selected="false" aria-controls="viewArraySearch" onclick="switchSearchTab('binary')" class="min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+                <button id="tabBinary" type="button" role="tab" aria-selected="false" aria-controls="viewArraySearch" onclick="switchSearchTab('binary')" class="min-h-[38px] px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
                     <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
                     </svg>
                     <span>2. Nhị phân</span>
                 </button>
-                <button id="tabHash" type="button" role="tab" aria-selected="false" aria-controls="viewHashTable" onclick="switchSearchTab('hash')" class="min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+                <button id="tabHash" type="button" role="tab" aria-selected="false" aria-controls="viewHashTable" onclick="switchSearchTab('hash')" class="min-h-[38px] px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
                     <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
                     </svg>
@@ -65,15 +62,15 @@
         </div>
     </section>
 
-    <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-3.5 space-y-3">
+    <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-2.5 space-y-2.5">
 
         <!-- ========================================================= -->
         <!-- KHU VỰC TÌM KIẾM MẢNG (TAB 1: LINEAR & TAB 2: BINARY)     -->
         <!-- ========================================================= -->
-        <section id="viewArraySearch" class="space-y-3">
+        <section id="viewArraySearch" class="space-y-2.5">
 
             <!-- Thanh điều khiển Playback + Input Mảng & Giá trị X -->
-            <div class="dsa-card px-4 py-3 space-y-2.5">
+            <div class="dsa-card px-3.5 py-2.5">
                 <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
                     <!-- Playback -->
                     <div class="flex flex-wrap items-center gap-2">
@@ -257,7 +254,7 @@
         <section id="viewHashTable" class="hidden space-y-4">
 
             <!-- Thanh điều khiển Bảng băm -->
-            <div class="dsa-card px-4 py-3 space-y-2.5">
+            <div class="dsa-card px-3.5 py-2.5">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     <!-- Chọn chiến lược xử lý đụng độ & M -->
                     <div class="flex flex-wrap items-center gap-2.5">

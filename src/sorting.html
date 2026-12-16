@@ -31,38 +31,33 @@
 
     <!-- Compact Sub-Header for Chapter VI & 3 Modes -->
     <section class="bg-white border-b border-slate-200">
-        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
-            <div class="flex items-center gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
                     </svg>
                 </div>
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-mono-code text-[11px] font-bold uppercase tracking-wider">Chương VI</span>
-                        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">Các thuật toán Sắp xếp</h1>
-                    </div>
-                    <p class="text-xs text-slate-500">10 thuật toán chuẩn: So sánh cơ bản, Cải tiến, Chia để trị &amp; Không so sánh</p>
-                </div>
+                <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-mono-code text-xs font-bold uppercase tracking-wider shrink-0">Chương VI</span>
+                <h1 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">Các thuật toán Sắp xếp</h1>
             </div>
 
             <!-- 3 Mode Tabs -->
-            <div class="flex bg-slate-100 p-1 rounded-xl self-start md:self-auto border border-slate-200 max-w-full overflow-x-auto">
-                <button id="tabSingle" onclick="switchMode('single')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-indigo-600 shadow-sm whitespace-nowrap flex items-center gap-1.5">
-                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <div class="flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 max-w-full overflow-x-auto">
+                <button id="tabSingle" onclick="switchMode('single')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-indigo-600 shadow-sm whitespace-nowrap flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                     </svg>
                     <span>1. Minh họa</span>
                 </button>
-                <button id="tabCompare" onclick="switchMode('compare')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 whitespace-nowrap flex items-center gap-1.5">
-                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <button id="tabCompare" onclick="switchMode('compare')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900 whitespace-nowrap flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
                     <span>2. Đua tốc độ</span>
                 </button>
-                <button id="tabTable" onclick="switchMode('table')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 whitespace-nowrap flex items-center gap-1.5">
-                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <button id="tabTable" onclick="switchMode('table')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900 whitespace-nowrap flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                     </svg>
                     <span>3. Bảng tổng hợp</span>
@@ -72,58 +67,38 @@
     </section>
 
     <!-- Main Container -->
-    <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-3">
+    <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-2.5">
 
         <!-- ========================================================= -->
         <!-- CHẾ ĐỘ 1: MINH HỌA CHI TIẾT 10 THUẬT TOÁN                 -->
         <!-- ========================================================= -->
         <section id="viewSingle" class="space-y-2.5">
 
-            <!-- Bộ chọn 3 nhóm (10 thuật toán) -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5">
-                <!-- Nhóm 1: Cơ bản & Cải tiến (5 thuật toán) -->
-                <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-2.5 shadow-sm">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md">Nhóm 1: Cơ bản &amp; Cải tiến</span>
-                        <span class="font-mono-code text-[11px] font-semibold text-slate-500">O(n²) / O(n^1.3)</span>
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
-                        <button onclick="selectAlgorithm('bubble')" data-algo="bubble" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Bubble</button>
-                        <button onclick="selectAlgorithm('insertion')" data-algo="insertion" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Insertion</button>
-                        <button onclick="selectAlgorithm('binary_insertion')" data-algo="binary_insertion" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Bin. Insertion</button>
-                        <button onclick="selectAlgorithm('selection')" data-algo="selection" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Selection</button>
-                        <button onclick="selectAlgorithm('shell')" data-algo="shell" class="algo-btn col-span-2 sm:col-span-1 px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Shell Sort</button>
-                    </div>
+            <!-- Thanh điều khiển gộp: Hàng 1 (10 thuật toán) + Hàng 2 (Playback & Dữ liệu) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-100">
+                <!-- Hàng 1: Bộ chọn 10 thuật toán trên 1 dải ngang gọn -->
+                <div class="px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2 py-1 rounded-md shrink-0">O(n²)</span>
+                    <button type="button" onclick="selectAlgorithm('bubble')" data-algo="bubble" class="algo-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition whitespace-nowrap shrink-0">Bubble</button>
+                    <button type="button" onclick="selectAlgorithm('insertion')" data-algo="insertion" class="algo-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition whitespace-nowrap shrink-0">Insertion</button>
+                    <button type="button" onclick="selectAlgorithm('binary_insertion')" data-algo="binary_insertion" class="algo-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition whitespace-nowrap shrink-0">Bin. Insertion</button>
+                    <button type="button" onclick="selectAlgorithm('selection')" data-algo="selection" class="algo-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition whitespace-nowrap shrink-0">Selection</button>
+                    <button type="button" onclick="selectAlgorithm('shell')" data-algo="shell" class="algo-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition whitespace-nowrap shrink-0">Shell</button>
+
+                    <span class="h-5 w-px bg-slate-200 mx-1 shrink-0" aria-hidden="true"></span>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2 py-1 rounded-md shrink-0">O(n log n)</span>
+                    <button type="button" onclick="selectAlgorithm('quick')" data-algo="quick" class="algo-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition whitespace-nowrap shrink-0">Quick</button>
+                    <button type="button" onclick="selectAlgorithm('merge')" data-algo="merge" class="algo-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition whitespace-nowrap shrink-0">Merge</button>
+                    <button type="button" onclick="selectAlgorithm('heap')" data-algo="heap" class="algo-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition whitespace-nowrap shrink-0">Heap</button>
+
+                    <span class="h-5 w-px bg-slate-200 mx-1 shrink-0" aria-hidden="true"></span>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-1 rounded-md shrink-0">O(n+k)</span>
+                    <button type="button" onclick="selectAlgorithm('counting')" data-algo="counting" class="algo-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition whitespace-nowrap shrink-0">Counting</button>
+                    <button type="button" onclick="selectAlgorithm('radix')" data-algo="radix" class="algo-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition whitespace-nowrap shrink-0">Radix</button>
                 </div>
 
-                <!-- Nhóm 2: Linearithmic (3 thuật toán) -->
-                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-2.5 shadow-sm">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">Nhóm 2: Chia để trị / Cây</span>
-                        <span class="font-mono-code text-[11px] font-semibold text-slate-500">O(n log n)</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-1.5">
-                        <button onclick="selectAlgorithm('quick')" data-algo="quick" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Quick Sort</button>
-                        <button onclick="selectAlgorithm('merge')" data-algo="merge" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Merge Sort</button>
-                        <button onclick="selectAlgorithm('heap')" data-algo="heap" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Heap Sort</button>
-                    </div>
-                </div>
-
-                <!-- Nhóm 3: Non-Comparison (2 thuật toán) -->
-                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-2.5 shadow-sm">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">Không so sánh</span>
-                        <span class="font-mono-code text-[11px] font-semibold text-slate-500">O(n+k)</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-1.5">
-                        <button onclick="selectAlgorithm('counting')" data-algo="counting" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Counting</button>
-                        <button onclick="selectAlgorithm('radix')" data-algo="radix" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Radix</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Thanh điều khiển Playback & Dữ liệu -->
-            <div class="bg-white rounded-2xl border border-slate-200 px-3.5 py-2.5 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+                <!-- Hàng 2: Thanh điều khiển Playback & Dữ liệu -->
+                <div class="px-3 py-2 flex flex-col xl:flex-row xl:items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-2">
                     <button id="btnPlayPause" onclick="togglePlay()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition">
                         <span id="playIcon" class="flex items-center">
@@ -160,6 +135,7 @@
                             Áp dụng
                         </button>
                     </div>
+                </div>
                 </div>
             </div>
 
@@ -1535,12 +1511,10 @@
             }
 
             document.querySelectorAll('.algo-btn').forEach(btn => {
-                const isShell = btn.dataset.algo === 'shell';
-                const colSpan = isShell ? 'col-span-2 sm:col-span-1 ' : '';
                 if (btn.dataset.algo === algo) {
-                    btn.className = `algo-btn ${colSpan}px-2 py-1.5 rounded-xl text-xs font-bold border-2 border-indigo-600 bg-indigo-600 text-white shadow-sm transition text-center`;
+                    btn.className = 'algo-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition whitespace-nowrap shrink-0';
                 } else {
-                    btn.className = `algo-btn ${colSpan}px-2 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition text-center`;
+                    btn.className = 'algo-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition whitespace-nowrap shrink-0';
                 }
             });
         }
