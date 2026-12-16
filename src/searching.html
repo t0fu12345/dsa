@@ -27,7 +27,7 @@
 
     <!-- Compact Sub-Header for Chapter VII & 3 Tabs -->
     <section class="bg-[var(--bg-surface)] border-b border-[var(--border-subtle)]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
             <div class="flex items-start gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-xl bg-[var(--accent)] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -65,15 +65,15 @@
         </div>
     </section>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-4">
+    <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-3.5 space-y-3">
 
         <!-- ========================================================= -->
         <!-- KHU VỰC TÌM KIẾM MẢNG (TAB 1: LINEAR & TAB 2: BINARY)     -->
         <!-- ========================================================= -->
-        <section id="viewArraySearch" class="space-y-4">
+        <section id="viewArraySearch" class="space-y-3">
 
             <!-- Thanh điều khiển Playback + Input Mảng & Giá trị X -->
-            <div class="dsa-card p-4 space-y-3">
+            <div class="dsa-card px-4 py-3 space-y-2.5">
                 <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
                     <!-- Playback -->
                     <div class="flex flex-wrap items-center gap-2">
@@ -131,9 +131,9 @@
                 </div>
             </div>
 
-            <!-- Grid chính: Sân khấu (8 cột) + Thẻ tóm tắt (4 cột) -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <div class="lg:col-span-8 space-y-3.5 min-w-0">
+            <!-- Grid chính: Sân khấu (7 cột) + Lý thuyết & Code Python (5 cột) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                <div class="lg:col-span-7 flex flex-col gap-3 min-w-0">
 
                     <!-- Thanh trạng thái -->
                     <div class="bg-slate-900 text-white rounded-2xl px-4 py-3 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -157,7 +157,7 @@
                     </div>
 
                     <!-- Sân khấu các ô mảng -->
-                    <div class="dsa-card p-4 sm:p-6 flex flex-col justify-between min-h-[280px]">
+                    <div class="dsa-card p-4 sm:p-6 flex-1 flex flex-col justify-between min-h-[290px]">
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span id="arrayStageTitle" class="font-bold text-slate-800">Mảng dữ liệu</span>
@@ -187,43 +187,64 @@
                     </div>
                 </div>
 
-                <!-- Cột phải: Thẻ tóm tắt thuật toán tìm kiếm -->
-                <div class="lg:col-span-4">
-                    <div class="dsa-card p-4 sm:p-5 space-y-3.5">
-                        <div>
-                            <span id="sInfoBadge" class="inline-block px-2 py-0.5 rounded-md text-xs font-bold bg-sky-50 text-sky-800 mb-1.5">O(n)</span>
-                            <h2 id="sInfoTitle" class="text-base sm:text-lg font-extrabold text-[var(--ink-primary)]">Tìm kiếm tuyến tính</h2>
-                        </div>
-
-                        <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/70">
-                            <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">
+                <!-- Cột phải: Thẻ tóm tắt & Code Python tìm kiếm -->
+                <div class="lg:col-span-5 flex flex-col">
+                    <div class="dsa-card p-4 sm:p-5 space-y-3.5 flex-1 flex flex-col">
+                        <div class="dsa-panel-tabs" role="tablist" aria-label="Chế độ xem thông tin tìm kiếm">
+                            <button id="btnSearchPanelTheory" type="button" role="tab" aria-selected="true" aria-controls="searchPanelTheory" onclick="switchSearchRightPanel('theory')" class="dsa-panel-tab">
                                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                                 </svg>
-                                <span>Bản chất</span>
-                            </div>
-                            <p id="sInfoIdea" class="text-xs sm:text-sm text-amber-950 font-medium leading-snug"></p>
+                                <span>Lý thuyết</span>
+                            </button>
+                            <button id="btnSearchPanelCode" type="button" role="tab" aria-selected="false" aria-controls="searchPanelCode" onclick="switchSearchRightPanel('code')" class="dsa-panel-tab">
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                                </svg>
+                                <span>Code Python</span>
+                            </button>
                         </div>
 
-                        <ul id="sInfoBullets" class="space-y-1 text-xs sm:text-sm text-slate-700 list-disc pl-4"></ul>
+                        <div id="searchPanelTheory" class="space-y-3.5">
+                            <div>
+                                <span id="sInfoBadge" class="inline-block px-2 py-0.5 rounded-md text-xs font-bold bg-sky-50 text-sky-800 mb-1.5">O(n)</span>
+                                <h2 id="sInfoTitle" class="text-base sm:text-lg font-extrabold text-[var(--ink-primary)]">Tìm kiếm tuyến tính</h2>
+                            </div>
 
-                        <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 text-xs">
-                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                                <span class="text-[var(--ink-secondary)] text-xs block">Tốt nhất</span>
-                                <span id="sInfoBest" class="font-mono-code font-bold text-[var(--ink-primary)] text-sm">O(1)</span>
+                            <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/70">
+                                <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">
+                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                    </svg>
+                                    <span>Bản chất</span>
+                                </div>
+                                <p id="sInfoIdea" class="text-xs sm:text-sm text-amber-950 font-medium leading-snug"></p>
                             </div>
-                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                                <span class="text-[var(--ink-secondary)] text-xs block">Trung bình</span>
-                                <span id="sInfoAvg" class="font-mono-code font-bold text-[var(--ink-primary)] text-sm">O(n)</span>
+
+                            <ul id="sInfoBullets" class="space-y-1 text-xs sm:text-sm text-slate-700 list-disc pl-4"></ul>
+
+                            <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 text-xs">
+                                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                    <span class="text-[var(--ink-secondary)] text-xs block">Tốt nhất</span>
+                                    <span id="sInfoBest" class="font-mono-code font-bold text-[var(--ink-primary)] text-sm">O(1)</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                    <span class="text-[var(--ink-secondary)] text-xs block">Trung bình</span>
+                                    <span id="sInfoAvg" class="font-mono-code font-bold text-[var(--ink-primary)] text-sm">O(n)</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                    <span class="text-[var(--ink-secondary)] text-xs block">Xấu nhất</span>
+                                    <span id="sInfoWorst" class="font-mono-code font-bold text-rose-700 text-sm">O(n)</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                    <span class="text-[var(--ink-secondary)] text-xs block">Điều kiện mảng</span>
+                                    <span id="sInfoReq" class="font-bold text-[var(--accent)] text-xs">Bất kỳ</span>
+                                </div>
                             </div>
-                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                                <span class="text-[var(--ink-secondary)] text-xs block">Xấu nhất</span>
-                                <span id="sInfoWorst" class="font-mono-code font-bold text-rose-700 text-sm">O(n)</span>
-                            </div>
-                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                                <span class="text-[var(--ink-secondary)] text-xs block">Điều kiện mảng</span>
-                                <span id="sInfoReq" class="font-bold text-[var(--accent)] text-xs">Bất kỳ</span>
-                            </div>
+                        </div>
+
+                        <div id="searchPanelCode" class="hidden flex-1 flex flex-col">
+                            <div id="searchCodeMount" class="flex-1 flex flex-col"></div>
                         </div>
                     </div>
                 </div>
@@ -236,7 +257,7 @@
         <section id="viewHashTable" class="hidden space-y-4">
 
             <!-- Thanh điều khiển Bảng băm -->
-            <div class="dsa-card p-4 space-y-3">
+            <div class="dsa-card px-4 py-3 space-y-2.5">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     <!-- Chọn chiến lược xử lý đụng độ & M -->
                     <div class="flex flex-wrap items-center gap-2.5">
@@ -323,9 +344,9 @@
                 </div>
             </div>
 
-            <!-- Bảng băm + Thẻ tóm tắt -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <div class="lg:col-span-8 dsa-card p-4 sm:p-5 min-w-0">
+            <!-- Bảng băm + Thẻ tóm tắt & Code Python -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                <div class="lg:col-span-7 dsa-card p-4 sm:p-5 min-w-0">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 text-xs">
                         <span id="hashStageTitle" class="font-bold text-slate-800">Bảng băm — Chaining (M = 7)</span>
                         <div class="flex flex-wrap items-center gap-2.5 text-xs text-[var(--ink-secondary)]">
@@ -341,38 +362,59 @@
                     </div>
                 </div>
 
-                <!-- Thẻ tóm tắt Hash Table -->
-                <div class="lg:col-span-4">
-                    <div class="dsa-card p-4 sm:p-5 space-y-3.5">
-                        <div>
-                            <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold bg-violet-50 text-violet-800 mb-1.5">Hàm băm • O(1) trung bình</span>
-                            <h2 class="text-base sm:text-lg font-extrabold text-[var(--ink-primary)]">Bảng băm (Hash Table)</h2>
-                        </div>
-
-                        <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/70">
-                            <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">
+                <!-- Thẻ tóm tắt & Code Python Hash Table -->
+                <div class="lg:col-span-5 flex flex-col">
+                    <div class="dsa-card p-4 sm:p-5 space-y-3.5 flex-1 flex flex-col">
+                        <div class="dsa-panel-tabs" role="tablist" aria-label="Chế độ xem thông tin bảng băm">
+                            <button id="btnHashPanelTheory" type="button" role="tab" aria-selected="true" aria-controls="hashPanelTheory" onclick="switchHashRightPanel('theory')" class="dsa-panel-tab">
                                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                                 </svg>
-                                <span>Bản chất</span>
-                            </div>
-                            <p class="text-xs sm:text-sm text-amber-950 font-medium leading-snug">Ánh xạ khóa k trực tiếp vào chỉ số bucket <span class="font-mono-code font-bold">h(k) = k mod M</span> để truy xuất gần như tức thì.</p>
+                                <span>Lý thuyết</span>
+                            </button>
+                            <button id="btnHashPanelCode" type="button" role="tab" aria-selected="false" aria-controls="hashPanelCode" onclick="switchHashRightPanel('code')" class="dsa-panel-tab">
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                                </svg>
+                                <span>Code Python</span>
+                            </button>
                         </div>
 
-                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-4">
-                            <li><strong>Chaining:</strong> Mỗi bucket là 1 danh sách liên kết chứa các khóa trùng mã băm.</li>
-                            <li><strong>Linear Probing:</strong> Khi đụng độ, dò tuần tự <span class="font-mono-code">(h(k) + i) % M</span> tới ô trống gần nhất.</li>
-                        </ul>
+                        <div id="hashPanelTheory" class="space-y-3.5">
+                            <div>
+                                <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold bg-violet-50 text-violet-800 mb-1.5">Hàm băm • O(1) trung bình</span>
+                                <h2 class="text-base sm:text-lg font-extrabold text-[var(--ink-primary)]">Bảng băm (Hash Table)</h2>
+                            </div>
 
-                        <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 text-xs">
-                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                                <span class="text-[var(--ink-secondary)] text-xs block">Trung bình</span>
-                                <span class="font-mono-code font-bold text-emerald-700 text-sm">O(1)</span>
+                            <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/70">
+                                <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">
+                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                    </svg>
+                                    <span>Bản chất</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-amber-950 font-medium leading-snug">Ánh xạ khóa k trực tiếp vào chỉ số bucket <span class="font-mono-code font-bold">h(k) = k mod M</span> để truy xuất gần như tức thì.</p>
                             </div>
-                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                                <span class="text-[var(--ink-secondary)] text-xs block">Xấu nhất</span>
-                                <span class="font-mono-code font-bold text-rose-700 text-sm">O(n)</span>
+
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-4">
+                                <li><strong>Chaining:</strong> Mỗi bucket là 1 danh sách liên kết chứa các khóa trùng mã băm.</li>
+                                <li><strong>Linear Probing:</strong> Khi đụng độ, dò tuần tự <span class="font-mono-code">(h(k) + i) % M</span> tới ô trống gần nhất.</li>
+                            </ul>
+
+                            <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 text-xs">
+                                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                    <span class="text-[var(--ink-secondary)] text-xs block">Trung bình</span>
+                                    <span class="font-mono-code font-bold text-emerald-700 text-sm">O(1)</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                                    <span class="text-[var(--ink-secondary)] text-xs block">Xấu nhất</span>
+                                    <span class="font-mono-code font-bold text-rose-700 text-sm">O(n)</span>
+                                </div>
                             </div>
+                        </div>
+
+                        <div id="hashPanelCode" class="hidden flex-1 flex flex-col">
+                            <div id="hashCodeMount" class="flex-1 flex flex-col"></div>
                         </div>
                     </div>
                 </div>
@@ -381,6 +423,7 @@
     </main>
 
     <script src="../shared/nav.js"></script>
+    <script src="../shared/code-panel.js"></script>
     <script>
         const SVG_PLAY = '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
         const SVG_PAUSE = '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
@@ -418,6 +461,104 @@
                 best: 'O(1)', avg: 'O(log n)', worst: 'O(log n)', req: 'Đã sắp xếp'
             }
         };
+
+        // =========================================================================
+        // 1B. MÃ PYTHON CHO CÁC THUẬT TOÁN TÌM KIẾM & BẢNG BĂM
+        // =========================================================================
+        const SEARCH_CODE = {
+            linear: {
+                title: 'linear_search.py',
+                lines: [
+                    'def linear_search(a, x):',
+                    '    for i in range(len(a)):',
+                    '        if a[i] == x:',
+                    '            return i',
+                    '    return -1'
+                ]
+            },
+            binary: {
+                title: 'binary_search.py',
+                lines: [
+                    'def binary_search(a, x):',
+                    '    L, H = 0, len(a) - 1',
+                    '    while L <= H:',
+                    '        mid = (L + H) // 2',
+                    '        if a[mid] == x:',
+                    '            return mid',
+                    '        elif x > a[mid]:',
+                    '            L = mid + 1',
+                    '        else:',
+                    '            H = mid - 1',
+                    '    return -1'
+                ]
+            },
+            chaining: {
+                title: 'hash_chaining.py',
+                lines: [
+                    'def h(k, M): return k % M',
+                    '',
+                    'def insert(table, k, M):',
+                    '    idx = h(k, M)',
+                    '    if k not in table[idx]:',
+                    '        table[idx].append(k)',
+                    '',
+                    'def search(table, k, M):',
+                    '    idx = h(k, M)',
+                    '    for val in table[idx]:',
+                    '        if val == k: return True',
+                    '    return False',
+                    '',
+                    'def delete(table, k, M):',
+                    '    idx = h(k, M)',
+                    '    if k in table[idx]:',
+                    '        table[idx].remove(k)'
+                ]
+            },
+            probing: {
+                title: 'hash_probing.py',
+                lines: [
+                    'def insert(table, k, M):',
+                    '    idx = k % M',
+                    '    for step in range(M):',
+                    '        pos = (idx + step) % M',
+                    "        if table[pos] in (None, 'DEL'):",
+                    '            table[pos] = k; return pos',
+                    '    return -1  # Bang day',
+                    '',
+                    'def search(table, k, M):',
+                    '    idx = k % M',
+                    '    for step in range(M):',
+                    '        pos = (idx + step) % M',
+                    '        if table[pos] == k: return pos',
+                    '        if table[pos] is None: break',
+                    '    return -1',
+                    '',
+                    'def delete(table, k, M):',
+                    '    pos = search(table, k, M)',
+                    '    if pos != -1:',
+                    "        table[pos] = 'DEL'"
+                ]
+            }
+        };
+
+        let searchCodePanel = null;
+        let hashCodePanel = null;
+
+        function switchSearchRightPanel(mode) {
+            const isCode = mode === 'code';
+            document.getElementById('btnSearchPanelTheory').setAttribute('aria-selected', String(!isCode));
+            document.getElementById('btnSearchPanelCode').setAttribute('aria-selected', String(isCode));
+            document.getElementById('searchPanelTheory').classList.toggle('hidden', isCode);
+            document.getElementById('searchPanelCode').classList.toggle('hidden', !isCode);
+        }
+
+        function switchHashRightPanel(mode) {
+            const isCode = mode === 'code';
+            document.getElementById('btnHashPanelTheory').setAttribute('aria-selected', String(!isCode));
+            document.getElementById('btnHashPanelCode').setAttribute('aria-selected', String(isCode));
+            document.getElementById('hashPanelTheory').classList.toggle('hidden', isCode);
+            document.getElementById('hashPanelCode').classList.toggle('hidden', !isCode);
+        }
 
         // =========================================================================
         // 2. TRẠNG THÁI CHUNG
@@ -486,6 +627,10 @@
             document.getElementById('sortedNoteBadge').classList.toggle('hidden', tab !== 'binary');
             document.getElementById('legendMid').classList.toggle('hidden', tab !== 'binary');
             document.getElementById('arrayStageTitle').textContent = tab === 'binary' ? 'Mảng đã sắp xếp' : 'Mảng dữ liệu';
+
+            if (searchCodePanel && SEARCH_CODE[tab]) {
+                searchCodePanel.setCode(SEARCH_CODE[tab].title, SEARCH_CODE[tab].lines);
+            }
         }
 
         // =========================================================================
@@ -506,6 +651,9 @@
                     found: -1,
                     status: 'idle',
                     comps: 0,
+                    line: 1,
+                    tone: 'default',
+                    vars: { n: arr.length, x },
                     caption: `Sẵn sàng tìm X = ${x} trong mảng ${arr.length} phần tử.`
                 });
 
@@ -521,6 +669,11 @@
                         found: isMatch ? i : -1,
                         status: isMatch ? 'found' : 'comparing',
                         comps,
+                        line: isMatch ? 4 : 3,
+                        tone: isMatch ? 'done' : 'compare',
+                        vars: isMatch
+                            ? { i, 'a[i]': arr[i], x, 'return': i }
+                            : { i, 'a[i]': arr[i], x },
                         caption: isMatch
                             ? `So sánh a[${i}] = ${arr[i]} == X (${x}) → Tìm thấy tại vị trí ${i}!`
                             : `So sánh a[${i}] = ${arr[i]} ≠ ${x} → dịch con trỏ i sang phải.`
@@ -539,6 +692,9 @@
                         found: -1,
                         status: 'not_found',
                         comps,
+                        line: 5,
+                        tone: 'swap',
+                        vars: { x, 'return': -1 },
                         caption: `Đã duyệt hết mảng (${comps} phép so sánh) → Không tìm thấy X = ${x}.`
                     });
                 }
@@ -556,6 +712,9 @@
                     found: -1,
                     status: 'idle',
                     comps: 0,
+                    line: 2,
+                    tone: 'default',
+                    vars: { L, H, x },
                     caption: `Khởi tạo khoảng tìm kiếm [L=${L} .. H=${H}] cho X = ${x}.`
                 });
 
@@ -569,6 +728,9 @@
                         found: -1,
                         status: 'comparing',
                         comps,
+                        line: 5,
+                        tone: 'pivot',
+                        vars: { L, mid: Mid, H, 'a[mid]': arr[Mid], x },
                         caption: `Tính Mid = ⌊(${L}+${H})/2⌋ = ${Mid} → so sánh a[${Mid}] = ${arr[Mid]} với X = ${x}.`
                     });
 
@@ -580,6 +742,9 @@
                             found: Mid,
                             status: 'found',
                             comps,
+                            line: 6,
+                            tone: 'done',
+                            vars: { L, mid: Mid, H, 'a[mid]': arr[Mid], 'return': Mid },
                             caption: `a[${Mid}] = ${arr[Mid]} == X (${x}) → Tìm thấy sau ${comps} phép so sánh!`
                         });
                         break;
@@ -592,6 +757,9 @@
                             found: -1,
                             status: 'narrow',
                             comps,
+                            line: 8,
+                            tone: 'compare',
+                            vars: { L, H, x },
                             caption: `X (${x}) > a[${Mid}] (${arr[Mid]}) → bỏ nửa trái [${oldL}..${Mid}], đặt L = ${L}.`
                         });
                     } else {
@@ -603,6 +771,9 @@
                             found: -1,
                             status: 'narrow',
                             comps,
+                            line: 10,
+                            tone: 'compare',
+                            vars: { L, H, x },
                             caption: `X (${x}) < a[${Mid}] (${arr[Mid]}) → bỏ nửa phải [${Mid}..${oldH}], đặt H = ${H}.`
                         });
                     }
@@ -615,6 +786,9 @@
                         found: -1,
                         status: 'not_found',
                         comps,
+                        line: 11,
+                        tone: 'swap',
+                        vars: { L, H, x, 'return': -1 },
                         caption: `L (${L}) > H (${H}) → Không còn phần tử nào, không tìm thấy X = ${x}.`
                     });
                 }
@@ -633,6 +807,10 @@
             document.getElementById('searchStepTotal').textContent = searchSteps.length - 1;
             document.getElementById('searchCaption').textContent = step.caption;
             document.getElementById('searchCompCount').textContent = step.comps;
+
+            if (searchCodePanel) {
+                searchCodePanel.update({ line: step.line, tone: step.tone, vars: step.vars });
+            }
 
             const btnBack = document.getElementById('btnStepBack');
             const btnFwd = document.getElementById('btnStepForward');
@@ -872,12 +1050,29 @@
             elP.className = mode === 'probing'
                 ? 'min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-[var(--bg-surface)] text-[var(--accent)] shadow-sm whitespace-nowrap cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'
                 : 'min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
+            syncHashCodePanel();
             loadHashSample(false);
+        }
+
+        function syncHashCodePanel(state) {
+            if (!hashCodePanel) return;
+            const cfg = SEARCH_CODE[hashMode];
+            if (cfg) {
+                hashCodePanel.setCode(cfg.title, cfg.lines);
+                hashCodePanel.update(state || { line: 1, tone: 'default', vars: { M: hashM } });
+            }
+        }
+
+        function updateHashCodeState(line, tone, vars) {
+            if (hashCodePanel) {
+                hashCodePanel.update({ line, tone, vars });
+            }
         }
 
         function changeHashSize(mVal) {
             if (hashAnimLock) return;
             hashM = parseInt(mVal, 10);
+            updateHashCodeState(1, 'default', { M: hashM });
             loadHashSample(false);
         }
 
@@ -885,6 +1080,7 @@
             if (hashAnimLock) return;
             initHashStorage();
             document.getElementById('hashFormulaText').textContent = `Đã xóa bảng băm (M = ${hashM}).`;
+            updateHashCodeState(null, 'default', { M: hashM });
             renderHashTable();
         }
 
@@ -1037,9 +1233,11 @@
                 document.getElementById('hashFormulaText').textContent = `h(${k}) = ${k} % ${hashM} = ${idx}`;
 
                 if (hashMode === 'chaining') {
+                    updateHashCodeState(4, 'pivot', { k, M: hashM, idx });
                     if (hashChaining[idx].includes(k)) {
                         const existingIdx = hashChaining[idx].indexOf(k);
                         renderHashTable({ bucket: idx, nodeIdx: existingIdx, type: 'probe' });
+                        updateHashCodeState(5, 'compare', { k, idx, status: 'đã tồn tại' });
                         document.getElementById('hashFormulaText').textContent = `h(${k}) = ${idx} → Khóa ${k} đã tồn tại trong bucket [${idx}].`;
                         notify(`Khóa ${k} đã có trong bảng băm.`);
                         return;
@@ -1048,17 +1246,20 @@
                     if (collided) {
                         hashCollisions++;
                         renderHashTable({ bucket: idx, type: 'collision' });
+                        updateHashCodeState(5, 'swap', { k, idx, collision: hashCollisions });
                         document.getElementById('hashFormulaText').textContent = `h(${k}) = ${idx} → Đụng độ! Nối ${k} vào cuối danh sách bucket [${idx}].`;
                         await wait(450);
                     }
                     hashChaining[idx].push(k);
                     renderHashTable({ bucket: idx, nodeIdx: hashChaining[idx].length - 1, type: 'inserted' });
+                    updateHashCodeState(6, 'done', { k, idx, len: hashChaining[idx].length });
                     document.getElementById('hashFormulaText').textContent = `h(${k}) = ${k} % ${hashM} = ${idx} → Đã chèn ${k} vào bucket [${idx}].`;
                 } else {
                     const probes = [];
                     let foundEmpty = -1;
                     let duplicate = -1;
                     let firstDeleted = -1;
+                    updateHashCodeState(2, 'pivot', { k, M: hashM, idx });
 
                     for (let step = 0; step < hashM; step++) {
                         const pos = (idx + step) % hashM;
@@ -1075,6 +1276,7 @@
                             break;
                         }
                         if (step === 0) hashCollisions++;
+                        updateHashCodeState(4, 'compare', { k, idx, step, pos });
                         document.getElementById('hashFormulaText').textContent = `h(${k}) = ${idx} → Ô [${pos}] đã đầy, dò (${idx} + ${step + 1}) % ${hashM} = ${(idx + step + 1) % hashM}`;
                         renderHashTable({ probes: [...probes] });
                         await wait(360);
@@ -1082,15 +1284,18 @@
 
                     if (duplicate !== -1) {
                         renderHashTable({ probes, target: duplicate, type: 'found' });
+                        updateHashCodeState(5, 'compare', { k, pos: duplicate, status: 'trùng' });
                         notify(`Khóa ${k} đã tồn tại tại ô [${duplicate}].`);
                     } else {
                         const targetPos = foundEmpty !== -1 ? foundEmpty : firstDeleted;
                         if (targetPos === -1) {
                             notify("Bảng băm đã đầy! Không thể thêm khóa mới.");
+                            updateHashCodeState(7, 'swap', { k, 'return': -1 });
                             document.getElementById('hashFormulaText').textContent = `Bảng băm đầy (${hashM}/${hashM}) — không còn ô trống.`;
                         } else {
                             hashProbing[targetPos] = { state: 'filled', val: k };
                             renderHashTable({ probes, target: targetPos, type: 'inserted' });
+                            updateHashCodeState(6, 'done', { k, idx, pos: targetPos, probes: probes.length - 1 });
                             document.getElementById('hashFormulaText').textContent = `h(${k}) = ${idx} → Đã chèn ${k} vào ô [${targetPos}] (${probes.length - 1} lần dò).`;
                         }
                     }
@@ -1113,42 +1318,51 @@
                 if (hashMode === 'chaining') {
                     const bucket = hashChaining[idx];
                     renderHashTable({ bucket: idx, type: 'probe' });
+                    updateHashCodeState(9, 'pivot', { k, M: hashM, idx });
                     await wait(300);
                     let found = false;
                     for (let nIdx = 0; nIdx < bucket.length; nIdx++) {
                         renderHashTable({ bucket: idx, nodeIdx: nIdx, type: 'probe' });
+                        updateHashCodeState(10, 'compare', { k, idx, val: bucket[nIdx] });
                         await wait(320);
                         if (bucket[nIdx] === k) {
                             renderHashTable({ bucket: idx, nodeIdx: nIdx, type: 'found' });
+                            updateHashCodeState(11, 'done', { k, idx, val: bucket[nIdx], 'return': 'True' });
                             document.getElementById('hashFormulaText').textContent = `h(${k}) = ${idx} → Tìm thấy ${k} ở nút thứ ${nIdx + 1} của bucket [${idx}]!`;
                             found = true;
                             break;
                         }
                     }
                     if (!found) {
+                        updateHashCodeState(12, 'swap', { k, idx, 'return': 'False' });
                         document.getElementById('hashFormulaText').textContent = `h(${k}) = ${idx} → Không tìm thấy ${k} trong bucket [${idx}].`;
                         notify(`Không tìm thấy khóa ${k}.`);
                     }
                 } else {
                     const probes = [];
                     let foundPos = -1;
+                    updateHashCodeState(10, 'pivot', { k, M: hashM, idx });
                     for (let step = 0; step < hashM; step++) {
                         const pos = (idx + step) % hashM;
                         probes.push(pos);
                         renderHashTable({ probes: [...probes] });
+                        updateHashCodeState(12, 'compare', { k, idx, step, pos });
                         await wait(320);
                         if (hashProbing[pos].state === 'filled' && hashProbing[pos].val === k) {
                             foundPos = pos;
                             break;
                         }
                         if (hashProbing[pos].state === 'empty') {
+                            updateHashCodeState(14, 'swap', { k, pos, cell: 'None' });
                             break;
                         }
                     }
                     if (foundPos !== -1) {
                         renderHashTable({ probes, target: foundPos, type: 'found' });
+                        updateHashCodeState(13, 'done', { k, pos: foundPos, 'return': foundPos });
                         document.getElementById('hashFormulaText').textContent = `h(${k}) = ${idx} → Tìm thấy ${k} tại ô [${foundPos}] sau ${probes.length} bước dò!`;
                     } else {
+                        updateHashCodeState(15, 'swap', { k, idx, 'return': -1 });
                         document.getElementById('hashFormulaText').textContent = `h(${k}) = ${idx} → Không tìm thấy ${k}.`;
                         notify(`Không tìm thấy khóa ${k}.`);
                     }
@@ -1167,13 +1381,16 @@
 
             try {
                 if (hashMode === 'chaining') {
+                    updateHashCodeState(15, 'pivot', { k, M: hashM, idx });
                     const pos = hashChaining[idx].indexOf(k);
                     if (pos === -1) {
                         renderHashTable({ bucket: idx, type: 'collision' });
+                        updateHashCodeState(16, 'swap', { k, idx, found: 'False' });
                         document.getElementById('hashFormulaText').textContent = `h(${k}) = ${idx} → Không có khóa ${k} để xóa.`;
                         notify(`Không tìm thấy khóa ${k} để xóa.`);
                     } else {
                         renderHashTable({ bucket: idx, nodeIdx: pos, type: 'deleted' });
+                        updateHashCodeState(17, 'swap', { k, idx });
                         await wait(350);
                         hashChaining[idx].splice(pos, 1);
                         renderHashTable({ bucket: idx });
@@ -1182,10 +1399,12 @@
                 } else {
                     const probes = [];
                     let foundPos = -1;
+                    updateHashCodeState(18, 'pivot', { k, M: hashM, idx });
                     for (let step = 0; step < hashM; step++) {
                         const pos = (idx + step) % hashM;
                         probes.push(pos);
                         renderHashTable({ probes: [...probes] });
+                        updateHashCodeState(18, 'compare', { k, step, pos });
                         await wait(280);
                         if (hashProbing[pos].state === 'filled' && hashProbing[pos].val === k) {
                             foundPos = pos;
@@ -1194,11 +1413,13 @@
                         if (hashProbing[pos].state === 'empty') break;
                     }
                     if (foundPos === -1) {
+                        updateHashCodeState(19, 'swap', { k, pos: -1 });
                         document.getElementById('hashFormulaText').textContent = `h(${k}) = ${idx} → Không tìm thấy ${k} để xóa.`;
                         notify(`Không tìm thấy khóa ${k} để xóa.`);
                     } else {
                         hashProbing[foundPos] = { state: 'deleted', val: null };
                         renderHashTable({ probes, target: foundPos, type: 'deleted' });
+                        updateHashCodeState(20, 'swap', { k, pos: foundPos, cell: "'DEL'" });
                         document.getElementById('hashFormulaText').textContent = `Đã xóa ${k} tại ô [${foundPos}] (đánh dấu DEL để không đứt chuỗi dò).`;
                     }
                 }
@@ -1211,7 +1432,12 @@
         // 7. KHỞI TẠO
         // =========================================================================
         window.addEventListener('DOMContentLoaded', () => {
+            if (window.DSACodePanel) {
+                searchCodePanel = window.DSACodePanel.create(document.getElementById('searchCodeMount'));
+                hashCodePanel = window.DSACodePanel.create(document.getElementById('hashCodeMount'));
+            }
             initHashStorage();
+            syncHashCodePanel();
             loadHashSample(false);
             switchSearchTab('linear');
         });

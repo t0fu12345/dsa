@@ -31,7 +31,7 @@
 
     <!-- Compact Sub-Header for Chapter VI & 3 Modes -->
     <section class="bg-white border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
             <div class="flex items-center gap-3 min-w-0">
                 <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -72,58 +72,58 @@
     </section>
 
     <!-- Main Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
+    <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-3">
 
         <!-- ========================================================= -->
         <!-- CHẾ ĐỘ 1: MINH HỌA CHI TIẾT 10 THUẬT TOÁN                 -->
         <!-- ========================================================= -->
-        <section id="viewSingle" class="space-y-4">
+        <section id="viewSingle" class="space-y-2.5">
 
             <!-- Bộ chọn 3 nhóm (10 thuật toán) -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5">
                 <!-- Nhóm 1: Cơ bản & Cải tiến (5 thuật toán) -->
-                <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
-                    <div class="flex items-center justify-between mb-2">
+                <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-2.5 shadow-sm">
+                    <div class="flex items-center justify-between mb-1.5">
                         <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md">Nhóm 1: Cơ bản &amp; Cải tiến</span>
                         <span class="font-mono-code text-[11px] font-semibold text-slate-500">O(n²) / O(n^1.3)</span>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
-                        <button onclick="selectAlgorithm('bubble')" data-algo="bubble" class="algo-btn px-2 py-2 rounded-xl text-xs font-semibold border transition text-center">Bubble</button>
-                        <button onclick="selectAlgorithm('insertion')" data-algo="insertion" class="algo-btn px-2 py-2 rounded-xl text-xs font-semibold border transition text-center">Insertion</button>
-                        <button onclick="selectAlgorithm('binary_insertion')" data-algo="binary_insertion" class="algo-btn px-2 py-2 rounded-xl text-xs font-semibold border transition text-center">Bin. Insertion</button>
-                        <button onclick="selectAlgorithm('selection')" data-algo="selection" class="algo-btn px-2 py-2 rounded-xl text-xs font-semibold border transition text-center">Selection</button>
-                        <button onclick="selectAlgorithm('shell')" data-algo="shell" class="algo-btn col-span-2 sm:col-span-1 px-2 py-2 rounded-xl text-xs font-semibold border transition text-center">Shell Sort</button>
+                        <button onclick="selectAlgorithm('bubble')" data-algo="bubble" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Bubble</button>
+                        <button onclick="selectAlgorithm('insertion')" data-algo="insertion" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Insertion</button>
+                        <button onclick="selectAlgorithm('binary_insertion')" data-algo="binary_insertion" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Bin. Insertion</button>
+                        <button onclick="selectAlgorithm('selection')" data-algo="selection" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Selection</button>
+                        <button onclick="selectAlgorithm('shell')" data-algo="shell" class="algo-btn col-span-2 sm:col-span-1 px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Shell Sort</button>
                     </div>
                 </div>
 
                 <!-- Nhóm 2: Linearithmic (3 thuật toán) -->
-                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
-                    <div class="flex items-center justify-between mb-2">
+                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-2.5 shadow-sm">
+                    <div class="flex items-center justify-between mb-1.5">
                         <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">Nhóm 2: Chia để trị / Cây</span>
                         <span class="font-mono-code text-[11px] font-semibold text-slate-500">O(n log n)</span>
                     </div>
                     <div class="grid grid-cols-3 gap-1.5">
-                        <button onclick="selectAlgorithm('quick')" data-algo="quick" class="algo-btn px-2 py-2 rounded-xl text-xs font-semibold border transition text-center">Quick Sort</button>
-                        <button onclick="selectAlgorithm('merge')" data-algo="merge" class="algo-btn px-2 py-2 rounded-xl text-xs font-semibold border transition text-center">Merge Sort</button>
-                        <button onclick="selectAlgorithm('heap')" data-algo="heap" class="algo-btn px-2 py-2 rounded-xl text-xs font-semibold border transition text-center">Heap Sort</button>
+                        <button onclick="selectAlgorithm('quick')" data-algo="quick" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Quick Sort</button>
+                        <button onclick="selectAlgorithm('merge')" data-algo="merge" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Merge Sort</button>
+                        <button onclick="selectAlgorithm('heap')" data-algo="heap" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Heap Sort</button>
                     </div>
                 </div>
 
                 <!-- Nhóm 3: Non-Comparison (2 thuật toán) -->
-                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
-                    <div class="flex items-center justify-between mb-2">
+                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-2.5 shadow-sm">
+                    <div class="flex items-center justify-between mb-1.5">
                         <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">Không so sánh</span>
                         <span class="font-mono-code text-[11px] font-semibold text-slate-500">O(n+k)</span>
                     </div>
                     <div class="grid grid-cols-2 gap-1.5">
-                        <button onclick="selectAlgorithm('counting')" data-algo="counting" class="algo-btn px-2 py-2 rounded-xl text-xs font-semibold border transition text-center">Counting</button>
-                        <button onclick="selectAlgorithm('radix')" data-algo="radix" class="algo-btn px-2 py-2 rounded-xl text-xs font-semibold border transition text-center">Radix</button>
+                        <button onclick="selectAlgorithm('counting')" data-algo="counting" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Counting</button>
+                        <button onclick="selectAlgorithm('radix')" data-algo="radix" class="algo-btn px-2 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Radix</button>
                     </div>
                 </div>
             </div>
 
             <!-- Thanh điều khiển Playback & Dữ liệu -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            <div class="bg-white rounded-2xl border border-slate-200 px-3.5 py-2.5 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
                 <div class="flex flex-wrap items-center gap-2">
                     <button id="btnPlayPause" onclick="togglePlay()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition">
                         <span id="playIcon" class="flex items-center">
@@ -163,11 +163,11 @@
                 </div>
             </div>
 
-            <!-- Khu vực chính: Sân khấu (8 cột) + Thẻ tóm tắt (4 cột) -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Khu vực chính: Sân khấu (7 cột) + Lý thuyết & Code Python (5 cột) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
 
                 <!-- Cột trái -->
-                <div class="lg:col-span-8 flex flex-col gap-3.5 min-w-0">
+                <div class="lg:col-span-7 flex flex-col gap-3 min-w-0">
 
                     <!-- Thanh trạng thái 1 dòng -->
                     <div class="bg-slate-900 text-white rounded-2xl px-4 py-3 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -192,7 +192,7 @@
                     </div>
 
                     <!-- Sân khấu biểu đồ cột -->
-                    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col justify-between min-h-[340px]">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex-1 flex flex-col justify-between min-h-[340px]">
                         <!-- Legend + Live Algo Badge (Gap / L-Mid-R) -->
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 text-[11px]">
                             <div class="flex items-center gap-2 flex-wrap">
@@ -224,70 +224,91 @@
                     </div>
                 </div>
 
-                <!-- Cột phải: Thẻ tóm tắt ngắn gọn -->
-                <div class="lg:col-span-4 space-y-4">
-                    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3.5">
-                        <div>
-                            <span id="infoCategoryBadge" class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-50 text-rose-600 mb-1.5">
-                                Quadratic Sort • O(n²)
-                            </span>
-                            <h2 id="infoTitle" class="text-lg font-extrabold text-slate-900 leading-snug">Bubble Sort</h2>
-                        </div>
-
-                        <!-- Ý tưởng cốt lõi -->
-                        <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/70">
-                            <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-1">
-                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                <!-- Cột phải: Thẻ tóm tắt & Code Python -->
+                <div class="lg:col-span-5 flex flex-col">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3.5 flex-1 flex flex-col">
+                        <div class="dsa-panel-tabs" role="tablist" aria-label="Chế độ xem thông tin sắp xếp">
+                            <button id="btnSortPanelTheory" type="button" role="tab" aria-selected="true" aria-controls="sortPanelTheory" onclick="switchSortRightPanel('theory')" class="dsa-panel-tab">
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                                 </svg>
-                                <span>Bản chất</span>
-                            </div>
-                            <p id="infoKeyIdea" class="text-xs sm:text-sm text-amber-950 font-medium leading-snug"></p>
-                        </div>
-
-                        <!-- Cơ chế (2 gạch đầu dòng ngắn) -->
-                        <div>
-                            <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+                                <span>Lý thuyết</span>
+                            </button>
+                            <button id="btnSortPanelCode" type="button" role="tab" aria-selected="false" aria-controls="sortPanelCode" onclick="switchSortRightPanel('code')" class="dsa-panel-tab">
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                                 </svg>
-                                <span>Cơ chế</span>
-                            </div>
-                            <ul id="infoBullets" class="space-y-1 text-xs sm:text-sm text-slate-700 list-disc pl-4"></ul>
+                                <span>Code Python</span>
+                            </button>
                         </div>
 
-                        <!-- Bảng độ phức tạp -->
-                        <div class="pt-3 border-t border-slate-100">
-                            <div class="grid grid-cols-2 gap-2 text-xs">
-                                <div class="p-2 rounded-xl bg-slate-50 border border-slate-100">
-                                    <span class="text-slate-500 text-[11px] block">Tốt nhất</span>
-                                    <span id="infoBest" class="font-mono-code font-bold text-slate-900 text-sm">O(n)</span>
+                        <div id="sortPanelTheory" class="space-y-3.5">
+                            <div>
+                                <span id="infoCategoryBadge" class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-50 text-rose-600 mb-1.5">
+                                    Quadratic Sort • O(n²)
+                                </span>
+                                <h2 id="infoTitle" class="text-lg font-extrabold text-slate-900 leading-snug">Bubble Sort</h2>
+                            </div>
+
+                            <!-- Ý tưởng cốt lõi -->
+                            <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/70">
+                                <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-1">
+                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                    </svg>
+                                    <span>Bản chất</span>
                                 </div>
-                                <div class="p-2 rounded-xl bg-slate-50 border border-slate-100">
-                                    <span class="text-slate-500 text-[11px] block">Trung bình</span>
-                                    <span id="infoAvg" class="font-mono-code font-bold text-slate-900 text-sm">O(n²)</span>
+                                <p id="infoKeyIdea" class="text-xs sm:text-sm text-amber-950 font-medium leading-snug"></p>
+                            </div>
+
+                            <!-- Cơ chế (2 gạch đầu dòng ngắn) -->
+                            <div>
+                                <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+                                    </svg>
+                                    <span>Cơ chế</span>
                                 </div>
-                                <div class="p-2 rounded-xl bg-slate-50 border border-slate-100">
-                                    <span class="text-slate-500 text-[11px] block">Xấu nhất</span>
-                                    <span id="infoWorst" class="font-mono-code font-bold text-rose-600 text-sm">O(n²)</span>
+                                <ul id="infoBullets" class="space-y-1 text-xs sm:text-sm text-slate-700 list-disc pl-4"></ul>
+                            </div>
+
+                            <!-- Bảng độ phức tạp -->
+                            <div class="pt-3 border-t border-slate-100">
+                                <div class="grid grid-cols-2 gap-2 text-xs">
+                                    <div class="p-2 rounded-xl bg-slate-50 border border-slate-100">
+                                        <span class="text-slate-500 text-[11px] block">Tốt nhất</span>
+                                        <span id="infoBest" class="font-mono-code font-bold text-slate-900 text-sm">O(n)</span>
+                                    </div>
+                                    <div class="p-2 rounded-xl bg-slate-50 border border-slate-100">
+                                        <span class="text-slate-500 text-[11px] block">Trung bình</span>
+                                        <span id="infoAvg" class="font-mono-code font-bold text-slate-900 text-sm">O(n²)</span>
+                                    </div>
+                                    <div class="p-2 rounded-xl bg-slate-50 border border-slate-100">
+                                        <span class="text-slate-500 text-[11px] block">Xấu nhất</span>
+                                        <span id="infoWorst" class="font-mono-code font-bold text-rose-600 text-sm">O(n²)</span>
+                                    </div>
+                                    <div class="p-2 rounded-xl bg-slate-50 border border-slate-100">
+                                        <span class="text-slate-500 text-[11px] block">Bộ nhớ phụ</span>
+                                        <span id="infoSpace" class="font-mono-code font-bold text-indigo-600 text-sm">O(1)</span>
+                                    </div>
                                 </div>
-                                <div class="p-2 rounded-xl bg-slate-50 border border-slate-100">
-                                    <span class="text-slate-500 text-[11px] block">Bộ nhớ phụ</span>
-                                    <span id="infoSpace" class="font-mono-code font-bold text-indigo-600 text-sm">O(1)</span>
+                                <div class="mt-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs">
+                                    <span class="text-slate-500 font-medium">Tính ổn định (Stable)</span>
+                                    <span id="infoStable" class="px-2 py-0.5 rounded-md font-bold text-[11px]"></span>
                                 </div>
                             </div>
-                            <div class="mt-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs">
-                                <span class="text-slate-500 font-medium">Tính ổn định (Stable)</span>
-                                <span id="infoStable" class="px-2 py-0.5 rounded-md font-bold text-[11px]"></span>
+
+                            <!-- Mẹo nhớ nhanh -->
+                            <div class="pt-2.5 border-t border-slate-100 flex items-start gap-2 text-xs text-slate-600">
+                                <svg class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <p id="infoWhen" class="leading-snug"></p>
                             </div>
                         </div>
 
-                        <!-- Mẹo nhớ nhanh -->
-                        <div class="pt-2.5 border-t border-slate-100 flex items-start gap-2 text-xs text-slate-600">
-                            <svg class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                            <p id="infoWhen" class="leading-snug"></p>
+                        <div id="sortPanelCode" class="hidden flex-1 flex flex-col">
+                            <div id="sortCodeMount" class="flex-1 flex flex-col"></div>
                         </div>
                     </div>
                 </div>
@@ -528,6 +549,7 @@
     </main>
 
     <script src="../shared/nav.js"></script>
+    <script src="../shared/code-panel.js"></script>
     <script>
         // =========================================================================
         // 1. DỮ LIỆU NGẮN GỌN CHO 10 THUẬT TOÁN SẮP XẾP
@@ -675,6 +697,179 @@
         }
 
         // =========================================================================
+        // 1B. MÃ PYTHON CHO 10 THUẬT TOÁN SẮP XẾP
+        // =========================================================================
+        const SORT_CODE = {
+            bubble: {
+                title: 'bubble_sort.py',
+                lines: [
+                    'def bubble_sort(a):',
+                    '    n = len(a)',
+                    '    for i in range(n - 1):',
+                    '        swapped = False',
+                    '        for j in range(n - i - 1):',
+                    '            if a[j] > a[j + 1]:',
+                    '                a[j], a[j + 1] = a[j + 1], a[j]',
+                    '                swapped = True',
+                    '        if not swapped: break'
+                ]
+            },
+            insertion: {
+                title: 'insertion_sort.py',
+                lines: [
+                    'def insertion_sort(a):',
+                    '    for i in range(1, len(a)):',
+                    '        key = a[i]',
+                    '        j = i - 1',
+                    '        while j >= 0 and a[j] > key:',
+                    '            a[j + 1] = a[j]',
+                    '            j -= 1',
+                    '        a[j + 1] = key'
+                ]
+            },
+            binary_insertion: {
+                title: 'binary_insertion_sort.py',
+                lines: [
+                    'def binary_insertion_sort(a):',
+                    '    for i in range(1, len(a)):',
+                    '        key, L, R = a[i], 0, i - 1',
+                    '        while L <= R:',
+                    '            mid = (L + R) // 2',
+                    '            if key < a[mid]: R = mid - 1',
+                    '            else: L = mid + 1',
+                    '        for j in range(i - 1, L - 1, -1):',
+                    '            a[j + 1] = a[j]',
+                    '        a[L] = key'
+                ]
+            },
+            selection: {
+                title: 'selection_sort.py',
+                lines: [
+                    'def selection_sort(a):',
+                    '    n = len(a)',
+                    '    for i in range(n - 1):',
+                    '        min_idx = i',
+                    '        for j in range(i + 1, n):',
+                    '            if a[j] < a[min_idx]:',
+                    '                min_idx = j',
+                    '        a[i], a[min_idx] = a[min_idx], a[i]'
+                ]
+            },
+            shell: {
+                title: 'shell_sort.py',
+                lines: [
+                    'def shell_sort(a):',
+                    '    n, gap = len(a), len(a) // 2',
+                    '    while gap >= 1:',
+                    '        for i in range(gap, n):',
+                    '            temp, j = a[i], i',
+                    '            while j >= gap and a[j - gap] > temp:',
+                    '                a[j] = a[j - gap]',
+                    '                j -= gap',
+                    '            a[j] = temp',
+                    '        gap //= 2'
+                ]
+            },
+            quick: {
+                title: 'quick_sort.py',
+                lines: [
+                    'def quick_sort(a, low, high):',
+                    '    if low < high:',
+                    '        pi = partition(a, low, high)',
+                    '        quick_sort(a, low, pi - 1)',
+                    '        quick_sort(a, pi + 1, high)',
+                    '',
+                    'def partition(a, low, high):',
+                    '    pivot, i = a[high], low - 1',
+                    '    for j in range(low, high):',
+                    '        if a[j] < pivot:',
+                    '            i += 1; a[i], a[j] = a[j], a[i]',
+                    '    a[i + 1], a[high] = a[high], a[i + 1]',
+                    '    return i + 1'
+                ]
+            },
+            merge: {
+                title: 'merge_sort.py',
+                lines: [
+                    'def merge_sort(a, l, r):',
+                    '    if l >= r: return',
+                    '    m = (l + r) // 2',
+                    '    merge_sort(a, l, m)',
+                    '    merge_sort(a, m + 1, r)',
+                    '    merge(a, l, m, r)',
+                    '',
+                    'def merge(a, l, m, r):',
+                    '    L, R = a[l:m + 1], a[m + 1:r + 1]',
+                    '    i = j = 0; k = l',
+                    '    while i < len(L) and j < len(R):',
+                    '        if L[i] <= R[j]: a[k] = L[i]; i += 1',
+                    '        else: a[k] = R[j]; j += 1',
+                    '        k += 1',
+                    '    while i < len(L): a[k] = L[i]; i += 1; k += 1',
+                    '    while j < len(R): a[k] = R[j]; j += 1; k += 1'
+                ]
+            },
+            heap: {
+                title: 'heap_sort.py',
+                lines: [
+                    'def heapify(a, size, i):',
+                    '    largest, l, r = i, 2*i + 1, 2*i + 2',
+                    '    if l < size and a[l] > a[largest]: largest = l',
+                    '    if r < size and a[r] > a[largest]: largest = r',
+                    '    if largest != i:',
+                    '        a[i], a[largest] = a[largest], a[i]',
+                    '        heapify(a, size, largest)',
+                    '',
+                    'def heap_sort(a):',
+                    '    n = len(a)',
+                    '    for i in range(n // 2 - 1, -1, -1): heapify(a, n, i)',
+                    '    for i in range(n - 1, 0, -1):',
+                    '        a[0], a[i] = a[i], a[0]',
+                    '        heapify(a, i, 0)'
+                ]
+            },
+            counting: {
+                title: 'counting_sort.py',
+                lines: [
+                    'def counting_sort(a):',
+                    '    count = [0] * (max(a) + 1)',
+                    '    for val in a:',
+                    '        count[val] += 1',
+                    '    idx = 0',
+                    '    for val, c in enumerate(count):',
+                    '        while c > 0:',
+                    '            a[idx] = val; idx += 1; c -= 1'
+                ]
+            },
+            radix: {
+                title: 'radix_sort.py',
+                lines: [
+                    'def radix_sort(a):',
+                    '    max_val, exp = max(a), 1',
+                    '    while max_val // exp > 0:',
+                    '        buckets = [[] for _ in range(10)]',
+                    '        for x in a:',
+                    '            buckets[(x // exp) % 10].append(x)',
+                    '        idx = 0',
+                    '        for d in range(10):',
+                    '            for val in buckets[d]:',
+                    '                a[idx] = val; idx += 1',
+                    '        exp *= 10'
+                ]
+            }
+        };
+
+        let sortCodePanel = null;
+
+        function switchSortRightPanel(mode) {
+            const isCode = mode === 'code';
+            document.getElementById('btnSortPanelTheory').setAttribute('aria-selected', String(!isCode));
+            document.getElementById('btnSortPanelCode').setAttribute('aria-selected', String(isCode));
+            document.getElementById('sortPanelTheory').classList.toggle('hidden', isCode);
+            document.getElementById('sortPanelCode').classList.toggle('hidden', !isCode);
+        }
+
+        // =========================================================================
         // 2. BIẾN TRẠNG THÁI
         // =========================================================================
         let currentAlgo = 'bubble';
@@ -716,11 +911,14 @@
                     desc,
                     comps,
                     swaps,
-                    aux: opts.aux || null
+                    aux: opts.aux || null,
+                    line: opts.line || null,
+                    tone: opts.tone || 'default',
+                    vars: opts.vars || null
                 });
             };
 
-            snap("Mảng ban đầu sẵn sàng.");
+            snap("Mảng ban đầu sẵn sàng.", { line: 1, tone: 'default', vars: { n: arr.length } });
 
             if (algo === 'bubble') {
                 const n = arr.length;
@@ -728,19 +926,33 @@
                     let swappedInPass = false;
                     for (let j = 0; j < n - i - 1; j++) {
                         comps++;
-                        snap(`So sánh a[${j}]=${arr[j]} và a[${j + 1}]=${arr[j + 1]}`, { comparing: [j, j + 1] });
+                        snap(`So sánh a[${j}]=${arr[j]} và a[${j + 1}]=${arr[j + 1]}`, {
+                            comparing: [j, j + 1],
+                            line: 6, tone: 'compare',
+                            vars: { i, j, 'a[j]': arr[j], 'a[j+1]': arr[j + 1] }
+                        });
                         if (arr[j] > arr[j + 1]) {
                             [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
                             swaps++;
                             swappedInPass = true;
-                            snap(`Đổi chỗ ${arr[j + 1]} và ${arr[j]}`, { swapping: [j, j + 1] });
+                            snap(`Đổi chỗ ${arr[j + 1]} và ${arr[j]}`, {
+                                swapping: [j, j + 1],
+                                line: 7, tone: 'swap',
+                                vars: { i, j, 'a[j]': arr[j], 'a[j+1]': arr[j + 1], swapped: 'True' }
+                            });
                         }
                     }
                     sortedSet.add(n - 1 - i);
-                    snap(`Cố định phần tử lớn nhất lượt ${i + 1}: ${arr[n - 1 - i]}`);
+                    snap(`Cố định phần tử lớn nhất lượt ${i + 1}: ${arr[n - 1 - i]}`, {
+                        line: 3, tone: 'done',
+                        vars: { i, fixed: arr[n - 1 - i], swapped: swappedInPass ? 'True' : 'False' }
+                    });
                     if (!swappedInPass) {
                         for (let k = 0; k < n; k++) sortedSet.add(k);
-                        snap("Không có hoán đổi nào → Mảng đã hoàn tất sớm!");
+                        snap("Không có hoán đổi nào → Mảng đã hoàn tất sớm!", {
+                            line: 9, tone: 'done',
+                            vars: { i, swapped: 'False' }
+                        });
                         break;
                     }
                 }
@@ -750,18 +962,27 @@
             else if (algo === 'insertion') {
                 const n = arr.length;
                 sortedSet.add(0);
-                snap(`Đoạn đã xếp ban đầu: [${arr[0]}]`);
+                snap(`Đoạn đã xếp ban đầu: [${arr[0]}]`, { line: 2, tone: 'default', vars: { n, 'a[0]': arr[0] } });
                 for (let i = 1; i < n; i++) {
                     const key = arr[i];
                     let j = i - 1;
-                    snap(`Chọn key = a[${i}] = ${key} để chèn vào [0..${i - 1}]`, { pivot: [i], badge: `Key = ${key}` });
+                    snap(`Chọn key = a[${i}] = ${key} để chèn vào [0..${i - 1}]`, {
+                        pivot: [i], badge: `Key = ${key}`,
+                        line: 3, tone: 'pivot', vars: { i, key, j }
+                    });
                     while (j >= 0) {
                         comps++;
-                        snap(`So sánh key=${key} với a[${j}]=${arr[j]}`, { comparing: [j], pivot: [j + 1], badge: `Key = ${key}` });
+                        snap(`So sánh key=${key} với a[${j}]=${arr[j]}`, {
+                            comparing: [j], pivot: [j + 1], badge: `Key = ${key}`,
+                            line: 5, tone: 'compare', vars: { i, j, key, 'a[j]': arr[j] }
+                        });
                         if (arr[j] > key) {
                             arr[j + 1] = arr[j];
                             swaps++;
-                            snap(`Dịch a[${j}]=${arr[j]} sang phải`, { swapping: [j, j + 1], badge: `Key = ${key}` });
+                            snap(`Dịch a[${j}]=${arr[j]} sang phải`, {
+                                swapping: [j, j + 1], badge: `Key = ${key}`,
+                                line: 6, tone: 'swap', vars: { i, j, key, 'a[j+1]': arr[j + 1] }
+                            });
                             j--;
                         } else {
                             break;
@@ -770,14 +991,17 @@
                     arr[j + 1] = key;
                     swaps++;
                     for (let k = 0; k <= i; k++) sortedSet.add(k);
-                    snap(`Chèn key=${key} vào vị trí ${j + 1}`, { swapping: [j + 1], badge: `Key = ${key}` });
+                    snap(`Chèn key=${key} vào vị trí ${j + 1}`, {
+                        swapping: [j + 1], badge: `Key = ${key}`,
+                        line: 8, tone: 'done', vars: { i, pos: j + 1, key }
+                    });
                 }
             }
 
             else if (algo === 'binary_insertion') {
                 const n = arr.length;
                 sortedSet.add(0);
-                snap(`Đoạn đã xếp ban đầu: a[0] = ${arr[0]}`);
+                snap(`Đoạn đã xếp ban đầu: a[0] = ${arr[0]}`, { line: 2, tone: 'default', vars: { n, 'a[0]': arr[0] } });
                 for (let i = 1; i < n; i++) {
                     const key = arr[i];
                     let L = 0;
@@ -785,7 +1009,8 @@
                     snap(`Bốc key = a[${i}] = ${key}, tìm nhị phân trong [0..${i - 1}]`, {
                         pivot: [i],
                         pointers: { L, R },
-                        badge: `Key = ${key} • L=${L}, R=${R}`
+                        badge: `Key = ${key} • L=${L}, R=${R}`,
+                        line: 3, tone: 'pivot', vars: { i, key, L, R }
                     });
 
                     while (L <= R) {
@@ -795,21 +1020,24 @@
                             comparing: [Mid],
                             pivot: [i],
                             pointers: { L, Mid, R },
-                            badge: `Key = ${key} • L=${L}, Mid=${Mid}, R=${R}`
+                            badge: `Key = ${key} • L=${L}, Mid=${Mid}, R=${R}`,
+                            line: 5, tone: 'compare', vars: { key, L, mid: Mid, R, 'a[mid]': arr[Mid] }
                         });
                         if (key < arr[Mid]) {
                             R = Mid - 1;
                             snap(`key < ${arr[Mid]} → thu hẹp sang trái (R = ${R})`, {
                                 pivot: [i],
                                 pointers: L <= R ? { L, R } : { L },
-                                badge: `Key = ${key} • L=${L}, R=${R}`
+                                badge: `Key = ${key} • L=${L}, R=${R}`,
+                                line: 6, tone: 'compare', vars: { key, L, R }
                             });
                         } else {
                             L = Mid + 1;
                             snap(`key >= ${arr[Mid]} → thu hẹp sang phải (L = ${L})`, {
                                 pivot: [i],
                                 pointers: L <= R ? { L, R } : { L },
-                                badge: `Key = ${key} • L=${L}, R=${R}`
+                                badge: `Key = ${key} • L=${L}, R=${R}`,
+                                line: 7, tone: 'compare', vars: { key, L, R }
                             });
                         }
                     }
@@ -818,7 +1046,8 @@
                     snap(`Tìm thấy vị trí chèn pos = ${insertPos}. Dịch đoạn [${insertPos}..${i - 1}] sang phải.`, {
                         pivot: [i],
                         pointers: { Pos: insertPos },
-                        badge: `Key = ${key} • Chèn tại [${insertPos}]`
+                        badge: `Key = ${key} • Chèn tại [${insertPos}]`,
+                        line: 8, tone: 'pivot', vars: { i, key, L: insertPos }
                     });
 
                     for (let j = i - 1; j >= insertPos; j--) {
@@ -827,7 +1056,8 @@
                         snap(`Dịch a[${j}]=${arr[j]} sang vị trí ${j + 1}`, {
                             swapping: [j, j + 1],
                             pointers: { Pos: insertPos },
-                            badge: `Key = ${key} • Chèn tại [${insertPos}]`
+                            badge: `Key = ${key} • Chèn tại [${insertPos}]`,
+                            line: 9, tone: 'swap', vars: { j, L: insertPos, key }
                         });
                     }
 
@@ -836,7 +1066,8 @@
                     for (let k = 0; k <= i; k++) sortedSet.add(k);
                     snap(`Đặt key = ${key} vào vị trí ${insertPos}`, {
                         swapping: [insertPos],
-                        badge: `Đã chèn ${key} → [${insertPos}]`
+                        badge: `Đã chèn ${key} → [${insertPos}]`,
+                        line: 10, tone: 'done', vars: { L: insertPos, key }
                     });
                 }
             }
@@ -845,19 +1076,31 @@
                 const n = arr.length;
                 for (let i = 0; i < n - 1; i++) {
                     let minIdx = i;
-                    snap(`Lượt ${i + 1}: tạm chọn Min = a[${minIdx}] = ${arr[minIdx]}`, { pivot: [minIdx] });
+                    snap(`Lượt ${i + 1}: tạm chọn Min = a[${minIdx}] = ${arr[minIdx]}`, {
+                        pivot: [minIdx],
+                        line: 4, tone: 'pivot', vars: { i, min_idx: minIdx, 'a[min]': arr[minIdx] }
+                    });
                     for (let j = i + 1; j < n; j++) {
                         comps++;
-                        snap(`So sánh a[${j}]=${arr[j]} với Min=${arr[minIdx]}`, { comparing: [j], pivot: [minIdx] });
+                        snap(`So sánh a[${j}]=${arr[j]} với Min=${arr[minIdx]}`, {
+                            comparing: [j], pivot: [minIdx],
+                            line: 6, tone: 'compare', vars: { i, j, min_idx: minIdx, 'a[j]': arr[j] }
+                        });
                         if (arr[j] < arr[minIdx]) {
                             minIdx = j;
-                            snap(`Cập nhật Min mới: a[${minIdx}]=${arr[minIdx]}`, { pivot: [minIdx] });
+                            snap(`Cập nhật Min mới: a[${minIdx}]=${arr[minIdx]}`, {
+                                pivot: [minIdx],
+                                line: 7, tone: 'pivot', vars: { i, j, min_idx: minIdx, 'a[min]': arr[minIdx] }
+                            });
                         }
                     }
                     if (minIdx !== i) {
                         [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]];
                         swaps++;
-                        snap(`Đổi chỗ Min (${arr[i]}) về vị trí ${i}`, { swapping: [i, minIdx] });
+                        snap(`Đổi chỗ Min (${arr[i]}) về vị trí ${i}`, {
+                            swapping: [i, minIdx],
+                            line: 8, tone: 'swap', vars: { i, min_idx: minIdx, 'a[i]': arr[i] }
+                        });
                     }
                     sortedSet.add(i);
                 }
@@ -874,7 +1117,10 @@
                 };
 
                 for (let gap = Math.floor(n / 2); gap >= 1; gap = Math.floor(gap / 2)) {
-                    snap(`Bắt đầu lượt với bước nhảy Gap = ${gap}`, { badge: `Gap = ${gap}` });
+                    snap(`Bắt đầu lượt với bước nhảy Gap = ${gap}`, {
+                        badge: `Gap = ${gap}`,
+                        line: 3, tone: 'pivot', vars: { n, gap }
+                    });
                     for (let i = gap; i < n; i++) {
                         const temp = arr[i];
                         let j = i;
@@ -882,7 +1128,8 @@
                         snap(`Gap = ${gap}: xét key = a[${i}] = ${temp} trên dãy con [${subseq.join(', ')}]`, {
                             pivot: [i],
                             subseq,
-                            badge: `Gap = ${gap} • Key = ${temp}`
+                            badge: `Gap = ${gap} • Key = ${temp}`,
+                            line: 5, tone: 'pivot', vars: { gap, i, temp, j }
                         });
 
                         while (j >= gap) {
@@ -891,7 +1138,8 @@
                                 comparing: [j - gap],
                                 pivot: [j],
                                 subseq,
-                                badge: `Gap = ${gap} • Key = ${temp}`
+                                badge: `Gap = ${gap} • Key = ${temp}`,
+                                line: 6, tone: 'compare', vars: { gap, j, temp, 'a[j-gap]': arr[j - gap] }
                             });
                             if (arr[j - gap] > temp) {
                                 arr[j] = arr[j - gap];
@@ -899,7 +1147,8 @@
                                 snap(`Gap = ${gap}: dịch a[${j - gap}]=${arr[j - gap]} sang vị trí ${j}`, {
                                     swapping: [j - gap, j],
                                     subseq,
-                                    badge: `Gap = ${gap} • Key = ${temp}`
+                                    badge: `Gap = ${gap} • Key = ${temp}`,
+                                    line: 7, tone: 'swap', vars: { gap, j, temp }
                                 });
                                 j -= gap;
                             } else {
@@ -912,7 +1161,8 @@
                             snap(`Gap = ${gap}: đặt key=${temp} vào vị trí ${j}`, {
                                 swapping: [j],
                                 subseq,
-                                badge: `Gap = ${gap} • Key = ${temp}`
+                                badge: `Gap = ${gap} • Key = ${temp}`,
+                                line: 9, tone: 'done', vars: { gap, j, temp }
                             });
                         }
                     }
@@ -924,7 +1174,9 @@
                     if (low < high) {
                         const pi = partition(low, high);
                         sortedSet.add(pi);
-                        snap(`Cố định Pivot ${arr[pi]} tại vị trí ${pi}`);
+                        snap(`Cố định Pivot ${arr[pi]} tại vị trí ${pi}`, {
+                            line: 3, tone: 'done', vars: { low, high, pi, pivot: arr[pi] }
+                        });
                         quickSort(low, pi - 1);
                         quickSort(pi + 1, high);
                     } else if (low === high) {
@@ -933,23 +1185,35 @@
                 }
                 function partition(low, high) {
                     const pivotVal = arr[high];
-                    snap(`Chọn Pivot = a[${high}] = ${pivotVal} cho đoạn [${low}..${high}]`, { pivot: [high], badge: `Pivot = ${pivotVal}` });
+                    snap(`Chọn Pivot = a[${high}] = ${pivotVal} cho đoạn [${low}..${high}]`, {
+                        pivot: [high], badge: `Pivot = ${pivotVal}`,
+                        line: 8, tone: 'pivot', vars: { low, high, pivot: pivotVal, i: low - 1 }
+                    });
                     let i = low - 1;
                     for (let j = low; j < high; j++) {
                         comps++;
-                        snap(`So sánh a[${j}]=${arr[j]} với Pivot=${pivotVal}`, { comparing: [j], pivot: [high], badge: `Pivot = ${pivotVal}` });
+                        snap(`So sánh a[${j}]=${arr[j]} với Pivot=${pivotVal}`, {
+                            comparing: [j], pivot: [high], badge: `Pivot = ${pivotVal}`,
+                            line: 10, tone: 'compare', vars: { i, j, 'a[j]': arr[j], pivot: pivotVal }
+                        });
                         if (arr[j] < pivotVal) {
                             i++;
                             if (i !== j) {
                                 [arr[i], arr[j]] = [arr[j], arr[i]];
                                 swaps++;
-                                snap(`Đưa ${arr[i]} (< Pivot) sang trái`, { swapping: [i, j], pivot: [high], badge: `Pivot = ${pivotVal}` });
+                                snap(`Đưa ${arr[i]} (< Pivot) sang trái`, {
+                                    swapping: [i, j], pivot: [high], badge: `Pivot = ${pivotVal}`,
+                                    line: 11, tone: 'swap', vars: { i, j, pivot: pivotVal }
+                                });
                             }
                         }
                     }
                     [arr[i + 1], arr[high]] = [arr[high], arr[i + 1]];
                     swaps++;
-                    snap(`Đưa Pivot=${pivotVal} vào giữa ranh giới [${i + 1}]`, { swapping: [i + 1, high], badge: `Pivot = ${pivotVal}` });
+                    snap(`Đưa Pivot=${pivotVal} vào giữa ranh giới [${i + 1}]`, {
+                        swapping: [i + 1, high], badge: `Pivot = ${pivotVal}`,
+                        line: 12, tone: 'swap', vars: { 'i+1': i + 1, high, pivot: pivotVal }
+                    });
                     return i + 1;
                 }
                 quickSort(0, arr.length - 1);
@@ -959,7 +1223,10 @@
                 function mergeSort(l, r) {
                     if (l >= r) return;
                     const m = Math.floor((l + r) / 2);
-                    snap(`Chia đoạn [${l}..${r}] → [${l}..${m}] và [${m + 1}..${r}]`, { comparing: [m, m + 1] });
+                    snap(`Chia đoạn [${l}..${r}] → [${l}..${m}] và [${m + 1}..${r}]`, {
+                        comparing: [m, m + 1],
+                        line: 3, tone: 'pivot', vars: { l, m, r }
+                    });
                     mergeSort(l, m);
                     mergeSort(m + 1, r);
                     merge(l, m, r);
@@ -970,29 +1237,42 @@
                     let i = 0, j = 0, k = l;
                     while (i < left.length && j < right.length) {
                         comps++;
-                        snap(`Trộn [${l}..${r}]: so sánh ${left[i]} và ${right[j]}`, { comparing: [l + i, m + 1 + j] });
-                        if (left[i] <= right[j]) {
+                        snap(`Trộn [${l}..${r}]: so sánh ${left[i]} và ${right[j]}`, {
+                            comparing: [l + i, m + 1 + j],
+                            line: 12, tone: 'compare', vars: { i, j, k, 'L[i]': left[i], 'R[j]': right[j] }
+                        });
+                        const tookLeft = left[i] <= right[j];
+                        if (tookLeft) {
                             arr[k] = left[i++];
                         } else {
                             arr[k] = right[j++];
                         }
                         swaps++;
                         if (l === 0 && r === arr.length - 1) sortedSet.add(k);
-                        snap(`Ghi ${arr[k]} vào vị trí ${k}`, { swapping: [k] });
+                        snap(`Ghi ${arr[k]} vào vị trí ${k}`, {
+                            swapping: [k],
+                            line: tookLeft ? 12 : 13, tone: 'swap', vars: { k, 'a[k]': arr[k], l, r }
+                        });
                         k++;
                     }
                     while (i < left.length) {
                         arr[k] = left[i++];
                         swaps++;
                         if (l === 0 && r === arr.length - 1) sortedSet.add(k);
-                        snap(`Ghi phần còn lại bên trái (${arr[k]}) vào [${k}]`, { swapping: [k] });
+                        snap(`Ghi phần còn lại bên trái (${arr[k]}) vào [${k}]`, {
+                            swapping: [k],
+                            line: 15, tone: 'swap', vars: { k, 'a[k]': arr[k] }
+                        });
                         k++;
                     }
                     while (j < right.length) {
                         arr[k] = right[j++];
                         swaps++;
                         if (l === 0 && r === arr.length - 1) sortedSet.add(k);
-                        snap(`Ghi phần còn lại bên phải (${arr[k]}) vào [${k}]`, { swapping: [k] });
+                        snap(`Ghi phần còn lại bên phải (${arr[k]}) vào [${k}]`, {
+                            swapping: [k],
+                            line: 16, tone: 'swap', vars: { k, 'a[k]': arr[k] }
+                        });
                         k++;
                     }
                 }
@@ -1007,29 +1287,41 @@
                     const r = 2 * i + 2;
                     if (l < size) {
                         comps++;
-                        snap(`Heapify: so sánh cha ${arr[largest]} với con trái ${arr[l]}`, { comparing: [largest, l] });
+                        snap(`Heapify: so sánh cha ${arr[largest]} với con trái ${arr[l]}`, {
+                            comparing: [largest, l],
+                            line: 3, tone: 'compare', vars: { size, i, l, largest }
+                        });
                         if (arr[l] > arr[largest]) largest = l;
                     }
                     if (r < size) {
                         comps++;
-                        snap(`Heapify: so sánh ${arr[largest]} với con phải ${arr[r]}`, { comparing: [largest, r] });
+                        snap(`Heapify: so sánh ${arr[largest]} với con phải ${arr[r]}`, {
+                            comparing: [largest, r],
+                            line: 4, tone: 'compare', vars: { size, i, r, largest }
+                        });
                         if (arr[r] > arr[largest]) largest = r;
                     }
                     if (largest !== i) {
                         [arr[i], arr[largest]] = [arr[largest], arr[i]];
                         swaps++;
-                        snap(`Đưa nút con lớn hơn (${arr[i]}) lên làm cha`, { swapping: [i, largest] });
+                        snap(`Đưa nút con lớn hơn (${arr[i]}) lên làm cha`, {
+                            swapping: [i, largest],
+                            line: 6, tone: 'swap', vars: { size, i, largest }
+                        });
                         heapify(size, largest);
                     }
                 }
-                snap("Giai đoạn 1: Xây dựng cây Max-Heap.");
+                snap("Giai đoạn 1: Xây dựng cây Max-Heap.", { line: 11, tone: 'pivot', vars: { n } });
                 for (let i = Math.floor(n / 2) - 1; i >= 0; i--) heapify(n, i);
-                snap("Hoàn tất Max-Heap! Gốc a[0] là lớn nhất.", { pivot: [0] });
+                snap("Hoàn tất Max-Heap! Gốc a[0] là lớn nhất.", { pivot: [0], line: 12, tone: 'done', vars: { 'a[0]': arr[0] } });
                 for (let i = n - 1; i > 0; i--) {
                     [arr[0], arr[i]] = [arr[i], arr[0]];
                     swaps++;
                     sortedSet.add(i);
-                    snap(`Đưa gốc lớn nhất (${arr[i]}) về cuối [${i}]`, { swapping: [0, i] });
+                    snap(`Đưa gốc lớn nhất (${arr[i]}) về cuối [${i}]`, {
+                        swapping: [0, i],
+                        line: 13, tone: 'swap', vars: { i, max: arr[i] }
+                    });
                     heapify(i, 0);
                 }
                 sortedSet.add(0);
@@ -1044,11 +1336,17 @@
                     subtitle: 'Tần suất từng giá trị',
                     items: count.map((c, val) => ({ label: val, value: c, active: val === highlightVal }))
                 });
-                snap(`Khởi tạo mảng đếm Count[0..${maxVal}] = 0.`, { aux: buildAux() });
+                snap(`Khởi tạo mảng đếm Count[0..${maxVal}] = 0.`, {
+                    aux: buildAux(),
+                    line: 2, tone: 'pivot', vars: { max_val: maxVal, n: arr.length }
+                });
                 for (let i = 0; i < arr.length; i++) {
                     const val = arr[i];
                     count[val]++;
-                    snap(`Đọc a[${i}] = ${val} → Count[${val}] = ${count[val]}`, { comparing: [i], aux: buildAux(val) });
+                    snap(`Đọc a[${i}] = ${val} → Count[${val}] = ${count[val]}`, {
+                        comparing: [i], aux: buildAux(val),
+                        line: 4, tone: 'compare', vars: { i, val, 'count[val]': count[val] }
+                    });
                 }
                 let idx = 0;
                 for (let val = 0; val <= maxVal; val++) {
@@ -1057,7 +1355,10 @@
                         count[val]--;
                         swaps++;
                         sortedSet.add(idx);
-                        snap(`Trải giá trị ${val} từ Count vào a[${idx}]`, { swapping: [idx], aux: buildAux(val) });
+                        snap(`Trải giá trị ${val} từ Count vào a[${idx}]`, {
+                            swapping: [idx], aux: buildAux(val),
+                            line: 8, tone: 'done', vars: { val, idx, c: count[val] }
+                        });
                         idx++;
                     }
                 }
@@ -1075,11 +1376,17 @@
                 while (Math.floor(maxVal / exp) > 0) {
                     const digitName = exp === 1 ? "Hàng Đơn Vị" : (exp === 10 ? "Hàng Chục" : `Hàng ${exp}`);
                     const buckets = Array.from({ length: 10 }, () => []);
-                    snap(`Bắt đầu gom theo ${digitName}`, { aux: buildBucketAux(buckets, -1, digitName) });
+                    snap(`Bắt đầu gom theo ${digitName}`, {
+                        aux: buildBucketAux(buckets, -1, digitName),
+                        line: 4, tone: 'pivot', vars: { exp, max_val: maxVal }
+                    });
                     for (let i = 0; i < arr.length; i++) {
                         const digit = Math.floor(arr[i] / exp) % 10;
                         buckets[digit].push(arr[i]);
-                        snap(`${arr[i]} có chữ số ${digit} → Xô [${digit}]`, { comparing: [i], aux: buildBucketAux(buckets, digit, digitName) });
+                        snap(`${arr[i]} có chữ số ${digit} → Xô [${digit}]`, {
+                            comparing: [i], aux: buildBucketAux(buckets, digit, digitName),
+                            line: 6, tone: 'compare', vars: { exp, x: arr[i], digit }
+                        });
                     }
                     let idx = 0;
                     const isLastPass = Math.floor(maxVal / (exp * 10)) === 0;
@@ -1089,7 +1396,10 @@
                             arr[idx] = val;
                             swaps++;
                             if (isLastPass) sortedSet.add(idx);
-                            snap(`Thu hồi ${val} từ Xô [${d}] → a[${idx}]`, { swapping: [idx], aux: buildBucketAux(buckets, d, digitName) });
+                            snap(`Thu hồi ${val} từ Xô [${d}] → a[${idx}]`, {
+                                swapping: [idx], aux: buildBucketAux(buckets, d, digitName),
+                                line: 10, tone: 'swap', vars: { exp, d, val, idx }
+                            });
                             idx++;
                         }
                     }
@@ -1098,7 +1408,10 @@
             }
 
             const allSorted = arr.map((_, i) => i);
-            snap("Hoàn tất! Mảng đã được sắp xếp tăng dần.", { sorted: allSorted });
+            snap("Hoàn tất! Mảng đã được sắp xếp tăng dần.", {
+                sorted: allSorted,
+                line: 1, tone: 'done', vars: { status: 'Hoàn tất', comps, swaps }
+            });
             return recorded;
         }
 
@@ -1116,6 +1429,10 @@
             document.getElementById('stepExplanation').textContent = step.desc;
             document.getElementById('compCount').textContent = step.comps;
             document.getElementById('swapCount').textContent = step.swaps;
+
+            if (sortCodePanel) {
+                sortCodePanel.update({ line: step.line, tone: step.tone, vars: step.vars });
+            }
 
             const badgeEl = document.getElementById('liveAlgoBadge');
             if (step.badge) {
@@ -1213,13 +1530,17 @@
             }
             document.getElementById('infoWhen').textContent = info.when;
 
+            if (sortCodePanel && SORT_CODE[algo]) {
+                sortCodePanel.setCode(SORT_CODE[algo].title, SORT_CODE[algo].lines);
+            }
+
             document.querySelectorAll('.algo-btn').forEach(btn => {
                 const isShell = btn.dataset.algo === 'shell';
                 const colSpan = isShell ? 'col-span-2 sm:col-span-1 ' : '';
                 if (btn.dataset.algo === algo) {
-                    btn.className = `algo-btn ${colSpan}px-2 py-2 rounded-xl text-xs font-bold border-2 border-indigo-600 bg-indigo-600 text-white shadow-sm transition text-center`;
+                    btn.className = `algo-btn ${colSpan}px-2 py-1.5 rounded-xl text-xs font-bold border-2 border-indigo-600 bg-indigo-600 text-white shadow-sm transition text-center`;
                 } else {
-                    btn.className = `algo-btn ${colSpan}px-2 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition text-center`;
+                    btn.className = `algo-btn ${colSpan}px-2 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition text-center`;
                 }
             });
         }
@@ -1445,6 +1766,9 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            if (window.DSACodePanel) {
+                sortCodePanel = window.DSACodePanel.create(document.getElementById('sortCodeMount'));
+            }
             baseArray = [18, 7, 24, 12, 5, 29, 15, 3, 21, 10, 27, 9];
             selectAlgorithm('bubble');
         });
